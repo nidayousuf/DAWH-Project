@@ -1,0 +1,141 @@
+table fact_sales
+	lineageTag: af381ea2-ecc6-4575-a208-9132dcadb10c
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9bcbba79-ebe4-48a2-9ac5-2830672493ea
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column med_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ca09837-2c14-4d9d-9cc9-1ab443eb58b4
+		summarizeBy: none
+		sourceColumn: med_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_key
+		dataType: int64
+		formatString: 0
+		lineageTag: bebd6d34-e278-44f1-b47c-92eda9405927
+		summarizeBy: none
+		sourceColumn: location_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column hosp_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 327b76cd-4a8e-47d2-b651-77f73861f5ba
+		summarizeBy: none
+		sourceColumn: hosp_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column pharm_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ff137a3-8b89-4b6d-b535-a41e6999f874
+		summarizeBy: none
+		sourceColumn: pharm_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales_channel
+		dataType: string
+		lineageTag: 9e6e9bfb-d14b-46da-b360-83b740508541
+		summarizeBy: none
+		sourceColumn: sales_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty_sold
+		dataType: int64
+		formatString: 0
+		lineageTag: 4db5481b-3a6a-41b9-a14c-11e3cf655c81
+		summarizeBy: sum
+		sourceColumn: qty_sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty_returned
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ad00fdf-4ee7-479e-8cef-9f2a2ea0e1d4
+		summarizeBy: sum
+		sourceColumn: qty_returned
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_sales_usd
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 74f45aa3-0d8e-44a9-a8f0-e82adfa4bb16
+		summarizeBy: sum
+		sourceColumn: gross_sales_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column discount_usd
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: e33a21af-b5ec-4e94-8586-adbd21091e1b
+		summarizeBy: sum
+		sourceColumn: discount_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column net_sales_usd
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: c0ecc800-dde7-4e42-bf5d-1d26f57890d4
+		summarizeBy: sum
+		sourceColumn: net_sales_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column gross_margin_usd
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 64e91136-f63b-4e23-9ef9-1a9338209fea
+		summarizeBy: sum
+		sourceColumn: gross_margin_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column 'Channel Group' =
+			
+			SWITCH ( TRUE (),
+			    fact_sales[sales_channel] = "Ecommerce", "E-commerce",
+			    RELATED ( dim_pharmacy[pharm_type] ) = "Hospital Pharmacy", "Hospital",
+			    "Retail" )
+		lineageTag: c3463071-424d-4040-89fc-931bc118f3aa
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_sales = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    sdi_fact_sales = Source{[Schema="sdi",Item="fact_sales"]}[Data],
+				    #"Removed Other Columns" = Table.SelectColumns(sdi_fact_sales,{"date_key", "med_key", "location_key", "hosp_key", "pharm_key", "sales_channel", "qty_sold", "qty_returned", "gross_sales_usd", "discount_usd", "net_sales_usd", "gross_margin_usd"})
+				in
+				    #"Removed Other Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

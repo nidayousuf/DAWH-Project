@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	maxParallelismPerRefresh: 1
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["dim_medicine","dim_location","dim_hospital","dim_pharmacy","fact_sales","fact_demand","agg_medicine_velocity","_Measures","dim_date"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_medicine
+ref table dim_location
+ref table dim_hospital
+ref table dim_pharmacy
+ref table fact_sales
+ref table fact_demand
+ref table agg_medicine_velocity
+ref table _Measures
+ref table dim_date
+
+ref cultureInfo en-US
+

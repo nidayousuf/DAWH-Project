@@ -1,0 +1,105 @@
+table dim_date
+	lineageTag: 451f0c7e-e89d-41ef-8a33-352bc9773703
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e73e862a-b04b-4ad7-9433-4586c4650a7d
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_start_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8cb946b9-2991-4419-9801-e176d47c2997
+		summarizeBy: none
+		sourceColumn: month_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_no
+		dataType: int64
+		formatString: 0
+		lineageTag: be802e0a-bff3-4f72-a29a-3af5f68d8cec
+		summarizeBy: sum
+		sourceColumn: month_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 220b15a6-d9e0-4eff-b4d9-62dd41a90b99
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_no
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: string
+		lineageTag: 8de69b52-e663-4475-b254-156f2f667e71
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 673c136c-e543-4342-b767-bd6baba389bd
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_in_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 29252962-0684-4b15-ac54-61ef71a9cbee
+		summarizeBy: sum
+		sourceColumn: days_in_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 069c2b96-ebb6-4a39-9012-cf7e192530cc
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Year Qtr' = dim_date[year] & "-" & dim_date[quarter]
+		lineageTag: 376f8457-5917-4793-8766-d65385002646
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Qtr No' = dim_date[year] * 10 + VALUE ( RIGHT ( dim_date[quarter], 1 ) )
+		lineageTag: fe299c76-4198-461f-a9c8-7e2bb8453cf4
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    sdi_dim_date = Source{[Schema="sdi",Item="dim_date"]}[Data]
+				in
+				    sdi_dim_date
+
