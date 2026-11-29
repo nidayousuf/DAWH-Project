@@ -12,7 +12,7 @@ Data Analytics and Warehousing (Fall 2026) – an automated DWH + BI pipeline fo
 
 ## Phase 1(b) – BI Layer (Milestone 2)
 
-▶️ **[Watch the Phase 1(b) BI demo video](PASTE_LINK_HERE)** – shows the data mart and dashboard refreshed twice (historical → Refresh 1 → Refresh 2).
+▶️ **[Watch the Phase 1(b) BI demo video](https://drive.google.com/file/d/1Cwe5zKsSaPXG9guyvbHXLkQrbyWY-axf/view?usp=sharing)** – shows the data mart and dashboard refreshed twice (historical → Refresh 1 → Refresh 2).
 
 | Deliverable | File |
 |---|---|
