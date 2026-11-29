@@ -7,7 +7,7 @@ Data Analytics and Warehousing (Fall 2026) – an automated DWH + BI pipeline fo
 | Name | ERP ID |
 |---|---|
 | Nida Yousuf | [31986] |
-| Sobia Rizwan | [33902] |
+| Sobia Rizwan | [33904] |
 | Hasan Jan Siddiqui | [33901] |
 
 ## Phase 1(b) – BI Layer (Milestone 2)
