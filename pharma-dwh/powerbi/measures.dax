@@ -1,33 +1,76 @@
-// ---------- FactSales ----------
+// ===== Calculated columns =====
+// fact_sales
+Channel Group =
+SWITCH ( TRUE (),
+    fact_sales[sales_channel] = "Ecommerce", "E-commerce",
+    RELATED ( dim_pharmacy[pharm_type] ) = "Hospital Pharmacy", "Hospital",
+    "Retail" )
+
+// dim_date
+Year Qtr = dim_date[year] & "-" & dim_date[quarter]
+Year Qtr No = dim_date[year] * 10 + VALUE ( RIGHT ( dim_date[quarter], 1 ) )
+
+// ===== Sales =====
 Net Sales = SUM ( fact_sales[net_sales_usd] )
-Gross Sales = SUM ( fact_sales[gross_sales_usd] )
-COGS = SUM ( fact_sales[cogs_usd] )
 Gross Margin = SUM ( fact_sales[gross_margin_usd] )
 Gross Margin % = DIVIDE ( [Gross Margin], [Net Sales] )
 Packs Sold = SUM ( fact_sales[qty_sold] )
-Number of Sales = COUNTROWS ( fact_sales )
+Transactions = COUNTROWS ( fact_sales )
+Avg Ticket = DIVIDE ( [Net Sales], [Transactions] )
 Return Rate % = DIVIDE ( SUM ( fact_sales[qty_returned] ), [Packs Sold] )
-Discount Rate % = DIVIDE ( SUM ( fact_sales[discount_usd] ), [Gross Sales] )
-Net Sales LY = CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( dim_date[full_date] ) )
-Sales Growth % = DIVIDE ( [Net Sales] - [Net Sales LY], [Net Sales LY] )
-Data Through = CALCULATE ( MAX ( dim_date[full_date] ), fact_sales )
+Discount Rate % = DIVIDE ( SUM ( fact_sales[discount_usd] ), SUM ( fact_sales[gross_sales_usd] ) )
+Channel Share % = DIVIDE ( [Net Sales], CALCULATE ( [Net Sales], REMOVEFILTERS ( fact_sales[Channel Group] ) ) )
 
-// ---------- FactDemand ----------
+// ===== Year-on-year (seasonality-safe) =====
+Net Sales LY = IF ( NOT ISBLANK ( [Net Sales] ), CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( dim_date[full_date] ) ) )
+Sales YoY % = DIVIDE ( [Net Sales] - [Net Sales LY], [Net Sales LY] )
+Packs LY = IF ( NOT ISBLANK ( [Packs Sold] ), CALCULATE ( [Packs Sold], SAMEPERIODLASTYEAR ( dim_date[full_date] ) ) )
+Packs YoY % = DIVIDE ( [Packs Sold] - [Packs LY], [Packs LY] )
+
+Latest Qtr Sales =
+VAR d = [Data Through]
+VAR qs = DATE ( YEAR ( d ), ROUNDUP ( MONTH ( d ) / 3, 0 ) * 3 - 2, 1 )
+RETURN CALCULATE ( [Net Sales], REMOVEFILTERS ( dim_date ), dim_date[full_date] >= qs, dim_date[full_date] <= d )
+
+Latest Qtr YoY % =
+VAR d = [Data Through]
+VAR qs = DATE ( YEAR ( d ), ROUNDUP ( MONTH ( d ) / 3, 0 ) * 3 - 2, 1 )
+VAR ly = CALCULATE ( [Net Sales], REMOVEFILTERS ( dim_date ),
+         dim_date[full_date] >= EDATE ( qs, -12 ), dim_date[full_date] <= EDATE ( d, -12 ) )
+RETURN DIVIDE ( [Latest Qtr Sales] - ly, ly )
+
+YoY Color = IF ( [Latest Qtr YoY %] >= 0, "#7FBA00", "#FF5A5A" )
+
+// ===== Hospital demand =====
 Forecast Packs = SUM ( fact_demand[qty_forecast] )
 Consumed Packs = SUM ( fact_demand[qty_consumed] )
-Requested Packs = SUM ( fact_demand[qty_requested] )
-Received Packs = SUM ( fact_demand[qty_received] )
 Actual to Forecast = DIVIDE ( [Consumed Packs], [Forecast Packs] )
-Order Fill Rate % = DIVIDE ( [Received Packs], [Requested Packs] )
-Forecast Accuracy % =
-    1 - DIVIDE (
-        SUMX ( fact_demand, ABS ( fact_demand[qty_consumed] - fact_demand[qty_forecast] ) ),
-        [Consumed Packs] )
+Forecast Accuracy % = 1 - DIVIDE ( SUMX ( fact_demand, ABS ( fact_demand[qty_consumed] - fact_demand[qty_forecast] ) ), [Consumed Packs] )
+Fill Rate % = DIVIDE ( SUM ( fact_demand[qty_received] ), SUM ( fact_demand[qty_requested] ) )
 Unfulfilled Packs = SUM ( fact_demand[qty_unfulfilled] )
 Unfulfilled Value $ = SUM ( fact_demand[unfulfilled_value_usd] )
 Stockout Days = SUM ( fact_demand[stockout_days] )
-Avg Lead Time Days = AVERAGE ( fact_demand[lead_time_days] )
-// semi-additive: closing stock of the last month in the selection
-Closing Stock =
-    CALCULATE ( SUM ( fact_demand[qty_closing_stock] ),
-        LASTNONBLANK ( dim_date[full_date], CALCULATE ( SUM ( fact_demand[qty_closing_stock] ) ) ) )
+Wastage % = DIVIDE ( SUM ( fact_demand[qty_wasted] ), SUM ( fact_demand[qty_received] ) )
+
+// ===== Medicine velocity =====
+Velocity Packs = SUM ( agg_medicine_velocity[qty_sold] )
+Velocity Sales = SUM ( agg_medicine_velocity[net_sales_usd] )
+Velocity Qtr = MAX ( agg_medicine_velocity[year_quarter] )
+Fast Movers =
+VAR q = [Velocity Qtr]
+RETURN CALCULATE ( DISTINCTCOUNT ( agg_medicine_velocity[med_id] ),
+       agg_medicine_velocity[year_quarter] = q, agg_medicine_velocity[velocity_class] = "Fast-moving" )
+Slow Movers =
+VAR q = [Velocity Qtr]
+RETURN CALCULATE ( DISTINCTCOUNT ( agg_medicine_velocity[med_id] ),
+       agg_medicine_velocity[year_quarter] = q, agg_medicine_velocity[velocity_class] = "Slow-moving" )
+Fast Share % =
+VAR q = [Velocity Qtr]
+RETURN DIVIDE (
+    CALCULATE ( [Velocity Packs], agg_medicine_velocity[year_quarter] = q, agg_medicine_velocity[velocity_class] = "Fast-moving" ),
+    CALCULATE ( [Velocity Packs], agg_medicine_velocity[year_quarter] = q, REMOVEFILTERS ( agg_medicine_velocity[velocity_class] ) ) )
+
+// ===== Warehouse status (ignore slicers) =====
+Data Through = MAXX ( ALL ( fact_sales ), RELATED ( dim_date[full_date] ) )
+Sales Rows in DWH = COUNTROWS ( ALL ( fact_sales ) )
+Demand Rows in DWH = COUNTROWS ( ALL ( fact_demand ) )
