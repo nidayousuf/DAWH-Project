@@ -1,0 +1,190 @@
+table _Measures
+	lineageTag: 84b9e0e7-502a-43ba-b9a9-f4203c507ade
+
+	measure 'Net Sales' = SUM ( fact_sales[net_sales_usd] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: a2e83de7-35c2-48d6-aa0f-d0abcaf3c4e7
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Gross Margin' = SUM ( fact_sales[gross_margin_usd] )
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 554f97a5-2f28-45d7-9efe-33fb40659f64
+
+	measure 'Gross Margin %' = DIVIDE ( [Gross Margin], [Net Sales] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 413514cb-db61-4993-974f-4bf2cff3e0f3
+
+	measure 'Packs Sold' = SUM ( fact_sales[qty_sold] )
+		formatString: 0
+		lineageTag: ed2abe2f-56cd-45b4-9329-7a306ef6dec4
+
+	measure Transactions = COUNTROWS ( fact_sales )
+		formatString: 0
+		lineageTag: 97efcc5f-7df7-45f9-bca1-40b26d116235
+
+	measure 'Avg Ticket' = DIVIDE ( [Net Sales], [Transactions] )
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: db7fb38f-ee09-4d6d-a559-6a4f5f943a38
+
+	measure 'Return Rate %' = DIVIDE ( SUM ( fact_sales[qty_returned] ), [Packs Sold] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e2dc35e1-39ea-4a04-826f-6cc7281ddb10
+
+	measure 'Discount Rate %' = DIVIDE ( SUM ( fact_sales[discount_usd] ), SUM ( fact_sales[gross_sales_usd] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 492c0a80-643f-483d-bba8-149ee14d5385
+
+	measure 'Channel Share %' = DIVIDE ( [Net Sales], CALCULATE ( [Net Sales], REMOVEFILTERS ( fact_sales[Channel Group] ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: aa6fe038-5b52-453d-82bd-6c46dc4fdb6e
+
+	measure 'Net Sales LY' =
+			
+			IF ( NOT ISBLANK ( [Net Sales] ),
+			     CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( dim_date[full_date] ) ) )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: df119b6b-9ccc-407e-b817-3f68db750d3c
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sales YoY %' = DIVIDE ( [Net Sales] - [Net Sales LY], [Net Sales LY] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: db1a8124-dd9c-4f33-9233-02975d73e96b
+
+	measure 'Packs LY' =
+			
+			IF ( NOT ISBLANK ( [Packs Sold] ),
+			     CALCULATE ( [Packs Sold], SAMEPERIODLASTYEAR ( dim_date[full_date] ) ) )
+		formatString: 0
+		lineageTag: 44190ca2-a10e-4cc8-828b-9f04c68af505
+
+	measure 'Packs YoY %' = DIVIDE ( [Packs Sold] - [Packs LY], [Packs LY] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 5b741e5d-17ea-400d-8726-312efc0678be
+
+	measure 'Forecast Packs' = SUM ( fact_demand[qty_forecast] )
+		formatString: 0
+		lineageTag: a4ab9362-657c-4813-913a-4bce6621166c
+
+	measure 'Consumed Packs' = SUM ( fact_demand[qty_consumed] )
+		formatString: 0
+		lineageTag: 33c67ef7-a8f6-465a-a325-601dfd889f6b
+
+	measure 'Actual to Forecast' = DIVIDE ( [Consumed Packs], [Forecast Packs] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 198183ca-393f-4930-bf7a-96543fa8182d
+
+	measure 'Forecast Accuracy %' = 1 - DIVIDE ( SUMX ( fact_demand, ABS ( fact_demand[qty_consumed] - fact_demand[qty_forecast] ) ), [Consumed Packs] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 360b3d66-3752-451f-baab-188663446e3d
+
+	measure 'Fill Rate %' = DIVIDE ( SUM ( fact_demand[qty_received] ), SUM ( fact_demand[qty_requested] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 97ddd203-871a-414a-b45e-79a8a4df48f3
+
+	measure 'Unfulfilled Packs' = SUM ( fact_demand[qty_unfulfilled] )
+		formatString: 0
+		lineageTag: 9a57371b-aed6-403b-b525-188b9fc092a8
+
+	measure 'Unfulfilled Value $' = SUM ( fact_demand[unfulfilled_value_usd] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 713f9fcf-d019-4199-b885-3d98b3c25752
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Stockout Days' = SUM ( fact_demand[stockout_days] )
+		formatString: 0
+		lineageTag: cedd56c3-c668-4c4b-9051-ad0d109e5578
+
+	measure 'Wastage %' = DIVIDE ( SUM ( fact_demand[qty_wasted] ), SUM ( fact_demand[qty_received] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: dcc4dd52-f3d6-4a55-a0aa-41b2afa8bcec
+
+	measure 'Data Through' = MAXX ( ALL ( fact_sales ), RELATED ( dim_date[full_date] ) )
+		formatString: dd-mmm-yyyy
+		lineageTag: c7c2448f-da42-486b-bfd6-372e69da4f27
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Sales Rows in DWH' = COUNTROWS ( ALL ( fact_sales ) )
+		formatString: #,0
+		lineageTag: 82050f20-4988-47b7-9dca-79c870c035c0
+
+	measure 'Demand Rows in DWH' = COUNTROWS ( ALL ( fact_demand ) )
+		formatString: 0
+		lineageTag: afb25260-ad7f-4fd2-a38f-d33b5e52828d
+
+	measure 'Latest Qtr Sales' =
+			
+			VAR d = [Data Through]
+			VAR qs = DATE ( YEAR ( d ), ROUNDUP ( MONTH ( d ) / 3, 0 ) * 3 - 2, 1 )
+			RETURN CALCULATE ( [Net Sales], REMOVEFILTERS ( dim_date ),
+			       dim_date[full_date] >= qs, dim_date[full_date] <= d )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 8719ea1c-604b-4c1d-a40b-e61dd36e94f8
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Latest Qtr YoY %' =
+			
+			VAR d = [Data Through]
+			VAR qs = DATE ( YEAR ( d ), ROUNDUP ( MONTH ( d ) / 3, 0 ) * 3 - 2, 1 )
+			VAR ly = CALCULATE ( [Net Sales], REMOVEFILTERS ( dim_date ),
+			         dim_date[full_date] >= EDATE ( qs, -12 ), dim_date[full_date] <= EDATE ( d, -12 ) )
+			RETURN DIVIDE ( [Latest Qtr Sales] - ly, ly )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a31d4052-5a09-45fa-9a21-11a59b5f8604
+
+	measure 'YoY Color' = IF ( [Latest Qtr YoY %] >= 0, "#7FBA00", "#FF5A5A" )
+		lineageTag: 9d62f674-90de-4139-9eac-787475c430cd
+
+	measure 'Velocity Packs' = SUM ( agg_medicine_velocity[qty_sold] )
+		lineageTag: 256714c5-9066-454c-a8d2-264df8a72198
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Velocity Sales' = SUM ( agg_medicine_velocity[net_sales_usd] )
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: b98a83a0-fd14-46ac-a79d-497990bba60a
+
+	measure 'Velocity Qtr' = MAX ( agg_medicine_velocity[year_quarter] )
+		lineageTag: d4fb2deb-a302-41db-a840-80246f9a1d8c
+
+	measure 'Fast Movers' =
+			
+			VAR q = [Velocity Qtr]
+			RETURN CALCULATE ( DISTINCTCOUNT ( agg_medicine_velocity[med_id] ),
+			       agg_medicine_velocity[year_quarter] = q, agg_medicine_velocity[velocity_class] = "Fast-moving" )
+		formatString: 0
+		lineageTag: bce97023-4236-4823-b4cc-01f122841325
+
+	measure 'Slow Movers' =
+			
+			VAR q = [Velocity Qtr]
+			RETURN CALCULATE ( DISTINCTCOUNT ( agg_medicine_velocity[med_id] ),
+			       agg_medicine_velocity[year_quarter] = q, agg_medicine_velocity[velocity_class] = "Slow-moving" )
+		formatString: 0
+		lineageTag: 5027f384-321e-4b6d-974e-576bd3ef6260
+
+	measure 'Fast Share %' =
+			
+			VAR q = [Velocity Qtr]
+			RETURN DIVIDE (
+			    CALCULATE ( [Velocity Packs], agg_medicine_velocity[year_quarter] = q, agg_medicine_velocity[velocity_class] = "Fast-moving" ),
+			    CALCULATE ( [Velocity Packs], agg_medicine_velocity[year_quarter] = q, REMOVEFILTERS ( agg_medicine_velocity[velocity_class] ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 4a3671df-34e1-43b2-b0a6-ca0728cf7bb1
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

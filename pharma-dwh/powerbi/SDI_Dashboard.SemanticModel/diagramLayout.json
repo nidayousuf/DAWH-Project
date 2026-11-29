@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 27.826087371162746
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 2142.6965264969012,
+            "y": 821.88288460061153
+          },
+          "nodeIndex": "agg_medicine_velocity",
+          "nodeLineageTag": "75b2f9f3-1575-45e8-9b5b-ae42e828d702",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 351.31072356648212,
+            "y": 242.31883022856681
+          },
+          "nodeIndex": "dim_hospital",
+          "nodeLineageTag": "36b1c7b0-e5d4-4f80-b865-9438c5b414ad",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1498.75128197822,
+            "y": 174.78735295175312
+          },
+          "nodeIndex": "dim_location",
+          "nodeLineageTag": "7001c398-486e-45c7-9ad4-05143f5d6b3b",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 446.21418675959768,
+            "y": 920.51805288392359
+          },
+          "nodeIndex": "dim_medicine",
+          "nodeLineageTag": "b823f353-8439-4438-9bae-468305fe63e1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1367.2065537524209,
+            "y": 945.74894743702544
+          },
+          "nodeIndex": "dim_pharmacy",
+          "nodeLineageTag": "38a80969-5bd8-4641-ad23-7fb0c179ca35",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 802.31053305843557,
+            "y": 591.0641788221028
+          },
+          "nodeIndex": "fact_demand",
+          "nodeLineageTag": "02f3b35a-790e-46ba-9858-eb63c9e98dba",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1073.0960999932768,
+            "y": 588.78183769364819
+          },
+          "nodeIndex": "fact_sales",
+          "nodeLineageTag": "af381ea2-ecc6-4575-a208-9132dcadb10c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2203.4065929164481,
+            "y": 729.59981630984407
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "84b9e0e7-502a-43ba-b9a9-f4203c507ade",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 951.33868939412389,
+            "y": 5.9586597597188558
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "451f0c7e-e89d-41ef-8a33-352bc9773703",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 46,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

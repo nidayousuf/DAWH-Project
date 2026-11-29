@@ -1,0 +1,63 @@
+table dim_hospital
+	lineageTag: 36b1c7b0-e5d4-4f80-b865-9438c5b414ad
+
+	column hosp_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 660312ed-b1f5-4939-96c4-915d053445e1
+		summarizeBy: none
+		sourceColumn: hosp_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column hosp_id
+		dataType: string
+		lineageTag: 8d055882-79ac-4cde-864a-2b8a6bff9888
+		summarizeBy: none
+		sourceColumn: hosp_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column hosp_gln
+		dataType: string
+		lineageTag: 70b1fc7a-be3d-4e2c-9787-3c03d56fa5d5
+		summarizeBy: none
+		sourceColumn: hosp_gln
+
+		annotation SummarizationSetBy = Automatic
+
+	column hosp_name
+		dataType: string
+		lineageTag: 44d03cce-0f3d-4014-a993-57e280a96960
+		summarizeBy: none
+		sourceColumn: hosp_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column hosp_type
+		dataType: string
+		lineageTag: c66f684c-6627-4be5-9864-0333faeec3ec
+		summarizeBy: none
+		sourceColumn: hosp_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column trauma_level
+		dataType: string
+		lineageTag: bc23d1a2-48b7-4ffa-ade2-6150ad27c9ea
+		summarizeBy: none
+		sourceColumn: trauma_level
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_hospital = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    sdi_dim_hospital = Source{[Schema="sdi",Item="dim_hospital"]}[Data]
+				in
+				    sdi_dim_hospital
+
+	annotation PBI_ResultType = Table
+

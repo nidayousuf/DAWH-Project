@@ -1,0 +1,55 @@
+table dim_pharmacy
+	lineageTag: 38a80969-5bd8-4641-ad23-7fb0c179ca35
+
+	column pharm_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d774f746-a561-4ac4-97f3-c64cddd674a4
+		summarizeBy: none
+		sourceColumn: pharm_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column pharm_id
+		dataType: string
+		lineageTag: c38330e7-6213-4977-a231-24e9e8385211
+		summarizeBy: none
+		sourceColumn: pharm_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column pharm_gln
+		dataType: string
+		lineageTag: 5d581cbc-0601-4c2f-a2f4-4f2cab3a14c2
+		summarizeBy: none
+		sourceColumn: pharm_gln
+
+		annotation SummarizationSetBy = Automatic
+
+	column pharm_name
+		dataType: string
+		lineageTag: d2eeb9a8-843a-46b7-aad2-0d91b0dec064
+		summarizeBy: none
+		sourceColumn: pharm_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column pharm_type
+		dataType: string
+		lineageTag: f5e0126d-b12b-44aa-b4fd-3c38aeba90ef
+		summarizeBy: none
+		sourceColumn: pharm_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_pharmacy = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    sdi_dim_pharmacy = Source{[Schema="sdi",Item="dim_pharmacy"]}[Data]
+				in
+				    sdi_dim_pharmacy
+
+	annotation PBI_ResultType = Table
+

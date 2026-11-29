@@ -1,0 +1,214 @@
+table fact_demand
+	lineageTag: 02f3b35a-790e-46ba-9858-eb63c9e98dba
+
+	column demand_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7104f685-0005-4469-af7a-dfb2c4ec1b68
+		summarizeBy: sum
+		sourceColumn: demand_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e17ef935-798b-435f-ae6a-6ae388c807f7
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column med_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ac7a04b-60f1-4c34-af72-c01701e863b3
+		summarizeBy: none
+		sourceColumn: med_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column hosp_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c647c129-5fee-44d5-aaee-eb9131b09dad
+		summarizeBy: none
+		sourceColumn: hosp_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty_forecast
+		dataType: int64
+		formatString: 0
+		lineageTag: ff5854a2-c499-4175-be1e-97def8f8dfc2
+		summarizeBy: sum
+		sourceColumn: qty_forecast
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty_requested
+		dataType: int64
+		formatString: 0
+		lineageTag: c5646b84-4ee4-4bf6-a84f-69ce66099d81
+		summarizeBy: sum
+		sourceColumn: qty_requested
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty_approved
+		dataType: int64
+		formatString: 0
+		lineageTag: d28d7c92-706f-41f2-a128-3282c2ff3386
+		summarizeBy: sum
+		sourceColumn: qty_approved
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty_received
+		dataType: int64
+		formatString: 0
+		lineageTag: d73729ac-c7eb-4ec5-b303-9a096b7aaa72
+		summarizeBy: sum
+		sourceColumn: qty_received
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty_consumed
+		dataType: int64
+		formatString: 0
+		lineageTag: 727ed1f7-3aeb-46ab-8a4a-2a89405cf358
+		summarizeBy: sum
+		sourceColumn: qty_consumed
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty_wasted
+		dataType: int64
+		formatString: 0
+		lineageTag: 00479ac2-6074-42ab-a351-b1c4d48bafbb
+		summarizeBy: sum
+		sourceColumn: qty_wasted
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty_unfulfilled
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ca03df3-1663-4fd0-b5dd-aa77096423e6
+		summarizeBy: sum
+		sourceColumn: qty_unfulfilled
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty_closing_stock
+		dataType: int64
+		formatString: 0
+		lineageTag: 68fd423e-e047-465e-b275-be30e23fdc63
+		summarizeBy: sum
+		sourceColumn: qty_closing_stock
+
+		annotation SummarizationSetBy = Automatic
+
+	column stockout_days
+		dataType: int64
+		formatString: 0
+		lineageTag: ba9848db-6616-4106-a8cf-914967c7ecd4
+		summarizeBy: sum
+		sourceColumn: stockout_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column lead_time_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 9cb1b153-8191-4b79-ae5a-462226d45c8a
+		summarizeBy: sum
+		sourceColumn: lead_time_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column unfulfilled_value_usd
+		dataType: double
+		lineageTag: 227726ec-6348-48b8-bb27-a0a1f1a1ec08
+		summarizeBy: sum
+		sourceColumn: unfulfilled_value_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column licensed_beds
+		dataType: int64
+		formatString: 0
+		lineageTag: e3c2f03d-b011-47be-b4ca-848cca940de4
+		summarizeBy: sum
+		sourceColumn: licensed_beds
+
+		annotation SummarizationSetBy = Automatic
+
+	column icu_beds
+		dataType: int64
+		formatString: 0
+		lineageTag: 7190ed3a-5afa-498e-a1d5-a0ba99d7ba4a
+		summarizeBy: sum
+		sourceColumn: icu_beds
+
+		annotation SummarizationSetBy = Automatic
+
+	column occupancy_pct
+		dataType: double
+		lineageTag: 7b1322c2-f655-44cc-9109-e043a858bd20
+		summarizeBy: sum
+		sourceColumn: occupancy_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column catchment_pop
+		dataType: int64
+		formatString: 0
+		lineageTag: d3d62d76-7c13-4f36-a761-3d20939687db
+		summarizeBy: sum
+		sourceColumn: catchment_pop
+
+		annotation SummarizationSetBy = Automatic
+
+	column est_disease_cases
+		dataType: int64
+		formatString: 0
+		lineageTag: 483f27f8-6cca-44e5-8178-1bbb1dd4311f
+		summarizeBy: sum
+		sourceColumn: est_disease_cases
+
+		annotation SummarizationSetBy = Automatic
+
+	column disease_admissions
+		dataType: int64
+		formatString: 0
+		lineageTag: 4996b8cc-d481-4569-bb4c-cdccc5d13d24
+		summarizeBy: sum
+		sourceColumn: disease_admissions
+
+		annotation SummarizationSetBy = Automatic
+
+	column outpatient_encounters
+		dataType: int64
+		formatString: 0
+		lineageTag: c033f69e-ef75-4caa-aa73-9116fb3402f4
+		summarizeBy: sum
+		sourceColumn: outpatient_encounters
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_demand = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    sdi_fact_demand = Source{[Schema="sdi",Item="fact_demand"]}[Data]
+				in
+				    sdi_fact_demand
+
+	annotation PBI_ResultType = Table
+

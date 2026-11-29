@@ -1,0 +1,113 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "fc39675755513407c8a7",
+  "position": {
+    "x": 116,
+    "y": 116,
+    "z": 3800,
+    "height": 330,
+    "width": 690,
+    "tabOrder": 3800
+  },
+  "visual": {
+    "visualType": "treemap",
+    "query": {
+      "queryState": {
+        "Group": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "agg_medicine_velocity"
+                    }
+                  },
+                  "Property": "velocity_class"
+                }
+              },
+              "queryRef": "agg_medicine_velocity.velocity_class",
+              "nativeQueryRef": "velocity_class",
+              "active": true
+            }
+          ]
+        },
+        "Details": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "agg_medicine_velocity"
+                    }
+                  },
+                  "Property": "med_class"
+                }
+              },
+              "queryRef": "agg_medicine_velocity.med_class",
+              "nativeQueryRef": "med_class",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Velocity Packs"
+                }
+              },
+              "queryRef": "_Measures.Velocity Packs",
+              "nativeQueryRef": "Velocity Packs"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'PACKS SOLD BY VELOCITY CLASS AND MEDICINE CLASS'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

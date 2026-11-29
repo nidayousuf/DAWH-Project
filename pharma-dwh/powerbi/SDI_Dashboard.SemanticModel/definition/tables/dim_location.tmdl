@@ -1,0 +1,55 @@
+table dim_location
+	lineageTag: 7001c398-486e-45c7-9ad4-05143f5d6b3b
+
+	column location_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b917d92-3b3b-44a1-b1e8-5172a99e1bc1
+		summarizeBy: none
+		sourceColumn: location_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 0bc34627-13f6-43e5-a3b7-d0a0e8c39ea8
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: d6309473-c512-4581-b893-e19c8e304cce
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 6adc8bfe-95dd-47d3-96c6-2ead6e1b1217
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: df059f4e-6d34-4e0a-9075-8560fcd7f40e
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_location = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    sdi_dim_location = Source{[Schema="sdi",Item="dim_location"]}[Data]
+				in
+				    sdi_dim_location
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,108 @@
+table agg_medicine_velocity
+	lineageTag: 75b2f9f3-1575-45e8-9b5b-ae42e828d702
+
+	column year_quarter
+		dataType: string
+		lineageTag: 709b4fd1-dc7c-44f5-a86c-124a4e886d97
+		summarizeBy: none
+		sourceColumn: year_quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column med_id
+		dataType: string
+		lineageTag: 18415899-1182-4651-a2a1-e02bdffda286
+		summarizeBy: none
+		sourceColumn: med_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column qty_sold
+		dataType: double
+		lineageTag: 481a657b-5770-404a-a5e8-1b9f705e95b3
+		summarizeBy: sum
+		sourceColumn: qty_sold
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_sales_usd
+		dataType: double
+		lineageTag: 73873be3-d54a-4616-ab1a-5a4494a501c5
+		summarizeBy: sum
+		sourceColumn: net_sales_usd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column med_name
+		dataType: string
+		lineageTag: bcca3f75-aa91-41db-9e6b-16addd13a373
+		summarizeBy: none
+		sourceColumn: med_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column med_class
+		dataType: string
+		lineageTag: 5de61f62-0251-4a2b-b70e-6431e31ef621
+		summarizeBy: none
+		sourceColumn: med_class
+
+		annotation SummarizationSetBy = Automatic
+
+	column disease_cat
+		dataType: string
+		lineageTag: 6d08b609-bfd9-4107-a979-24176d8c4850
+		summarizeBy: none
+		sourceColumn: disease_cat
+
+		annotation SummarizationSetBy = Automatic
+
+	column cold_chain
+		dataType: string
+		lineageTag: 8a615a94-a91e-4e31-9a8d-62a91023f99e
+		summarizeBy: none
+		sourceColumn: cold_chain
+
+		annotation SummarizationSetBy = Automatic
+
+	column rank_fast
+		dataType: int64
+		formatString: 0
+		lineageTag: 44a48801-654a-4936-ba63-f20796310ed8
+		summarizeBy: sum
+		sourceColumn: rank_fast
+
+		annotation SummarizationSetBy = Automatic
+
+	column rank_slow
+		dataType: int64
+		formatString: 0
+		lineageTag: d42002ee-1afa-4fd4-aa37-5a36e4848c9e
+		summarizeBy: sum
+		sourceColumn: rank_slow
+
+		annotation SummarizationSetBy = Automatic
+
+	column velocity_class
+		dataType: string
+		lineageTag: d4aa3181-06b7-4ec6-adae-007541f9171b
+		summarizeBy: none
+		sourceColumn: velocity_class
+
+		annotation SummarizationSetBy = Automatic
+
+	partition agg_medicine_velocity = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    sdi_agg_medicine_velocity = Source{[Schema="sdi",Item="agg_medicine_velocity"]}[Data]
+				in
+				    sdi_agg_medicine_velocity
+
+	annotation PBI_ResultType = Table
+

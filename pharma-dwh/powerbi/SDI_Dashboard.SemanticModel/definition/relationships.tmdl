@@ -1,0 +1,32 @@
+relationship AutoDetected_c81dd482-8147-4d36-8bf7-08d75cd920eb
+	fromColumn: fact_sales.med_key
+	toColumn: dim_medicine.med_key
+
+relationship AutoDetected_aa334604-a537-4c8c-a360-1c4e96c95295
+	fromColumn: fact_demand.med_key
+	toColumn: dim_medicine.med_key
+
+relationship AutoDetected_d2d5fccd-b25b-4fe6-9e77-860fbd040e99
+	fromColumn: fact_sales.location_key
+	toColumn: dim_location.location_key
+
+relationship AutoDetected_624b0288-8975-491e-8f95-47d2169e760b
+	fromColumn: fact_sales.hosp_key
+	toColumn: dim_hospital.hosp_key
+
+relationship AutoDetected_e39b1139-6076-4363-8cfb-e46241118b5c
+	fromColumn: fact_demand.hosp_key
+	toColumn: dim_hospital.hosp_key
+
+relationship AutoDetected_9e157de5-5eef-4464-b5ee-afbe3dfe45c5
+	fromColumn: fact_sales.pharm_key
+	toColumn: dim_pharmacy.pharm_key
+
+relationship AutoDetected_58ba2bd6-560b-46dd-ae76-8f98d6ddb79c
+	fromColumn: fact_sales.date_key
+	toColumn: dim_date.date_key
+
+relationship AutoDetected_95ca22dc-fe16-4350-a8e1-3e592bee758f
+	fromColumn: fact_demand.date_key
+	toColumn: dim_date.date_key
+
