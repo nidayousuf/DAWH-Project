@@ -7,8 +7,38 @@ Data Analytics and Warehousing (Fall 2026) – an automated DWH + BI pipeline fo
 | Name | ERP ID |
 |---|---|
 | Nida Yousuf | [31986] |
-| Sobia Rizwan | [33901] |
-| Hassan Siddiqui | [33904] |
+| Sobia Rizwan | [33902] |
+| Hasan Jan Siddiqui | [33901] |
+
+## Phase 1(b) – BI Layer (Milestone 2)
+
+▶️ **[Watch the Phase 1(b) BI demo video](PASTE_LINK_HERE)** – shows the data mart and dashboard refreshed twice (historical → Refresh 1 → Refresh 2).
+
+| Deliverable | File |
+|---|---|
+| BI project report | [`Phase.1.BI.Report.pdf`](phase%201(b)%20deliverables/Phase.1.BI.Report.pdf) |
+| SDI Excel BI | [`SDI.Excel.BI.xlsx`](phase%201(b)%20deliverables/SDI.Excel.BI.xlsx) |
+| Power BI dashboard (PBIP) | [`pharma-dwh/powerbi/`](pharma-dwh/powerbi/) |
+| Dashboard screenshots | [`screenshots/`](phase%201(b)%20deliverables/screenshots/) |
+
+**Dashboard pages and the SDI question each answers**
+
+| Page | Question |
+|---|---|
+| SDI Overview | How are sales and demand trending, and is the warehouse up to date? |
+| Hospital Demand | Does hospital forecast match actual consumption, and where is demand unfulfilled? |
+| Channel Performance | How do revenue and gross margin compare across Retail, Hospital and E-commerce? |
+| Medicine Velocity | Which cold-chain medicines are fast-moving vs slow-moving? |
+
+**Refresh results shown in the demo**
+
+| Load | Sales rows | Demand rows | Data through |
+|---|---|---|---|
+| Historical (refresh 0) | 500,000 | 27,216 | 31-Dec-2025 |
+| Refresh 1 | 618,986 | 29,484 | 31-Mar-2026 |
+| Refresh 2 | 640,057 | 31,752 | 30-Jun-2026 |
+
+## Phase 1(a) (Milestone 1)
 
 ## Demo video
 
