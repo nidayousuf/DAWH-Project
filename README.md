@@ -1,4 +1,4 @@
-# Pharma Cold-Chain DWH – Phase 1(a): Sales & Demand Intelligence (SDI) Data Mart
+# Pharma Cold-Chain DWH – Sales & Demand Intelligence (SDI)
 
 Data Analytics and Warehousing (Fall 2026) – an automated DWH + BI pipeline for a pharmaceutical cold-chain supply chain, orchestrated with Apache Airflow.
 
