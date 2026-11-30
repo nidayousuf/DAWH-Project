@@ -1,0 +1,12 @@
+data/seed/*.csv
+data/landing/*
+data/archive/*
+data/rejected/*
+data/stream/*
+data/warehouse/*
+data/generator_state.json
+logs/
+__pycache__/
+*.pyc
+.env.local
+!data/*/.gitkeep
