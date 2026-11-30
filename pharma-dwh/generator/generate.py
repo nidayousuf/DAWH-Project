@@ -7,8 +7,10 @@ Method (per refresh = one quarter of new business):
     (sales 2024 -> 2025 = +9.1%) with +/-3% random noise per month.
   * Time shift - every date/timestamp moves forward by whole years, then dependent fields are
     recomputed (days-to-expiry, amounts, stock balances).
-  * Identity - new primary keys continue each source's sequence; foreign keys between the
-    files (batch -> shipment -> lot -> sale) are offset consistently so lineage still joins.
+  * Identity - new primary keys continue each source's sequence; foreign keys are offset
+    consistently between files.
+  * Supply chain - manufacturing, deliveries and warehouse snapshots are generated together as
+    complete order -> shipment -> lot chains (see generator/supply_chain.py), not bootstrapped.
   * SCD events - refreshes change a few master-data prices / classes so Type 2 history
     appears in Dim_Medicine.
   * Data-quality noise - about 0.2% of sales/IoT rows are deliberately corrupted to prove the
@@ -28,6 +30,7 @@ import numpy as np
 import pandas as pd
 
 from common import config
+from generator.supply_chain import generate_supply_chain, link_sales_to_lots
 
 SEED = config.SEED_DIR
 STREAM_DIR = config.DATA_DIR / "stream"
@@ -173,53 +176,22 @@ def generate(refresh: int, seed: int = 42, out_dir: Path = None):
             parts.append(df.loc[idx])
         return pd.concat(parts, ignore_index=True)
 
-    # ---------------- 02 manufacturing ----------------
+    # ---------------- 02 manufacturing, 03 deliveries, 04 warehouse (one chain) ----------------
     mfg = _load(FILES["manufacturing"])
-    new_mfg = sample_months(mfg, "OrderDate", "%Y-%m-%d", GROWTH)
-    old_batch = new_mfg.ProductionBatchID.copy()
-    old_mo = new_mfg.ManufacturingOrderID.copy()
-    new_mfg["ManufacturingOrderID"] = _seq_ids(f"MO-{months[0].year}-", 1 + state.d["offsets"].get("mo", 0),
-                                               len(new_mfg), 5)
-    state.d["offsets"]["mo"] = state.d["offsets"].get("mo", 0) + len(new_mfg)
-    yy = str(months[0].year)[2:]
-    new_mfg["ProductionBatchID"] = _offset_id(old_batch, off,
-                                              lambda p: re.sub(r"^B\d\d", f"B{yy}", p))
-    batch_map = dict(zip(old_batch, new_mfg.ProductionBatchID))
-    mo_map = dict(zip(old_mo, new_mfg.ManufacturingOrderID))
-    keep = ~new_mfg.ProductionBatchID.duplicated()
-    new_mfg = new_mfg[keep].reset_index(drop=True)
-    for c in ["OrderDate", "PlannedStartDate", "PlannedCompletionDate", "ActualStartDate",
-              "ActualCompletionDate", "QualitySampleDate", "BatchReleaseDate", "ExpiryDate"]:
-        _shift_date_col(new_mfg, c, shift, "%Y-%m-%d")
-    _shift_ts_col(new_mfg, "RecordCreatedTimestampUTC", shift)
-
-    # ---------------- 03 manufacturer deliveries (follow the new batches) ----------------
     dlv = _load(FILES["delivery"])
-    new_dlv = dlv[dlv.ProductionBatchID.isin(batch_map.keys())].copy()
-    new_dlv["ProductionBatchID"] = new_dlv.ProductionBatchID.map(batch_map)
-    new_dlv["ManufacturingOrderID"] = new_dlv.ManufacturingOrderID.map(mo_map).fillna(
-        new_dlv.ManufacturingOrderID)
-    new_dlv["ShipmentID"] = _offset_id(new_dlv.ShipmentID, off)
-    new_dlv["SSCC18"] = _offset_id(new_dlv.SSCC18, off * 10)
-    new_dlv["SealNumber"] = _offset_id(new_dlv.SealNumber, off)
-    for c in ["DispatchDate", "PromisedDeliveryDate", "ActualDeliveryDate"]:
-        _shift_date_col(new_dlv, c, shift, "%Y-%m-%d")
-
-    # ---------------- 04 warehouse daily lot snapshots ----------------
     wh = _load(FILES["warehouse"])
-    new_wh = sample_months(wh, "SnapshotDate", "%Y-%m-%d", 1.0)
-    new_wh = new_wh.drop_duplicates()
+    new_mfg, new_dlv, new_wh, lots = generate_supply_chain(mfg, dlv, wh, REFRESHES, refresh,
+                                                           GROWTH, seed)
     start_inv = _max_num(wh.InventorySnapshotID) + 1 + state.d["offsets"].get("inv", 0)
     new_wh["InventorySnapshotID"] = _seq_ids("INV-", start_inv, len(new_wh), 9)
     state.d["offsets"]["inv"] = state.d["offsets"].get("inv", 0) + len(new_wh)
-    new_wh["WarehouseLotID"] = _offset_id(new_wh.WarehouseLotID, off)
-    new_wh["InboundShipmentID"] = _offset_id(new_wh.InboundShipmentID, off)
-    new_wh["ProductionBatchID"] = _offset_id(new_wh.ProductionBatchID, off,
-                                             lambda p: re.sub(r"^B\d\d", f"B{yy}", p))
-    for c in ["SnapshotDate", "BatchExpiryDate"]:
-        _shift_date_col(new_wh, c, shift, "%Y-%m-%d")
+    # The supply chain has its own random generators. These unused draws keep the shared `rng`
+    # at the same position, so the sales, demand and IoT output stays exactly as before.
+    sample_months(mfg, "OrderDate", "%Y-%m-%d", GROWTH)
+    sample_months(wh, "SnapshotDate", "%Y-%m-%d", 1.0)
 
     # ---------------- 05 pharmacy sales ----------------
+    yy = str(months[0].year)[2:]
     sales = _load(FILES["sales"])
     new_s = sample_months(sales, "SalesDate", "%m/%d/%Y", GROWTH)
     n = len(new_s)
@@ -257,6 +229,7 @@ def generate(refresh: int, seed: int = 42, out_dir: Path = None):
     dte = (pd.to_datetime(new_s.BatchExpiryDate, format="%m/%d/%Y")
            - pd.to_datetime(new_s.SalesDate, format="%m/%d/%Y")).dt.days
     new_s["DaysToExpiryAtSale"] = dte.astype(str)
+    new_s = link_sales_to_lots(new_s, lots)   # lot, batch, expiry of stock that really exists
     new_s = new_s.sort_values("SalesTimestampUTC").reset_index(drop=True)
     new_s["SalesTransactionID"] = _seq_ids("SALE-", start_sale, n, 9)
     # deliberate data-quality defects (validation must catch them)

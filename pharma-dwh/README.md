@@ -34,7 +34,7 @@ generator ──► data/stream  ──► stream simulator ──► FastAPI /i
 
 | Layer | Implementation |
 |---|---|
-| Data oversampling | `generator/generate.py`: seasonal bootstrap of one quarter per refresh for all 7 files |
+| Data oversampling | `generator/generate.py`: one new quarter per refresh for all 7 files (seasonal bootstrap; `generator/supply_chain.py` builds manufacturing, delivery and warehouse data as complete order → shipment → lot chains) |
 | Batch ingestion | `ingestion/watcher.py` (watchdog) → `ingestion/api.py` (FastAPI) → `ingestion/loader.py` (validate + COPY) |
 | Stream ingestion | `ingestion/stream_producer.py` → `POST /ingest/stream` (latency, throughput, malformed per window) |
 | Storage & staging | PostgreSQL 16: `stg.*` (7 tables), `meta.*` (metrics), `sdi.*` (published star) |
