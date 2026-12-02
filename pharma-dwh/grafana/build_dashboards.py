@@ -245,8 +245,67 @@ overview = dashboard("dwh-overview", "0 - DE Observability (overview)", [
          ORDER BY refresh_id DESC""", 0, 8, 24, 10),
 ], refresh="10s")
 
+# --------------------------------------------------------------------------- 5 INVENTORY MART (Phase 2)
+_id[0] = 0
+LL = "meta.inv_load_log"
+LASTLOAD = f"load_id = (SELECT max(load_id) FROM {LL})"
+IM = "meta.inv_storage_metrics"
+LASTI = f"captured_at = (SELECT max(captured_at) FROM {IM})"
+IQ = "meta.inv_query_log"
+inventory = dashboard("dwh-inventory", "5 - Inventory Mart (Phase 2): refresh, storage & query layer", [
+    text("**Inventory, Expiry & Replenishment mart** - the Phase 2 pipeline (`inv_00_master_pipeline`). Each refresh moves the *as-of date* "
+         "forward and loads the daily snapshots, deliveries and manufacturing milestones up to that date. Sources: "
+         "`meta.inv_load_log`, `meta.inv_storage_metrics`, `meta.inv_query_log`, `meta.mart_refresh_log`.", 0, 0, 24, 2),
+    stat("Data through (as-of date)", f"SELECT to_char(as_of, 'DD Mon YYYY') FROM {LL} WHERE {LASTLOAD}", 0, 2, 4, 4, None,
+         "Newest daily snapshot loaded; moves forward after every refresh"),
+    stat("Snapshot rows in DWH", f"SELECT snapshot_rows FROM {LL} WHERE {LASTLOAD}", 4, 2, 4, 4, "short"),
+    stat("Delivered lines", f"SELECT delivery_lines FROM {LL} WHERE {LASTLOAD}", 8, 2, 4, 4, "short"),
+    stat("Open manufacturing orders", f"SELECT open_orders FROM {LL} WHERE {LASTLOAD}", 12, 2, 4, 4, "short",
+         "Orders placed but not yet released on the as-of date (accumulating snapshot)"),
+    stat("Stockout pairs", f"SELECT pairs_stockout FROM {LL} WHERE {LASTLOAD}", 16, 2, 4, 4, "short",
+         thresholds=[{"color": "green", "value": None}, {"color": "orange", "value": 10}, {"color": "red", "value": 25}]),
+    stat("FEFO compliance %", f"SELECT fefo_compliance_pct FROM {LL} WHERE {LASTLOAD}", 20, 2, 4, 4, "percent", decimals=1),
+    table("What each refresh added", f"""SELECT refresh_label AS refresh, as_of AS "as-of date", new_snapshot_days AS "new snapshot days",
+            new_snapshot_rows AS "new snapshot rows", delivery_lines AS "delivered lines", in_transit_lines AS "in transit",
+            manufacturing_orders AS orders, open_orders AS "open orders", executed_at FROM {LL} ORDER BY load_id""", 0, 6, 24, 7),
+    bar("Stock status of warehouse-medicine pairs after each refresh", f"""SELECT refresh_label, pairs_stockout AS "Stockout",
+            pairs_at_risk AS "Stockout risk", pairs_healthy AS "Healthy", pairs_overstock AS "Overstock" FROM {LL} ORDER BY load_id""",
+        0, 13, 12, 9, False, "short", stacking="normal"),
+    bar("Expiry exposure and suggestions after each refresh (packs)", f"""SELECT refresh_label, projected_expiry_packs AS "Projected expiry (I1)",
+            suggested_order_packs AS "Suggested order (I2)", suggested_transfer_packs AS "Suggested transfer (I4)" FROM {LL} ORDER BY load_id""",
+        12, 13, 12, 9, False, "short"),
+    bar("Rows added per refresh by table", """SELECT refresh_label, sum(rows_inserted) FILTER (WHERE object_name='inv.fact_inventory_snapshot') AS "Inventory snapshot",
+            sum(rows_inserted) FILTER (WHERE object_name='inv.fact_delivery') AS "Delivery", sum(rows_inserted) FILTER (WHERE object_name='inv.fact_manufacturing') AS "Manufacturing"
+         FROM meta.mart_refresh_log WHERE mart='INV' AND object_name LIKE 'inv.fact%' GROUP BY 1 ORDER BY min(refresh_id)""", 0, 22, 12, 9, False, "short"),
+    table("Mart refresh history (INV)", """SELECT refresh_label, object_name, rows_before, rows_after, rows_inserted, duration_seconds, status, finished_at
+         FROM meta.mart_refresh_log WHERE mart='INV' ORDER BY refresh_id DESC LIMIT 60""", 12, 22, 12, 9),
+    stat("Rows in INV mart", f"SELECT sum(row_count) FROM {IM} WHERE {LASTI} AND layer LIKE 'inv_%'", 0, 31, 6, 4, "short"),
+    stat("DuckDB file (all marts)", f"SELECT size_mb FROM {IM} WHERE {LASTI} AND layer='file'", 6, 31, 6, 4, "decmbytes", decimals=1),
+    stat("Snapshot date coverage (days)", f"SELECT date_span_days FROM {IM} WHERE {LASTI} AND object_name='inv.fact_inventory_snapshot'", 12, 31, 6, 4, "short",
+         "MAX(snapshot date) - MIN(snapshot date); grows with each refresh"),
+    stat("Snapshot fact size (MB)", f"SELECT size_mb FROM {IM} WHERE {LASTI} AND object_name='inv.fact_inventory_snapshot'", 18, 31, 6, 4, "decmbytes", decimals=1,
+         desc="Postgres size including its monthly partitions"),
+    bar("INV mart rows by table", f"SELECT object_name, row_count FROM {IM} WHERE {LASTI} AND layer LIKE 'inv_%' ORDER BY row_count DESC", 0, 35, 12, 10, True, "short"),
+    table("Date coverage of the facts and summary tables", f"""SELECT object_name, min_date, max_date, date_span_days, distinct_months
+         FROM {IM} WHERE {LASTI} AND min_date IS NOT NULL ORDER BY object_name""", 12, 35, 12, 10),
+    stat("Queries executed", f"SELECT count(*) FROM {IQ} WHERE {LABEL_FILTER}", 0, 45, 5, 4, "short"),
+    stat("Query Error Rate", f"SELECT 100.0*count(*) FILTER (WHERE status='FAILED')/NULLIF(count(*),0) FROM {IQ} WHERE {LABEL_FILTER}", 5, 45, 5, 4, "percent",
+         "Failed / total executed x 100 (includes one deliberate negative test)", 2,
+         [{"color": "green", "value": None}, {"color": "orange", "value": 1}, {"color": "red", "value": 10}]),
+    stat("Avg execution time", f"SELECT avg(duration_ms) FROM {IQ} WHERE {LABEL_FILTER} AND status='SUCCESS'", 10, 45, 5, 4, "ms", decimals=2),
+    stat("p95 execution time", f"SELECT percentile_cont(0.95) WITHIN GROUP (ORDER BY duration_ms) FROM {IQ} WHERE {LABEL_FILTER} AND status='SUCCESS'", 15, 45, 4, 4, "ms", decimals=2),
+    stat("Speed-up from the summary table", f"""SELECT avg(duration_ms) FILTER (WHERE query_variant='base_star')/NULLIF(avg(duration_ms) FILTER (WHERE query_variant='optimized_aggregate'),0)
+         FROM {IQ} WHERE {LABEL_FILTER} AND status='SUCCESS' AND query_name IN (SELECT query_name FROM {IQ} WHERE query_variant='optimized_aggregate')""", 19, 45, 5, 4, "x", decimals=1,
+         desc="Average time of the lot-level (base) query / the same question answered from inv.agg_stock_daily"),
+    bar("Average Query Execution Time (ms) per dashboard widget", f"""SELECT query_name, avg(duration_ms) FILTER (WHERE query_variant='base_star') AS "lot-level fact",
+            avg(duration_ms) FILTER (WHERE query_variant='optimized_aggregate') AS "summary table" FROM {IQ}
+         WHERE {LABEL_FILTER} AND status='SUCCESS' GROUP BY 1 ORDER BY 1""", 0, 49, 16, 10, False, "ms"),
+    table("Failed queries", f"""SELECT executed_at, query_name, widget, error_message FROM {IQ} WHERE status='FAILED' AND {LABEL_FILTER} ORDER BY executed_at DESC""", 16, 49, 8, 10),
+], [label_var("inv_query_log")], refresh="30s")
+
 OUT.mkdir(exist_ok=True)
 for name, d in [("00_de_observability", overview), ("01_batch_ingestion", batch),
-                ("02_stream_ingestion", stream), ("03_storage", storage), ("04_query_layer", query)]:
+                ("02_stream_ingestion", stream), ("03_storage", storage), ("04_query_layer", query),
+                    ("05_inventory_mart", inventory)]:
     (OUT / f"{name}.json").write_text(json.dumps(d, indent=2))
     print("wrote", name)
