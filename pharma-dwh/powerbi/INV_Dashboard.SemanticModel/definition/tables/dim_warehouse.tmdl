@@ -1,0 +1,123 @@
+table dim_warehouse
+	lineageTag: 9d1047e6-967b-5190-9bb0-801537533667
+
+	column warehouse_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e818f7d2-116c-5bf1-aca5-e289d632e145
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+		annotation SummarizationSetBy = User
+
+	column warehouse_id
+		dataType: string
+		lineageTag: 4b95885f-bad0-509d-ad40-778bf8aa4538
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+		annotation SummarizationSetBy = User
+
+	column warehouse_gln
+		dataType: string
+		lineageTag: 1fd305f8-654e-5793-b2aa-9b26a2c81ac5
+		summarizeBy: none
+		sourceColumn: warehouse_gln
+
+		annotation SummarizationSetBy = User
+
+	column warehouse_name
+		dataType: string
+		lineageTag: 847bced6-77c1-546d-af06-62f2a7288637
+		summarizeBy: none
+		sourceColumn: warehouse_name
+
+		annotation SummarizationSetBy = User
+
+	column city
+		dataType: string
+		lineageTag: af444fa6-617b-5cea-a87c-98dba713bcd5
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = User
+
+	column state
+		dataType: string
+		lineageTag: 3b6b2d7b-bd01-5268-bd2f-adf7165651be
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = User
+
+	column country
+		dataType: string
+		lineageTag: af583856-f39d-520c-8835-146331171cb0
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = User
+
+	column capacity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: 059bf08f-3c71-54c0-bfe0-7a15837d372d
+		summarizeBy: none
+		sourceColumn: capacity_packs
+
+		annotation SummarizationSetBy = User
+
+	column eff_start_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 2566c0bb-e453-5e6f-976c-4e5dd4c5efcf
+		summarizeBy: none
+		sourceColumn: eff_start_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column eff_end_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 1f2a3119-bb81-57ca-b8f9-7b15a8d75e53
+		summarizeBy: none
+		sourceColumn: eff_end_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_current
+		dataType: string
+		lineageTag: 9698ecc2-5a56-5b2d-bcab-99a81a3b4f6c
+		summarizeBy: none
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = User
+
+	column region
+		dataType: string
+		lineageTag: fab38ac3-194f-52cb-9e64-018f5eb80631
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = User
+
+	column 'Short Name' = SUBSTITUTE ( SUBSTITUTE ( dim_warehouse[warehouse_name], " Distribution Center", "" ), " Cold Chain Hub", " Hub" )
+		dataType: string
+		lineageTag: 220fe191-7200-56cf-9240-5c243ea5cd54
+		summarizeBy: none
+
+	partition dim_warehouse = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    inv_dim_warehouse = Source{[Schema="inv",Item="dim_warehouse"]}[Data]
+				in
+				    inv_dim_warehouse
+
+	annotation PBI_ResultType = Table
+

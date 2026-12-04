@@ -1,0 +1,265 @@
+table fact_manufacturing
+	lineageTag: d538fb6a-5ccd-5ae5-b09d-7630cae8a834
+
+	column mfg_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 8dd6a752-7c24-5e0f-b068-72348ddb7ce9
+		summarizeBy: none
+		sourceColumn: mfg_key
+
+		annotation SummarizationSetBy = User
+
+	column order_datekey
+		dataType: int64
+		formatString: 0
+		lineageTag: 37179a9a-028d-5b4e-992e-e66806b1fb5b
+		summarizeBy: none
+		sourceColumn: order_datekey
+
+		annotation SummarizationSetBy = User
+
+	column planstart_datekey
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ca35c93-cbf4-5631-aa38-85d16b36f56a
+		summarizeBy: none
+		sourceColumn: planstart_datekey
+
+		annotation SummarizationSetBy = User
+
+	column planend_datekey
+		dataType: int64
+		formatString: 0
+		lineageTag: 4284917c-f05c-52ad-ae48-1ba120acda21
+		summarizeBy: none
+		sourceColumn: planend_datekey
+
+		annotation SummarizationSetBy = User
+
+	column actualstart_datekey
+		dataType: int64
+		formatString: 0
+		lineageTag: 21fccf5c-a57e-535e-aead-054d0b7d605b
+		summarizeBy: none
+		sourceColumn: actualstart_datekey
+
+		annotation SummarizationSetBy = User
+
+	column actualend_datekey
+		dataType: int64
+		formatString: 0
+		lineageTag: 407d908b-eb14-5bf1-a1d4-640d7de42e6a
+		summarizeBy: none
+		sourceColumn: actualend_datekey
+
+		annotation SummarizationSetBy = User
+
+	column sample_datekey
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a18803a-f76f-5ee7-9f0e-c52775c34d27
+		summarizeBy: none
+		sourceColumn: sample_datekey
+
+		annotation SummarizationSetBy = User
+
+	column release_datekey
+		dataType: int64
+		formatString: 0
+		lineageTag: 37c34e4f-f8c3-5155-b424-22bb16bfb44a
+		summarizeBy: none
+		sourceColumn: release_datekey
+
+		annotation SummarizationSetBy = User
+
+	column med_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6497c22b-55fa-58e6-8c7f-3252dccf0b5f
+		summarizeBy: none
+		sourceColumn: med_key
+
+		annotation SummarizationSetBy = User
+
+	column plant_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1464642d-0be2-51ad-8d3e-a005286a4e99
+		summarizeBy: none
+		sourceColumn: plant_key
+
+		annotation SummarizationSetBy = User
+
+	column batch_key
+		dataType: int64
+		formatString: 0
+		lineageTag: bfba3279-e334-5d40-bb42-0b4d330facc6
+		summarizeBy: none
+		sourceColumn: batch_key
+
+		annotation SummarizationSetBy = User
+
+	column prodflags_key
+		dataType: int64
+		formatString: 0
+		lineageTag: bf7ecf40-2894-5996-a0bb-a5eab0e19da2
+		summarizeBy: none
+		sourceColumn: prodflags_key
+
+		annotation SummarizationSetBy = User
+
+	column mfg_orderid
+		dataType: string
+		lineageTag: ec678b2e-c661-525b-9d93-13c8543853b8
+		summarizeBy: none
+		sourceColumn: mfg_orderid
+
+		annotation SummarizationSetBy = User
+
+	column qty_planned
+		dataType: int64
+		formatString: 0
+		lineageTag: 529c308e-1e81-5531-8453-1a9e16acdd34
+		summarizeBy: none
+		sourceColumn: qty_planned
+
+		annotation SummarizationSetBy = User
+
+	column qty_produced
+		dataType: int64
+		formatString: 0
+		lineageTag: 84ba654a-133a-579d-b9e4-15cc2c13e6a8
+		summarizeBy: none
+		sourceColumn: qty_produced
+
+		annotation SummarizationSetBy = User
+
+	column qty_rejected
+		dataType: int64
+		formatString: 0
+		lineageTag: 32d53d6d-6b50-59ed-8b9f-0220d5dc55d0
+		summarizeBy: none
+		sourceColumn: qty_rejected
+
+		annotation SummarizationSetBy = User
+
+	column qty_released
+		dataType: int64
+		formatString: 0
+		lineageTag: 2cc3e594-955e-52f0-8f94-0ee04a220153
+		summarizeBy: none
+		sourceColumn: qty_released
+
+		annotation SummarizationSetBy = User
+
+	column yield_pct
+		dataType: double
+		lineageTag: e06e2942-c454-52aa-ae37-9e04d1a8581f
+		summarizeBy: none
+		sourceColumn: yield_pct
+
+		annotation SummarizationSetBy = User
+
+	column setup_hours
+		dataType: double
+		lineageTag: eebc202a-0be3-5736-aaa6-df6bdda872b5
+		summarizeBy: none
+		sourceColumn: setup_hours
+
+		annotation SummarizationSetBy = User
+
+	column run_hours
+		dataType: double
+		lineageTag: 69a3d1b4-9de9-5e79-8801-6d1d1be1a239
+		summarizeBy: none
+		sourceColumn: run_hours
+
+		annotation SummarizationSetBy = User
+
+	column downtime_hours
+		dataType: double
+		lineageTag: 6197efc1-336d-574c-9ef5-eda66a6c314a
+		summarizeBy: none
+		sourceColumn: downtime_hours
+
+		annotation SummarizationSetBy = User
+
+	column delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: c51753ef-324d-56a8-bf9e-f79bc96addc3
+		summarizeBy: none
+		sourceColumn: delay_days
+
+		annotation SummarizationSetBy = User
+
+	column labor_cost_usd
+		dataType: double
+		lineageTag: 0d6cea91-eb1f-5573-9e2d-a5b3d12b2b43
+		summarizeBy: none
+		sourceColumn: labor_cost_usd
+
+		annotation SummarizationSetBy = User
+
+	column material_cost_usd
+		dataType: double
+		lineageTag: 45021282-46a3-5446-89a0-deeb2e803c01
+		summarizeBy: none
+		sourceColumn: material_cost_usd
+
+		annotation SummarizationSetBy = User
+
+	column overhead_cost_usd
+		dataType: double
+		lineageTag: ff190dca-670b-52c5-b0ff-ee8adc117849
+		summarizeBy: none
+		sourceColumn: overhead_cost_usd
+
+		annotation SummarizationSetBy = User
+
+	column total_cost_usd
+		dataType: double
+		lineageTag: 0a1c1117-1a74-5a0d-842f-aec8c5ed7327
+		summarizeBy: none
+		sourceColumn: total_cost_usd
+
+		annotation SummarizationSetBy = User
+
+	column cost_perpack_usd
+		dataType: double
+		lineageTag: 7225ebcb-523b-50c8-b819-ef9c8bc326f7
+		summarizeBy: none
+		sourceColumn: cost_perpack_usd
+
+		annotation SummarizationSetBy = User
+
+	column planned_leaddays
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e6fdec0-0f1c-5744-8e72-93f83300d7e2
+		summarizeBy: none
+		sourceColumn: planned_leaddays
+
+		annotation SummarizationSetBy = User
+
+	column ordertorelease_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 7607f2c9-bcd8-594c-9faf-6fc54dd7c799
+		summarizeBy: none
+		sourceColumn: ordertorelease_days
+
+		annotation SummarizationSetBy = User
+
+	partition fact_manufacturing = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    inv_fact_manufacturing = Source{[Schema="inv",Item="fact_manufacturing"]}[Data]
+				in
+				    inv_fact_manufacturing
+
+	annotation PBI_ResultType = Table
+

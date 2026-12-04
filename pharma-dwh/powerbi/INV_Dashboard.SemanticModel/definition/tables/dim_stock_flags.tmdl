@@ -1,0 +1,71 @@
+table dim_stock_flags
+	lineageTag: 3f8b21fa-8c96-54dc-9056-30c7004251d3
+
+	column stockflags_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 73aa8c77-c4dc-56e0-9620-c056d052b8ce
+		summarizeBy: none
+		sourceColumn: stockflags_key
+
+		annotation SummarizationSetBy = User
+
+	column inventory_status
+		dataType: string
+		lineageTag: f6582ee8-e852-5c98-abeb-551acb7dc1f2
+		summarizeBy: none
+		sourceColumn: inventory_status
+
+		annotation SummarizationSetBy = User
+
+	column stockout_flag
+		dataType: string
+		lineageTag: 64ae3eaa-99d0-5d7d-8d21-23bd3f6b71ad
+		summarizeBy: none
+		sourceColumn: stockout_flag
+
+		annotation SummarizationSetBy = User
+
+	column nearexpiry_flag
+		dataType: string
+		lineageTag: 8065bcf4-e93f-5669-a433-37584695441f
+		summarizeBy: none
+		sourceColumn: nearexpiry_flag
+
+		annotation SummarizationSetBy = User
+
+	column fefo_flag
+		dataType: string
+		lineageTag: 2097bcf4-6e4f-551c-a8b1-7e62b6a10000
+		summarizeBy: none
+		sourceColumn: fefo_flag
+
+		annotation SummarizationSetBy = User
+
+	column cyclecount_flag
+		dataType: string
+		lineageTag: 4117f5a6-d898-5a0f-aa40-df8f08a476ab
+		summarizeBy: none
+		sourceColumn: cyclecount_flag
+
+		annotation SummarizationSetBy = User
+
+	column activity_status
+		dataType: string
+		lineageTag: 146985aa-0494-5ed8-9e22-f5046f781d9a
+		summarizeBy: none
+		sourceColumn: activity_status
+
+		annotation SummarizationSetBy = User
+
+	partition dim_stock_flags = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    inv_dim_stock_flags = Source{[Schema="inv",Item="dim_stock_flags"]}[Data]
+				in
+				    inv_dim_stock_flags
+
+	annotation PBI_ResultType = Table
+

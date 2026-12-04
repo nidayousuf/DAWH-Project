@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "INV_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3c48b63c-1fa4-5fdd-bbec-c305c8303bd6"
+  }
+}

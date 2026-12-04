@@ -1,0 +1,87 @@
+table dim_production_flags
+	lineageTag: 5c597f01-6938-5b02-a7b3-a3492a3346a0
+
+	column prodflags_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 45faf09b-187f-5c8c-bdd8-01f5bc13fb7b
+		summarizeBy: none
+		sourceColumn: prodflags_key
+
+		annotation SummarizationSetBy = User
+
+	column batch_status
+		dataType: string
+		lineageTag: 71bb0a5f-9a0f-515e-8717-1c7eb19e90e4
+		summarizeBy: none
+		sourceColumn: batch_status
+
+		annotation SummarizationSetBy = User
+
+	column qualitytest_status
+		dataType: string
+		lineageTag: e9fecc37-87fa-56f3-987e-c4f8a3cadaa0
+		summarizeBy: none
+		sourceColumn: qualitytest_status
+
+		annotation SummarizationSetBy = User
+
+	column deviation_flag
+		dataType: string
+		lineageTag: 48ab9cc2-1032-58af-a837-f5beeb0fe2e9
+		summarizeBy: none
+		sourceColumn: deviation_flag
+
+		annotation SummarizationSetBy = User
+
+	column deviation_category
+		dataType: string
+		lineageTag: 20acd148-a570-5d83-8730-251bc954d1bd
+		summarizeBy: none
+		sourceColumn: deviation_category
+
+		annotation SummarizationSetBy = User
+
+	column delay_reason
+		dataType: string
+		lineageTag: 9dd9a9f4-c512-5c18-b218-d4f1d0a4d3fc
+		summarizeBy: none
+		sourceColumn: delay_reason
+
+		annotation SummarizationSetBy = User
+
+	column mfg_priority
+		dataType: string
+		lineageTag: 0ab458f2-591f-5c57-98cc-dd295de3e306
+		summarizeBy: none
+		sourceColumn: mfg_priority
+
+		annotation SummarizationSetBy = User
+
+	column planningrun_type
+		dataType: string
+		lineageTag: cfefbc51-95d6-5532-9571-bd0af751df2a
+		summarizeBy: none
+		sourceColumn: planningrun_type
+
+		annotation SummarizationSetBy = User
+
+	column demandsignal_source
+		dataType: string
+		lineageTag: 9ebcf55a-27e9-5da3-8235-c8bed4fa64b5
+		summarizeBy: none
+		sourceColumn: demandsignal_source
+
+		annotation SummarizationSetBy = User
+
+	partition dim_production_flags = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    inv_dim_production_flags = Source{[Schema="inv",Item="dim_production_flags"]}[Data]
+				in
+				    inv_dim_production_flags
+
+	annotation PBI_ResultType = Table
+

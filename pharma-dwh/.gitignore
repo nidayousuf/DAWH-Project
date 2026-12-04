@@ -10,3 +10,5 @@ __pycache__/
 *.pyc
 .env.local
 !data/*/.gitkeep
+powerbi/*/.pbi/cache.abf
+powerbi/*/.pbi/localSettings.json

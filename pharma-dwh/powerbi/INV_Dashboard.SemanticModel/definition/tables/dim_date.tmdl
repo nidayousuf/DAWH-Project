@@ -1,0 +1,91 @@
+table dim_date
+	lineageTag: d6e3ed8f-61ec-529c-bfb0-449878614582
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c8c5b74b-f0e0-5ec1-a94d-bf8aa488913a
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	column month_start_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: a4c286c7-7052-5cce-a1f9-78e5ea6dd6f0
+		summarizeBy: none
+		sourceColumn: month_start_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column month_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 78e08f21-8a88-5eba-9cf9-d3f033421814
+		summarizeBy: none
+		sourceColumn: month_no
+
+		annotation SummarizationSetBy = User
+
+	column month_name
+		dataType: string
+		lineageTag: 562520cc-1414-513f-9b59-ed14a3b11e38
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_no
+
+		annotation SummarizationSetBy = User
+
+	column quarter
+		dataType: string
+		lineageTag: 92d625bd-de5a-595f-865d-b088140565c6
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = User
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b1eedb7-d2c0-5ab9-a44c-f8fe5592aa42
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column days_in_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 79ce54cd-a58a-559f-8c6a-50fb9805d3b2
+		summarizeBy: none
+		sourceColumn: days_in_month
+
+		annotation SummarizationSetBy = User
+
+	column full_date
+		dataType: dateTime
+		isKey
+		formatString: dd-mmm-yyyy
+		lineageTag: 35f557a2-bcce-599d-9e26-ec995f159e9e
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    sdi_dim_date = Source{[Schema="sdi",Item="dim_date"]}[Data]
+				in
+				    sdi_dim_date
+
+	annotation PBI_ResultType = Table
+

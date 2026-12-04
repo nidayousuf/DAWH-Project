@@ -1,0 +1,77 @@
+table dim_carrier
+	lineageTag: 5ef70b6d-e3ed-5d4d-b1db-d09b666f1c2d
+
+	column carrier_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 00d0c58f-96d7-58ad-b9e2-741bbe217bf8
+		summarizeBy: none
+		sourceColumn: carrier_key
+
+		annotation SummarizationSetBy = User
+
+	column carrier_id
+		dataType: string
+		lineageTag: 2fc02909-046e-5aa1-b5c9-f229ba114d64
+		summarizeBy: none
+		sourceColumn: carrier_id
+
+		annotation SummarizationSetBy = User
+
+	column carrier_name
+		dataType: string
+		lineageTag: be4a2f12-94bd-5232-9570-c9fc79a87c4d
+		summarizeBy: none
+		sourceColumn: carrier_name
+
+		annotation SummarizationSetBy = User
+
+	column transport_mode
+		dataType: string
+		lineageTag: af279a0c-7fcb-5e75-9e00-26a4b00497e8
+		summarizeBy: none
+		sourceColumn: transport_mode
+
+		annotation SummarizationSetBy = User
+
+	column eff_start_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 797bc6e8-b4c8-545f-95d1-b5c1553b0568
+		summarizeBy: none
+		sourceColumn: eff_start_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column eff_end_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 79cf9611-c065-556e-8e69-25c4af9ee40f
+		summarizeBy: none
+		sourceColumn: eff_end_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_current
+		dataType: string
+		lineageTag: 9cb77b77-9195-5675-b24b-1e48a6c643bf
+		summarizeBy: none
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = User
+
+	partition dim_carrier = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    inv_dim_carrier = Source{[Schema="inv",Item="dim_carrier"]}[Data]
+				in
+				    inv_dim_carrier
+
+	annotation PBI_ResultType = Table
+

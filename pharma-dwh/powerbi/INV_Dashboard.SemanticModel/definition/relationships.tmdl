@@ -1,0 +1,141 @@
+relationship ae6358ee-d5a6-54d6-bb3a-d41e0ab27cc2
+	fromColumn: fact_inventory_snapshot.snapshot_datekey
+	toColumn: dim_date.date_key
+
+relationship 53d56d2e-bd57-5764-b3dd-153e0a9ec2de
+	isActive: false
+	fromColumn: fact_inventory_snapshot.expiry_datekey
+	toColumn: dim_date.date_key
+
+relationship 49e5a9bf-e8d5-50dd-8b2c-67a2074f7272
+	fromColumn: fact_inventory_snapshot.med_key
+	toColumn: dim_medicine.med_key
+
+relationship ef00e954-e51b-54cf-b275-b7ec7246469d
+	fromColumn: fact_inventory_snapshot.warehouse_key
+	toColumn: dim_warehouse.warehouse_key
+
+relationship c7e803ba-459a-52e8-9c75-4fb6338dd769
+	fromColumn: fact_inventory_snapshot.zone_key
+	toColumn: dim_storage_zone.zone_key
+
+relationship 6aa479c8-8dbe-55ae-aa56-9b41dd80a2f1
+	fromColumn: fact_inventory_snapshot.batch_key
+	toColumn: dim_batch.batch_key
+
+relationship 89b4f582-a9bd-5c01-8d3d-af680328f63e
+	fromColumn: fact_inventory_snapshot.stockflags_key
+	toColumn: dim_stock_flags.stockflags_key
+
+relationship 21c4c135-c7c0-5db2-9164-a6ea3b6fd449
+	fromColumn: fact_delivery.dispatch_datekey
+	toColumn: dim_date.date_key
+
+relationship 4beaba8d-d0a7-549e-920f-39b6892b0747
+	isActive: false
+	fromColumn: fact_delivery.promised_datekey
+	toColumn: dim_date.date_key
+
+relationship 60cff234-d4ca-51ff-a828-5807ced3df96
+	isActive: false
+	fromColumn: fact_delivery.delivered_datekey
+	toColumn: dim_date.date_key
+
+relationship 71ab0d2f-5661-558a-a67c-02e3f2851401
+	fromColumn: fact_delivery.med_key
+	toColumn: dim_medicine.med_key
+
+relationship 57b9fab7-d4b1-57a4-9879-3974c8c2f113
+	fromColumn: fact_delivery.plant_key
+	toColumn: dim_plant.plant_key
+
+relationship 92ad5846-8a8f-504b-8026-018050b81731
+	fromColumn: fact_delivery.warehouse_key
+	toColumn: dim_warehouse.warehouse_key
+
+relationship 04ae3355-5ede-5670-a3f6-67477e98ae93
+	fromColumn: fact_delivery.carrier_key
+	toColumn: dim_carrier.carrier_key
+
+relationship 7b429990-bcfe-5cc3-9b34-81078d76f81b
+	fromColumn: fact_delivery.batch_key
+	toColumn: dim_batch.batch_key
+
+relationship f0210908-33c0-5e93-b6ba-16294547c2bc
+	fromColumn: fact_delivery.deliveryflags_key
+	toColumn: dim_delivery_flags.deliveryflags_key
+
+relationship 4ef7dcae-37f0-5617-9254-ac67f925ecbb
+	fromColumn: fact_manufacturing.order_datekey
+	toColumn: dim_date.date_key
+
+relationship b28d1a31-a708-5a96-8c09-6284e64ade8b
+	isActive: false
+	fromColumn: fact_manufacturing.planstart_datekey
+	toColumn: dim_date.date_key
+
+relationship f90fbf2d-117b-5132-ba0a-86c8717221e1
+	isActive: false
+	fromColumn: fact_manufacturing.planend_datekey
+	toColumn: dim_date.date_key
+
+relationship c3aa6ef7-1d4b-5a87-8c04-e7300da15dc6
+	isActive: false
+	fromColumn: fact_manufacturing.actualstart_datekey
+	toColumn: dim_date.date_key
+
+relationship f12d51b2-673c-5819-bcc3-befdc88d014d
+	isActive: false
+	fromColumn: fact_manufacturing.actualend_datekey
+	toColumn: dim_date.date_key
+
+relationship 5731bd27-d437-51e2-9b21-fb0248748177
+	isActive: false
+	fromColumn: fact_manufacturing.sample_datekey
+	toColumn: dim_date.date_key
+
+relationship f5516d31-9b20-5bc6-b235-706463f9cc2d
+	isActive: false
+	fromColumn: fact_manufacturing.release_datekey
+	toColumn: dim_date.date_key
+
+relationship d8d2c00b-82de-585a-999f-e32886c50838
+	fromColumn: fact_manufacturing.med_key
+	toColumn: dim_medicine.med_key
+
+relationship b38e135d-7f94-504b-a7ce-3eea606ac025
+	fromColumn: fact_manufacturing.plant_key
+	toColumn: dim_plant.plant_key
+
+relationship ce9a4aee-f78e-579e-a4de-09bd63760815
+	fromColumn: fact_manufacturing.batch_key
+	toColumn: dim_batch.batch_key
+
+relationship 4b0b6a44-1e9c-584d-80f3-3d6e83c629c8
+	fromColumn: fact_manufacturing.prodflags_key
+	toColumn: dim_production_flags.prodflags_key
+
+relationship f4adcb34-cd27-520b-a8ab-b8c67c0643bc
+	fromColumn: agg_stock_daily.snapshot_datekey
+	toColumn: dim_date.date_key
+
+relationship ab03da0a-0131-5954-a31d-b0c975d904d1
+	fromColumn: agg_stock_daily.warehouse_key
+	toColumn: dim_warehouse.warehouse_key
+
+relationship 52b00bb8-10d8-5b5d-a2be-fef39027f321
+	fromColumn: agg_stock_daily.med_key
+	toColumn: dim_medicine.med_key
+
+relationship 6466a5f3-9e73-5402-a47b-731a2d388c6d
+	fromColumn: agg_transfer_suggestion.snapshot_datekey
+	toColumn: dim_date.date_key
+
+relationship 48d18938-fdac-5daa-92f9-8cec8f7ac35e
+	fromColumn: agg_transfer_suggestion.med_key
+	toColumn: dim_medicine.med_key
+
+relationship a010d0a0-52e7-51f7-86ce-db742ee1b7cc
+	fromColumn: agg_transfer_suggestion.from_warehousekey
+	toColumn: dim_warehouse.warehouse_key
+

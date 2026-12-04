@@ -1,0 +1,219 @@
+table dim_medicine
+	lineageTag: 896cd219-0ea0-5f5e-9f7d-a677f79d5f5f
+
+	column med_key
+		dataType: int64
+		formatString: 0
+		lineageTag: dc3dbcd0-010f-5aa2-a551-31070896341c
+		summarizeBy: none
+		sourceColumn: med_key
+
+		annotation SummarizationSetBy = User
+
+	column med_id
+		dataType: string
+		lineageTag: b706585b-4f7f-559e-8ea6-dc6c58805f48
+		summarizeBy: none
+		sourceColumn: med_id
+
+		annotation SummarizationSetBy = User
+
+	column internal_sku
+		dataType: string
+		lineageTag: 0fda7cd0-57b9-5303-806c-8c17b257cfb5
+		summarizeBy: none
+		sourceColumn: internal_sku
+
+		annotation SummarizationSetBy = User
+
+	column gtin14
+		dataType: string
+		lineageTag: 16c170a0-cbf8-553e-b979-b1841af9c5cb
+		summarizeBy: none
+		sourceColumn: gtin14
+
+		annotation SummarizationSetBy = User
+
+	column med_name
+		dataType: string
+		lineageTag: 5162229c-24e7-52ac-8d45-36945d5b243a
+		summarizeBy: none
+		sourceColumn: med_name
+
+		annotation SummarizationSetBy = User
+
+	column icd10_code
+		dataType: string
+		lineageTag: f47e8fed-68bf-5195-bdac-541f7c5ed4d6
+		summarizeBy: none
+		sourceColumn: icd10_code
+
+		annotation SummarizationSetBy = User
+
+	column disease_cat
+		dataType: string
+		lineageTag: e6814dff-c685-5ec3-8b9a-92d624a37095
+		summarizeBy: none
+		sourceColumn: disease_cat
+
+		annotation SummarizationSetBy = User
+
+	column med_class
+		dataType: string
+		lineageTag: 2fe2955f-9288-5159-8b1f-9d2517d4c384
+		summarizeBy: none
+		sourceColumn: med_class
+
+		annotation SummarizationSetBy = User
+
+	column dosage_strength
+		dataType: string
+		lineageTag: 98ac3f80-0434-5370-90bf-10688d688da2
+		summarizeBy: none
+		sourceColumn: dosage_strength
+
+		annotation SummarizationSetBy = User
+
+	column admin_route
+		dataType: string
+		lineageTag: c72151ad-e856-5ed7-8066-c87e1800839e
+		summarizeBy: none
+		sourceColumn: admin_route
+
+		annotation SummarizationSetBy = User
+
+	column pack_size
+		dataType: string
+		lineageTag: 98a3fd25-43fa-5144-b459-21e1f4439a9e
+		summarizeBy: none
+		sourceColumn: pack_size
+
+		annotation SummarizationSetBy = User
+
+	column presc_class
+		dataType: string
+		lineageTag: be6c400f-d59e-5693-ab21-0898f0a8552b
+		summarizeBy: none
+		sourceColumn: presc_class
+
+		annotation SummarizationSetBy = User
+
+	column legal_controlled
+		dataType: string
+		lineageTag: a80d1e86-99ad-5c80-a5ac-62696b8a99af
+		summarizeBy: none
+		sourceColumn: legal_controlled
+
+		annotation SummarizationSetBy = User
+
+	column cold_chain
+		dataType: string
+		lineageTag: 4a4c64b4-87f2-56d3-9310-fd9f12bc974a
+		summarizeBy: none
+		sourceColumn: cold_chain
+
+		annotation SummarizationSetBy = User
+
+	column shelf_life_months
+		dataType: int64
+		formatString: 0
+		lineageTag: dd0b472c-71e9-5b03-ad03-59913246ab9a
+		summarizeBy: none
+		sourceColumn: shelf_life_months
+
+		annotation SummarizationSetBy = User
+
+	column eff_start_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: d031ed15-817e-591c-a26b-e71ce964c89f
+		summarizeBy: none
+		sourceColumn: eff_start_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column eff_end_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 78fa19fc-db30-5437-a38d-f1a32e957253
+		summarizeBy: none
+		sourceColumn: eff_end_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_current
+		dataType: string
+		lineageTag: 0a609de4-6a93-5fb5-9804-0f9abbd63f5b
+		summarizeBy: none
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = User
+
+	column safety_stockdays
+		dataType: int64
+		formatString: 0
+		lineageTag: 89a76b03-9579-568f-98cc-0e4c17fd4dea
+		summarizeBy: none
+		sourceColumn: safety_stockdays
+
+		annotation SummarizationSetBy = User
+
+	column reorder_cycledays
+		dataType: int64
+		formatString: 0
+		lineageTag: cb52deea-0954-511e-846d-da531bc87675
+		summarizeBy: none
+		sourceColumn: reorder_cycledays
+
+		annotation SummarizationSetBy = User
+
+	column mfg_leadtimedays
+		dataType: int64
+		formatString: 0
+		lineageTag: b90a32cd-79e0-5b1d-8c4a-a48e0c9dd344
+		summarizeBy: none
+		sourceColumn: mfg_leadtimedays
+
+		annotation SummarizationSetBy = User
+
+	column min_remshelflifedays
+		dataType: int64
+		formatString: 0
+		lineageTag: acdf8ba3-7ab5-5b24-9f11-88240398a320
+		summarizeBy: none
+		sourceColumn: min_remshelflifedays
+
+		annotation SummarizationSetBy = User
+
+	column std_batchpacks
+		dataType: int64
+		formatString: 0
+		lineageTag: adc9cbd3-7086-5230-bcfb-c37b57771a27
+		summarizeBy: none
+		sourceColumn: std_batchpacks
+
+		annotation SummarizationSetBy = User
+
+	column unit_mfgcost_usd
+		dataType: double
+		lineageTag: f6cfa788-e2c2-5bce-8638-0267b71e7cb2
+		summarizeBy: none
+		sourceColumn: unit_mfgcost_usd
+
+		annotation SummarizationSetBy = User
+
+	partition dim_medicine = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    inv_dim_medicine = Source{[Schema="inv",Item="dim_medicine"]}[Data]
+				in
+				    inv_dim_medicine
+
+	annotation PBI_ResultType = Table
+

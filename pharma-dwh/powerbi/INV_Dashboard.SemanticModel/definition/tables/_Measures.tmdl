@@ -1,0 +1,216 @@
+table _Measures
+	lineageTag: 34167d6c-6381-5cb5-b63d-9c063e72aaba
+
+	measure 'Latest Date Key' = CALCULATE ( MAX ( agg_stock_daily[snapshot_datekey] ), REMOVEFILTERS () )
+		formatString: 0
+		lineageTag: 0486d5a9-8c0d-5fd0-a242-f85fdcecdfb2
+
+	measure 'Selected Date Key' = IF ( MIN ( dim_date[date_key] ) <= [Latest Date Key], MIN ( [Latest Date Key], MAX ( dim_date[date_key] ) ) )
+		formatString: 0
+		lineageTag: 8c23fb1e-f833-5def-8501-b5bcabe8b045
+
+	measure 'Data Through' = VAR k = [Latest Date Key] RETURN DATE ( INT ( k / 10000 ), MOD ( INT ( k / 100 ), 100 ), MOD ( k, 100 ) )
+		formatString: dd-mmm-yyyy
+		lineageTag: 82b781d1-5db5-5dc0-b5e0-271c3b55cfdd
+
+	measure 'Snapshot Rows in DWH' = CALCULATE ( COUNTROWS ( fact_inventory_snapshot ), REMOVEFILTERS () )
+		formatString: #,0
+		lineageTag: 734ea2cd-efe3-57de-a5f6-e8dda6662d8b
+
+	measure 'Delivery Lines in DWH' = CALCULATE ( COUNTROWS ( fact_delivery ), REMOVEFILTERS () )
+		formatString: #,0
+		lineageTag: 1272a604-0b4e-5d6c-9c17-71657f0f0954
+
+	measure 'Manufacturing Orders in DWH' = CALCULATE ( COUNTROWS ( fact_manufacturing ), REMOVEFILTERS () )
+		formatString: #,0
+		lineageTag: ff5f48f0-5bd8-54ed-8f09-61d83b4500e4
+
+	measure 'Days With Data' = COUNTROWS ( agg_stock_daily )
+		formatString: #,0
+		lineageTag: 3fdbabf7-0c8a-528b-ad8d-03bfa7ef0c8e
+
+	measure 'Qty Available' = VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_stock_daily[qty_available] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+		formatString: #,0
+		lineageTag: 5f3cd74a-10f3-5a7b-8088-634a876177ce
+
+	measure 'Qty Closing' = VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_stock_daily[qty_closing] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+		formatString: #,0
+		lineageTag: 7eff0244-28ba-5588-bea1-18c1c4f3bbe5
+
+	measure 'Stock Value $' = VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[stock_value_usd] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k )
+		formatString: \$#,0
+		lineageTag: 9e724c1a-d432-5eac-8135-7b49963de78b
+
+	measure 'Qty In Transit' = VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_stock_daily[qty_intransit] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+		formatString: #,0
+		lineageTag: b11469d3-3996-553a-b4ef-17c483a93f4d
+
+	measure 'Warehouse Utilisation %' = DIVIDE ( [Qty Closing], SUMX ( VALUES ( dim_warehouse[warehouse_key] ), CALCULATE ( MAX ( dim_warehouse[capacity_packs] ) ) ) )
+		formatString: 0.0%
+		lineageTag: 345ac2d6-129c-5b4f-892a-360872c1e1a3
+
+	measure 'Days of Cover' = VAR k = [Selected Date Key] RETURN DIVIDE ( [Qty Available], CALCULATE ( SUM ( agg_stock_daily[avgdaily_shipped] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k ) )
+		formatString: #,0.0
+		lineageTag: 44922795-7639-59fa-835c-a8f38161fb49
+
+	measure 'Avg Safety Stock Days' = CALCULATE ( AVERAGE ( dim_medicine[safety_stockdays] ), dim_medicine[is_current] = "Y" )
+		formatString: #,0.0
+		lineageTag: 7a78bfeb-57c1-53a9-934a-30ab5ab356d9
+
+	measure 'Avg Healthy Limit Days' = CALCULATE ( AVERAGEX ( dim_medicine, dim_medicine[safety_stockdays] + dim_medicine[mfg_leadtimedays] + dim_medicine[reorder_cycledays] ), dim_medicine[is_current] = "Y" )
+		formatString: #,0.0
+		lineageTag: 604d211c-d208-530b-8247-cd133b517b0d
+
+	measure Pairs = VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+		formatString: #,0
+		lineageTag: a7bf1316-baf4-5ccb-8bf0-5c57393afa02
+
+	measure 'Stockout Pairs' = VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k, agg_stock_daily[stock_status] = "Stockout" ) + 0
+		formatString: #,0
+		lineageTag: 7f1aaeec-d61c-5313-ad2c-d07b3dac64d3
+
+	measure 'Stockout Risk Pairs' = VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k, agg_stock_daily[stock_status] = "Stockout risk" ) + 0
+		formatString: #,0
+		lineageTag: edb6868e-aa7a-5212-9eec-7bc963fe7790
+
+	measure 'Healthy Pairs' = VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k, agg_stock_daily[stock_status] = "Healthy" ) + 0
+		formatString: #,0
+		lineageTag: 1057e486-123a-5c6e-ab69-886e67d95262
+
+	measure 'Overstock Pairs' = VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k, agg_stock_daily[stock_status] = "Overstock" ) + 0
+		formatString: #,0
+		lineageTag: f7f33b31-9550-5be8-831c-bb1af6695862
+
+	measure 'Not Active Pairs' = VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k, agg_stock_daily[stock_status] = "Not active" ) + 0
+		formatString: #,0
+		lineageTag: 04431d3d-cdf7-5cb8-9d52-2b0ceb46c8b6
+
+	measure 'Stockout Rate %' = DIVIDE ( [Stockout Pairs], [Stockout Pairs] + [Stockout Risk Pairs] + [Healthy Pairs] + [Overstock Pairs] )
+		formatString: 0.0%
+		lineageTag: d6ef3f83-7d7e-5056-9b59-8efa2cf825b0
+
+	measure 'Expiry 1-30 Qty' = VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_stock_daily[qty_expiry30] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+		formatString: #,0
+		lineageTag: d11843b2-fb75-5792-b11f-19125f122e23
+
+	measure 'Expiry 31-60 Qty' = VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_stock_daily[qty_expiry60] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+		formatString: #,0
+		lineageTag: 8bb92558-4a99-5feb-be43-2e8e131acd72
+
+	measure 'Expiry 61-90 Qty' = VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_stock_daily[qty_expiry90] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+		formatString: #,0
+		lineageTag: 22b15caf-665d-5454-90f5-1980029c1ed4
+
+	measure 'At-Risk Value $' = VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_stock_daily[atrisk_value_usd] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+		formatString: \$#,0
+		lineageTag: 1a830552-c10a-5dc6-a587-9b8cbb4429aa
+
+	measure 'Near-Expiry Packs' = VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[qty_closing] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[Expiry Bucket Sort] IN { 1, 2, 3 } ) )
+		formatString: #,0
+		lineageTag: a2bca721-aabd-5e6d-a455-444613ec8556
+
+	measure 'Near-Expiry Value $' = VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[stock_value_usd] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[Expiry Bucket Sort] IN { 1, 2, 3 } ) )
+		formatString: \$#,0
+		lineageTag: 5a4070de-b5c5-5ba5-bc5c-b42c701324f2
+
+	measure 'Expired Qty' = VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[qty_closing] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[days_toexpiry] = 0 ) ) + 0
+		formatString: #,0
+		lineageTag: e73f6e62-8f74-586b-9be2-0e2a8ddecb64
+
+	measure 'Days Remaining Shelf Life' = VAR k = [Selected Date Key] RETURN CALCULATE ( DIVIDE ( SUMX ( fact_inventory_snapshot, fact_inventory_snapshot[days_toexpiry] * fact_inventory_snapshot[qty_closing] ), SUM ( fact_inventory_snapshot[qty_closing] ) ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k )
+		formatString: #,0
+		lineageTag: d76871e9-bdea-507a-b78e-b618b5047a86
+
+	measure 'Projected Expiry Qty' = VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_stock_daily[qty_projectedexpiry] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+		formatString: #,0
+		lineageTag: ad1bd28f-9e51-51a7-8e6f-2678ae7b55b3
+
+	measure 'Projected Expiry Value $' = SUMX ( VALUES ( dim_medicine[med_key] ), [Projected Expiry Qty] * CALCULATE ( MAX ( dim_medicine[unit_mfgcost_usd] ) ) )
+		formatString: \$#,0
+		lineageTag: caef4ab7-1d57-5342-be13-309c187e6245
+
+	measure 'Suggested Order Qty' = VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_stock_daily[qty_suggestedorder] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+		formatString: #,0
+		lineageTag: 9cbdb1b1-9aeb-5bc4-835d-c9891a4420f3
+
+	measure 'Suggested Order Value $' = SUMX ( VALUES ( dim_medicine[med_key] ), [Suggested Order Qty] * CALCULATE ( MAX ( dim_medicine[unit_mfgcost_usd] ) ) )
+		formatString: \$#,0
+		lineageTag: 3d4b5c8d-5968-557c-bdb2-1c42c0772f2a
+
+	measure 'Suggested Transfer Qty' = VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_transfer_suggestion[qty_suggested] ), REMOVEFILTERS ( dim_date ), agg_transfer_suggestion[snapshot_datekey] = k )
+		formatString: #,0
+		lineageTag: 1bb42c4b-52ed-5ef8-a012-4826f1eb5cf4
+
+	measure 'Transfer Value $' = VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_transfer_suggestion[transfer_value_usd] ), REMOVEFILTERS ( dim_date ), agg_transfer_suggestion[snapshot_datekey] = k )
+		formatString: \$#,0
+		lineageTag: 9945ac0e-baf8-59cc-895e-b00fdbcc4984
+
+	measure 'FEFO Compliance %' = VAR k = [Selected Date Key] RETURN CALCULATE ( DIVIDE ( CALCULATE ( COUNTROWS ( fact_inventory_snapshot ), dim_stock_flags[fefo_flag] = "Y" ), COUNTROWS ( fact_inventory_snapshot ) ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] <= k, fact_inventory_snapshot[qty_shipped] > 0 )
+		formatString: 0.0%
+		lineageTag: a3f3ceac-e0a4-563b-b536-f655c234444c
+
+	measure 'FEFO Compliance % (All Warehouses)' = CALCULATE ( [FEFO Compliance %], REMOVEFILTERS ( dim_warehouse ) )
+		formatString: 0.0%
+		lineageTag: 6563dd21-e4e0-50fc-a587-3b3a6a535498
+
+	measure 'FEFO Breaches' = CALCULATE ( COUNTROWS ( fact_inventory_snapshot ), fact_inventory_snapshot[qty_shipped] > 0, dim_stock_flags[fefo_flag] = "N" )
+		formatString: #,0
+		lineageTag: 4066d0d6-7385-5f44-97bf-8345d472d753
+
+	measure 'OTIF %' = VAR k = [Selected Date Key] RETURN CALCULATE ( DIVIDE ( CALCULATE ( COUNTROWS ( fact_delivery ), dim_delivery_flags[otif_flag] = "Y" ), COUNTROWS ( fact_delivery ) ), REMOVEFILTERS ( dim_date ), fact_delivery[delivered_datekey] <= k )
+		formatString: 0.0%
+		lineageTag: 04c54090-0511-5d80-8c22-ee3ef7c16708
+
+	measure 'On-Time %' = VAR k = [Selected Date Key] RETURN CALCULATE ( DIVIDE ( CALCULATE ( COUNTROWS ( fact_delivery ), dim_delivery_flags[ontime_flag] = "Y" ), COUNTROWS ( fact_delivery ) ), REMOVEFILTERS ( dim_date ), fact_delivery[delivered_datekey] <= k )
+		formatString: 0.0%
+		lineageTag: 08deba9b-3295-5d29-8bce-5c095d0fd43e
+
+	measure 'In-Full %' = VAR k = [Selected Date Key] RETURN CALCULATE ( DIVIDE ( CALCULATE ( COUNTROWS ( fact_delivery ), dim_delivery_flags[infull_flag] = "Y" ), COUNTROWS ( fact_delivery ) ), REMOVEFILTERS ( dim_date ), fact_delivery[delivered_datekey] <= k )
+		formatString: 0.0%
+		lineageTag: e4eff7e2-fe43-5aad-8dad-7b00d3a84bb7
+
+	measure 'Avg Transit Hours' = VAR k = [Selected Date Key] RETURN CALCULATE ( AVERAGE ( fact_delivery[transit_hours] ), REMOVEFILTERS ( dim_date ), fact_delivery[delivered_datekey] <= k )
+		formatString: #,0.0
+		lineageTag: ff2bf8d2-a4b5-54dc-87c2-58da1ef51523
+
+	measure 'Freight Cost per Pack $' = VAR k = [Selected Date Key] RETURN CALCULATE ( DIVIDE ( SUM ( fact_delivery[freight_cost_usd] ), SUM ( fact_delivery[qty_delivered] ) ), REMOVEFILTERS ( dim_date ), fact_delivery[delivered_datekey] <= k )
+		formatString: \$#,0.0000
+		lineageTag: 6a60b77d-5472-5d69-8a34-b4d40d2fa01d
+
+	measure 'Yield %' = VAR k = [Selected Date Key] RETURN CALCULATE ( DIVIDE ( SUM ( fact_manufacturing[qty_released] ), SUM ( fact_manufacturing[qty_produced] ) ), REMOVEFILTERS ( dim_date ), fact_manufacturing[release_datekey] <= k, NOT ISBLANK ( fact_manufacturing[release_datekey] ) )
+		formatString: 0.0%
+		lineageTag: a25e13bb-fd24-5aff-9637-b37205c24d4a
+
+	measure 'Order-to-Release Days' = VAR k = [Selected Date Key] RETURN CALCULATE ( AVERAGE ( fact_manufacturing[ordertorelease_days] ), REMOVEFILTERS ( dim_date ), fact_manufacturing[release_datekey] <= k, NOT ISBLANK ( fact_manufacturing[release_datekey] ) )
+		formatString: #,0.0
+		lineageTag: 5b25c046-b283-58bd-9ac7-ce21d1f143ce
+
+	measure 'Order to Start Days' = VAR k = [Selected Date Key] RETURN CALCULATE ( AVERAGEX ( fact_manufacturing, DATEDIFF ( DATE ( INT ( fact_manufacturing[order_datekey] / 10000 ), MOD ( INT ( fact_manufacturing[order_datekey] / 100 ), 100 ), MOD ( fact_manufacturing[order_datekey], 100 ) ), DATE ( INT ( fact_manufacturing[actualstart_datekey] / 10000 ), MOD ( INT ( fact_manufacturing[actualstart_datekey] / 100 ), 100 ), MOD ( fact_manufacturing[actualstart_datekey], 100 ) ), DAY ) ), REMOVEFILTERS ( dim_date ), fact_manufacturing[release_datekey] <= k, NOT ISBLANK ( fact_manufacturing[release_datekey] ) )
+		formatString: #,0.0
+		lineageTag: cb7141c3-2a61-5d77-8b89-45f51be9521a
+
+	measure 'Start to End Days' = VAR k = [Selected Date Key] RETURN CALCULATE ( AVERAGEX ( fact_manufacturing, DATEDIFF ( DATE ( INT ( fact_manufacturing[actualstart_datekey] / 10000 ), MOD ( INT ( fact_manufacturing[actualstart_datekey] / 100 ), 100 ), MOD ( fact_manufacturing[actualstart_datekey], 100 ) ), DATE ( INT ( fact_manufacturing[actualend_datekey] / 10000 ), MOD ( INT ( fact_manufacturing[actualend_datekey] / 100 ), 100 ), MOD ( fact_manufacturing[actualend_datekey], 100 ) ), DAY ) ), REMOVEFILTERS ( dim_date ), fact_manufacturing[release_datekey] <= k, NOT ISBLANK ( fact_manufacturing[release_datekey] ) )
+		formatString: #,0.0
+		lineageTag: efb2240c-9e12-50c8-ac9b-f8cb48d80f13
+
+	measure 'End to Sample Days' = VAR k = [Selected Date Key] RETURN CALCULATE ( AVERAGEX ( fact_manufacturing, DATEDIFF ( DATE ( INT ( fact_manufacturing[actualend_datekey] / 10000 ), MOD ( INT ( fact_manufacturing[actualend_datekey] / 100 ), 100 ), MOD ( fact_manufacturing[actualend_datekey], 100 ) ), DATE ( INT ( fact_manufacturing[sample_datekey] / 10000 ), MOD ( INT ( fact_manufacturing[sample_datekey] / 100 ), 100 ), MOD ( fact_manufacturing[sample_datekey], 100 ) ), DAY ) ), REMOVEFILTERS ( dim_date ), fact_manufacturing[release_datekey] <= k, NOT ISBLANK ( fact_manufacturing[release_datekey] ) )
+		formatString: #,0.0
+		lineageTag: faf4f093-2c2b-5590-ac5c-d55f6ea10375
+
+	measure 'Sample to Release Days' = VAR k = [Selected Date Key] RETURN CALCULATE ( AVERAGEX ( fact_manufacturing, DATEDIFF ( DATE ( INT ( fact_manufacturing[sample_datekey] / 10000 ), MOD ( INT ( fact_manufacturing[sample_datekey] / 100 ), 100 ), MOD ( fact_manufacturing[sample_datekey], 100 ) ), DATE ( INT ( fact_manufacturing[release_datekey] / 10000 ), MOD ( INT ( fact_manufacturing[release_datekey] / 100 ), 100 ), MOD ( fact_manufacturing[release_datekey], 100 ) ), DAY ) ), REMOVEFILTERS ( dim_date ), fact_manufacturing[release_datekey] <= k, NOT ISBLANK ( fact_manufacturing[release_datekey] ) )
+		formatString: #,0.0
+		lineageTag: dd25cc6d-801f-56e6-bbb1-480a73038959
+
+	measure 'Open Orders' = COALESCE ( CALCULATE ( COUNTROWS ( fact_manufacturing ), REMOVEFILTERS ( dim_date ), ISBLANK ( fact_manufacturing[release_datekey] ) ), 0 )
+		formatString: #,0
+		lineageTag: 78edac3d-9799-5f17-821c-b96470601b81
+
+	column Value
+		lineageTag: 31b74722-401f-4f20-8fc0-ba0155ea4470
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = { 0 }
+

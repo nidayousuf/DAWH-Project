@@ -1,0 +1,95 @@
+table dim_delivery_flags
+	lineageTag: ec14d04a-578e-569e-86f6-6bef9a8ee08d
+
+	column deliveryflags_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 39d625a6-7add-5fe3-a980-ddf07a0b53fe
+		summarizeBy: none
+		sourceColumn: deliveryflags_key
+
+		annotation SummarizationSetBy = User
+
+	column shipment_status
+		dataType: string
+		lineageTag: 0ec2ca36-9816-54a6-898c-a8242ed5661a
+		summarizeBy: none
+		sourceColumn: shipment_status
+
+		annotation SummarizationSetBy = User
+
+	column ontime_flag
+		dataType: string
+		lineageTag: 988686c2-2fd9-576b-8495-872507a6279e
+		summarizeBy: none
+		sourceColumn: ontime_flag
+
+		annotation SummarizationSetBy = User
+
+	column infull_flag
+		dataType: string
+		lineageTag: af88de63-dbda-5e75-8d7d-ec50d98be841
+		summarizeBy: none
+		sourceColumn: infull_flag
+
+		annotation SummarizationSetBy = User
+
+	column otif_flag
+		dataType: string
+		lineageTag: aed7ff53-032d-521d-8a0f-3fec6cacaaf7
+		summarizeBy: none
+		sourceColumn: otif_flag
+
+		annotation SummarizationSetBy = User
+
+	column coldchain_required
+		dataType: string
+		lineageTag: 25360e7c-c3d9-5ad4-ae47-a8af668d74e5
+		summarizeBy: none
+		sourceColumn: coldchain_required
+
+		annotation SummarizationSetBy = User
+
+	column tempmonitor_required
+		dataType: string
+		lineageTag: fd1c8bac-bfa6-5a3e-a158-74f33c6ee71f
+		summarizeBy: none
+		sourceColumn: tempmonitor_required
+
+		annotation SummarizationSetBy = User
+
+	column tempexcursion_flag
+		dataType: string
+		lineageTag: 289cbd90-e408-56d8-a95e-a6499eea9195
+		summarizeBy: none
+		sourceColumn: tempexcursion_flag
+
+		annotation SummarizationSetBy = User
+
+	column proofofdelivery_flag
+		dataType: string
+		lineageTag: 6909ca46-c269-5b67-b698-d250c0e81799
+		summarizeBy: none
+		sourceColumn: proofofdelivery_flag
+
+		annotation SummarizationSetBy = User
+
+	column exception_reason
+		dataType: string
+		lineageTag: b68b5255-b5e5-5839-ba96-e2075dc4a26c
+		summarizeBy: none
+		sourceColumn: exception_reason
+
+		annotation SummarizationSetBy = User
+
+	partition dim_delivery_flags = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    inv_dim_delivery_flags = Source{[Schema="inv",Item="dim_delivery_flags"]}[Data]
+				in
+				    inv_dim_delivery_flags
+
+	annotation PBI_ResultType = Table
+
