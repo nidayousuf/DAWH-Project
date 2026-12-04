@@ -152,7 +152,7 @@
                     }
                   },
                   {
-                    "value": "shows which warehouses are short and which hold excess.",
+                    "value": "shows which warehouses are short and which hold excess, among active pairs.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1e1e1e",

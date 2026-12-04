@@ -61,7 +61,7 @@ table _Measures
 		formatString: #,0.0
 		lineageTag: 604d211c-d208-530b-8247-cd133b517b0d
 
-	measure Pairs = VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+	measure 'Pairs' = VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
 		formatString: #,0
 		lineageTag: a7bf1316-baf4-5ccb-8bf0-5c57393afa02
 
@@ -205,12 +205,42 @@ table _Measures
 		formatString: #,0
 		lineageTag: 78edac3d-9799-5f17-821c-b96470601b81
 
-	column Value
-		lineageTag: 31b74722-401f-4f20-8fc0-ba0155ea4470
+	measure 'Matrix Packs' = VAR lo = MIN ( expiry_window[Min Days] ) VAR hi = MAX ( expiry_window[Max Days] ) VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[qty_closing] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[days_toexpiry] >= lo && fact_inventory_snapshot[days_toexpiry] <= hi ) ) + 0
+		formatString: #,0
+		lineageTag: 61e61e52-c0a9-59d7-9419-5376cee06b0f
+
+	measure 'Matrix Value $' = VAR lo = MIN ( expiry_window[Min Days] ) VAR hi = MAX ( expiry_window[Max Days] ) VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[stock_value_usd] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[days_toexpiry] >= lo && fact_inventory_snapshot[days_toexpiry] <= hi ) ) + 0
+		formatString: \$#,0
+		lineageTag: fccb44f5-06f8-5300-89b4-68b1df4deaa1
+
+	measure 'At-Risk Value Trend $' = VAR v = [At-Risk Value $] RETURN IF ( v > 0, v )
+		formatString: \$#,0
+		lineageTag: f0aaf535-6175-51c2-a0ec-d451ef6ee9b8
+
+	measure 'Short Pairs' = [Stockout Pairs] + [Stockout Risk Pairs]
+		formatString: #,0
+		lineageTag: 08ba8031-9888-5da2-8447-b10391eff655
+
+	measure 'Top 10 Short Class' = VAR t = TOPN ( 10, FILTER ( ALLSELECTED ( dim_medicine[med_class] ), [Short Pairs] > 0 ), [Short Pairs], DESC, dim_medicine[med_class], ASC ) RETURN IF ( COUNTROWS ( INTERSECT ( VALUES ( dim_medicine[med_class] ), t ) ) > 0, 1, 0 )
+		formatString: 0
+		lineageTag: c0274c4e-f92b-5a9a-b2f9-1b5e4497de4a
+
+	measure 'FEFO Breaches to Date' = VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( fact_inventory_snapshot ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] <= k, fact_inventory_snapshot[qty_shipped] > 0, dim_stock_flags[fefo_flag] = "N" )
+		formatString: #,0
+		lineageTag: 54b691e7-3d22-592c-8fd4-9a6110f77129
+
+	measure 'Shipping Rows to Date' = VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( fact_inventory_snapshot ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] <= k, fact_inventory_snapshot[qty_shipped] > 0 )
+		formatString: #,0
+		lineageTag: 8d7bdc0e-e8fd-5d75-a22b-f4eafdcfd4f4
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 70363218-ee44-5add-b4a1-9b4dbe89dfcd
+		summarizeBy: sum
 		isNameInferred
-		sourceColumn: [Value]
+		sourceColumn: [Column]
 
 	partition _Measures = calculated
 		mode: import
 		source = { 0 }
-

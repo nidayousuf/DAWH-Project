@@ -74,4 +74,3 @@ table dim_carrier
 				    inv_dim_carrier
 
 	annotation PBI_ResultType = Table
-

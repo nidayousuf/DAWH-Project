@@ -88,4 +88,3 @@ table dim_date
 				    sdi_dim_date
 
 	annotation PBI_ResultType = Table
-

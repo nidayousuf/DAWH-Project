@@ -221,4 +221,3 @@ table fact_delivery
 				    inv_fact_delivery
 
 	annotation PBI_ResultType = Table
-

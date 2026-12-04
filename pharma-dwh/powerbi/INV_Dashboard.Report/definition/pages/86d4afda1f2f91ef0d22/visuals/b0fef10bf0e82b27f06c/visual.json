@@ -1,6 +1,6 @@
 {
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -10,16 +10,16 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_carrier"
+                      "Entity": "dim_date"
                     }
                   },
-                  "Property": "carrier_name"
+                  "Property": "month_start_date"
                 }
               },
-              "queryRef": "dim_carrier.carrier_name",
-              "nativeQueryRef": "carrier_name",
+              "queryRef": "dim_date.month_start_date",
+              "nativeQueryRef": "month_start_date",
               "active": true,
-              "displayName": "Carrier"
+              "displayName": "Month"
             }
           ]
         },
@@ -33,71 +33,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "OTIF %"
+                  "Property": "FEFO Breaches"
                 }
               },
-              "queryRef": "_Measures.OTIF %",
-              "nativeQueryRef": "OTIF %"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "On-Time %"
-                }
-              },
-              "queryRef": "_Measures.On-Time %",
-              "nativeQueryRef": "On-Time %"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "In-Full %"
-                }
-              },
-              "queryRef": "_Measures.In-Full %",
-              "nativeQueryRef": "In-Full %"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Avg Transit Hours"
-                }
-              },
-              "queryRef": "_Measures.Avg Transit Hours",
-              "nativeQueryRef": "Avg Transit Hours"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Freight Cost per Pack $"
-                }
-              },
-              "queryRef": "_Measures.Freight Cost per Pack $",
-              "nativeQueryRef": "Freight Cost per Pack $"
+              "queryRef": "_Measures.FEFO Breaches",
+              "nativeQueryRef": "FEFO Breaches"
             }
           ]
         }
@@ -106,16 +46,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Measures"
+                    "Entity": "dim_date"
                   }
                 },
-                "Property": "OTIF %"
+                "Property": "month_start_date"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -135,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'OTIF BY CARRIER'"
+                  "Value": "'FEFO BREACHES BY MONTH (USE THE WAREHOUSE SLICER FOR ONE SITE)'"
                 }
               }
             }
@@ -190,33 +130,6 @@
           }
         }
       ],
-      "labels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ],
       "legend": [
         {
           "properties": {
@@ -245,7 +158,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0B2D4F'"
+                      "Value": "'#C0310F'"
                     }
                   }
                 }
@@ -260,10 +173,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "position": {
     "x": 116,
-    "y": 760,
+    "y": 458,
     "z": 4400,
-    "width": 690,
-    "height": 308,
+    "width": 1396,
+    "height": 290,
     "tabOrder": 4400
   }
 }

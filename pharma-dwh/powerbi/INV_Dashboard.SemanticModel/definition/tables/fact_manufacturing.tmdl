@@ -262,4 +262,3 @@ table fact_manufacturing
 				    inv_fact_manufacturing
 
 	annotation PBI_ResultType = Table
-

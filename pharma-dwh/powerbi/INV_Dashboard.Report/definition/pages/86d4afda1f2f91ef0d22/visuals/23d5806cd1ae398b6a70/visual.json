@@ -1,6 +1,6 @@
 {
   "visual": {
-    "visualType": "clusteredColumnChart",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -38,6 +38,24 @@
               },
               "queryRef": "_Measures.FEFO Compliance %",
               "nativeQueryRef": "FEFO Compliance %"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "FEFO Breaches to Date"
+                }
+              },
+              "queryRef": "_Measures.FEFO Breaches to Date",
+              "nativeQueryRef": "FEFO Breaches to Date"
             },
             {
               "field": {
@@ -47,11 +65,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "FEFO Compliance % (All Warehouses)"
+                  "Property": "Shipping Rows to Date"
                 }
               },
-              "queryRef": "_Measures.FEFO Compliance % (All Warehouses)",
-              "nativeQueryRef": "FEFO Compliance % (All Warehouses)"
+              "queryRef": "_Measures.Shipping Rows to Date",
+              "nativeQueryRef": "Shipping Rows to Date"
             }
           ]
         }
@@ -89,7 +107,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'FEFO COMPLIANCE SCORE PER WAREHOUSE (VS ALL WAREHOUSES)'"
+                  "Value": "'FEFO COMPLIANCE SCORE PER WAREHOUSE'"
                 }
               }
             }
@@ -184,7 +202,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -192,6 +210,23 @@
               "expr": {
                 "Literal": {
                   "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#00A3A1'"
+                    }
+                  }
                 }
               }
             }
@@ -206,7 +241,7 @@
     "x": 116,
     "y": 116,
     "z": 4200,
-    "width": 1396,
+    "width": 760,
     "height": 330,
     "tabOrder": 4200
   }

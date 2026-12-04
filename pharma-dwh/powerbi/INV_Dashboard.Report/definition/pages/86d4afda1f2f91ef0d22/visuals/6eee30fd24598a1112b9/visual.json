@@ -1,29 +1,9 @@
 {
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "tableEx",
     "query": {
       "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_date"
-                    }
-                  },
-                  "Property": "month_start_date"
-                }
-              },
-              "queryRef": "dim_date.month_start_date",
-              "nativeQueryRef": "month_start_date",
-              "active": true,
-              "displayName": "Month"
-            }
-          ]
-        },
-        "Series": {
+        "Values": {
           "projections": [
             {
               "field": {
@@ -33,18 +13,13 @@
                       "Entity": "dim_warehouse"
                     }
                   },
-                  "Property": "warehouse_name"
+                  "Property": "Short Name"
                 }
               },
-              "queryRef": "dim_warehouse.warehouse_name",
-              "nativeQueryRef": "warehouse_name",
-              "active": true,
+              "queryRef": "dim_warehouse.Short Name",
+              "nativeQueryRef": "Short Name",
               "displayName": "Warehouse"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
+            },
             {
               "field": {
                 "Measure": {
@@ -53,11 +28,42 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "FEFO Breaches"
+                  "Property": "FEFO Compliance %"
                 }
               },
-              "queryRef": "_Measures.FEFO Breaches",
-              "nativeQueryRef": "FEFO Breaches"
+              "queryRef": "_Measures.FEFO Compliance %",
+              "nativeQueryRef": "FEFO Compliance %",
+              "displayName": "FEFO"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "FEFO Breaches to Date"
+                }
+              },
+              "queryRef": "_Measures.FEFO Breaches to Date",
+              "nativeQueryRef": "FEFO Breaches to Date",
+              "displayName": "Breaches"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Shipping Rows to Date"
+                }
+              },
+              "queryRef": "_Measures.Shipping Rows to Date",
+              "nativeQueryRef": "Shipping Rows to Date",
+              "displayName": "Shipping Rows"
             }
           ]
         }
@@ -66,16 +72,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "dim_date"
+                    "Entity": "_Measures"
                   }
                 },
-                "Property": "month_start_date"
+                "Property": "FEFO Compliance %"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }
@@ -95,7 +101,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'FEFO BREACHES BY MONTH'"
+                  "Value": "'FEFO SCORECARD (TO THE SELECTED DATE)'"
                 }
               }
             }
@@ -117,53 +123,40 @@
       ]
     },
     "objects": {
-      "valueAxis": [
+      "grid": [
         {
           "properties": {
-            "gridlineShow": {
+            "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "10D"
                 }
               }
             },
-            "showAxisTitle": {
+            "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "2D"
                 }
               }
             }
           }
         }
       ],
-      "categoryAxis": [
+      "columnHeaders": [
         {
           "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
+            "autoSizeColumnWidth": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "position": {
+            "columnAdjustment": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top'"
+                  "Value": "'growToFit'"
                 }
               }
             }
@@ -175,11 +168,11 @@
   "name": "6eee30fd24598a1112b9",
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "position": {
-    "x": 116,
-    "y": 458,
+    "x": 888,
+    "y": 116,
     "z": 4300,
-    "width": 1396,
-    "height": 290,
+    "width": 624,
+    "height": 330,
     "tabOrder": 4300
   }
 }

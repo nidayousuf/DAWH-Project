@@ -98,6 +98,28 @@
           }
         }
       ]
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   },
   "name": "ee92fa54f2daa0d956fa",
@@ -107,7 +129,7 @@
     "y": 116,
     "z": 4200,
     "width": 620,
-    "height": 300,
+    "height": 280,
     "tabOrder": 4200
   }
 }
