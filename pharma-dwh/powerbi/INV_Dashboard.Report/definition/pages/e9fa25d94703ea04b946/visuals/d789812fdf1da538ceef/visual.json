@@ -33,11 +33,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "At-Risk Value $"
+                  "Property": "At-Risk Value Trend $"
                 }
               },
-              "queryRef": "_Measures.At-Risk Value $",
-              "nativeQueryRef": "At-Risk Value $"
+              "queryRef": "_Measures.At-Risk Value Trend $",
+              "nativeQueryRef": "At-Risk Value Trend $"
             }
           ]
         }

@@ -92,4 +92,3 @@ table dim_delivery_flags
 				    inv_dim_delivery_flags
 
 	annotation PBI_ResultType = Table
-

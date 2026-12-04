@@ -108,7 +108,7 @@
                     }
                   },
                   {
-                    "value": "shipping rows picked in first-expired order ÷ all shipping rows, up to the selected date, beside the all-warehouse score.",
+                    "value": "shipping rows picked in first-expired order ÷ all shipping rows, up to the selected date. The scorecard total is all warehouses.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1e1e1e",

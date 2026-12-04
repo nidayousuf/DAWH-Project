@@ -39,4 +39,3 @@ table dim_batch
 				    inv_dim_batch
 
 	annotation PBI_ResultType = Table
-

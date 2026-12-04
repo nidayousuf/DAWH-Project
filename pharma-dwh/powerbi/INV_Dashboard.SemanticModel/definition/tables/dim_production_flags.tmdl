@@ -84,4 +84,3 @@ table dim_production_flags
 				    inv_dim_production_flags
 
 	annotation PBI_ResultType = Table
-

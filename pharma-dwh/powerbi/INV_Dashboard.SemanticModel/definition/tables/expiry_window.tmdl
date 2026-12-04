@@ -1,0 +1,35 @@
+table expiry_window
+	lineageTag: 791e7f5a-b8aa-5631-b20d-6d5ddbbf71aa
+
+	column 'Window'
+		dataType: string
+		lineageTag: 4647727e-ff97-5af1-b230-d8824a43c2b4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Window]
+		sortByColumn: Sort
+
+	column 'Min Days'
+		dataType: int64
+		lineageTag: 7540dfe5-d579-56d1-b729-54a86eb1573c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Min Days]
+
+	column 'Max Days'
+		dataType: int64
+		lineageTag: f1570a39-5d5d-5f0e-aa7b-91adb9d9dbd0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Max Days]
+
+	column 'Sort'
+		dataType: int64
+		lineageTag: 76d4ea01-3f50-5280-917e-b460a4b6dba3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sort]
+
+	partition expiry_window = calculated
+		mode: import
+		source = DATATABLE ( "Window", STRING, "Min Days", INTEGER, "Max Days", INTEGER, "Sort", INTEGER, { { "1-30 days", 1, 30, 1 }, { "31-60 days", 31, 60, 2 }, { "61-90 days", 61, 90, 3 } } )

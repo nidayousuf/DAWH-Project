@@ -120,4 +120,3 @@ table dim_warehouse
 				    inv_dim_warehouse
 
 	annotation PBI_ResultType = Table
-

@@ -10,7 +10,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["dim_date", "dim_medicine", "dim_warehouse", "dim_storage_zone", "dim_batch", "dim_plant", "dim_carrier", "dim_stock_flags", "dim_delivery_flags", "dim_production_flags", "fact_inventory_snapshot", "fact_delivery", "fact_manufacturing", "agg_stock_daily", "agg_transfer_suggestion", "_Measures"]
+annotation PBI_QueryOrder = ["dim_date", "dim_medicine", "dim_warehouse", "dim_storage_zone", "dim_batch", "dim_plant", "dim_carrier", "dim_stock_flags", "dim_delivery_flags", "dim_production_flags", "fact_inventory_snapshot", "fact_delivery", "fact_manufacturing", "agg_stock_daily", "agg_transfer_suggestion", "expiry_window", "_Measures"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -29,7 +29,7 @@ ref table fact_delivery
 ref table fact_manufacturing
 ref table agg_stock_daily
 ref table agg_transfer_suggestion
+ref table expiry_window
 ref table _Measures
 
 ref cultureInfo en-US
-

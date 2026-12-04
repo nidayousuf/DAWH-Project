@@ -1,24 +1,61 @@
 {
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "clusteredBarChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_plant"
+                      "Entity": "dim_carrier"
                     }
                   },
-                  "Property": "plant_name"
+                  "Property": "carrier_name"
                 }
               },
-              "queryRef": "dim_plant.plant_name",
-              "nativeQueryRef": "plant_name",
-              "displayName": "Plant"
+              "queryRef": "dim_carrier.carrier_name",
+              "nativeQueryRef": "carrier_name",
+              "active": true,
+              "displayName": "Carrier"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "OTIF %"
+                }
+              },
+              "queryRef": "_Measures.OTIF %",
+              "nativeQueryRef": "OTIF %"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "On-Time %"
+                }
+              },
+              "queryRef": "_Measures.On-Time %",
+              "nativeQueryRef": "On-Time %"
             },
             {
               "field": {
@@ -28,12 +65,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Order to Start Days"
+                  "Property": "In-Full %"
                 }
               },
-              "queryRef": "_Measures.Order to Start Days",
-              "nativeQueryRef": "Order to Start Days",
-              "displayName": "To Start"
+              "queryRef": "_Measures.In-Full %",
+              "nativeQueryRef": "In-Full %"
             },
             {
               "field": {
@@ -43,12 +79,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Start to End Days"
+                  "Property": "Avg Transit Hours"
                 }
               },
-              "queryRef": "_Measures.Start to End Days",
-              "nativeQueryRef": "Start to End Days",
-              "displayName": "Production"
+              "queryRef": "_Measures.Avg Transit Hours",
+              "nativeQueryRef": "Avg Transit Hours"
             },
             {
               "field": {
@@ -58,72 +93,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "End to Sample Days"
+                  "Property": "Freight Cost per Pack $"
                 }
               },
-              "queryRef": "_Measures.End to Sample Days",
-              "nativeQueryRef": "End to Sample Days",
-              "displayName": "To Sample"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Sample to Release Days"
-                }
-              },
-              "queryRef": "_Measures.Sample to Release Days",
-              "nativeQueryRef": "Sample to Release Days",
-              "displayName": "To Release"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Order-to-Release Days"
-                }
-              },
-              "queryRef": "_Measures.Order-to-Release Days",
-              "nativeQueryRef": "Order-to-Release Days",
-              "displayName": "Total Days"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Yield %"
-                }
-              },
-              "queryRef": "_Measures.Yield %",
-              "nativeQueryRef": "Yield %",
-              "displayName": "Yield"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Open Orders"
-                }
-              },
-              "queryRef": "_Measures.Open Orders",
-              "nativeQueryRef": "Open Orders",
-              "displayName": "Open"
+              "queryRef": "_Measures.Freight Cost per Pack $",
+              "nativeQueryRef": "Freight Cost per Pack $"
             }
           ]
         }
@@ -138,7 +112,7 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Order-to-Release Days"
+                "Property": "OTIF %"
               }
             },
             "direction": "Descending"
@@ -161,7 +135,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'PRODUCTION BY PLANT: DAYS BY MILESTONE (I3)'"
+                  "Value": "'OTIF BY CARRIER'"
                 }
               }
             }
@@ -183,26 +157,97 @@
       ]
     },
     "objects": {
-      "values": [
+      "valueAxis": [
         {
           "properties": {
-            "fontSize": {
+            "gridlineShow": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "false"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "columnHeaders": [
+      "categoryAxis": [
         {
           "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
                   "Value": "8D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0B2D4F'"
+                    }
+                  }
                 }
               }
             }
@@ -214,10 +259,10 @@
   "name": "3253b39964851c3b0941",
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "position": {
-    "x": 818,
+    "x": 116,
     "y": 760,
     "z": 4500,
-    "width": 694,
+    "width": 690,
     "height": 308,
     "tabOrder": 4500
   }

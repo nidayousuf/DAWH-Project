@@ -152,3 +152,24 @@ Sample to Release Days =
 
 Open Orders =
     COALESCE ( CALCULATE ( COUNTROWS ( fact_manufacturing ), REMOVEFILTERS ( dim_date ), ISBLANK ( fact_manufacturing[release_datekey] ) ), 0 )
+
+Matrix Packs =
+    VAR lo = MIN ( expiry_window[Min Days] ) VAR hi = MAX ( expiry_window[Max Days] ) VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[qty_closing] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[days_toexpiry] >= lo && fact_inventory_snapshot[days_toexpiry] <= hi ) ) + 0
+
+Matrix Value $ =
+    VAR lo = MIN ( expiry_window[Min Days] ) VAR hi = MAX ( expiry_window[Max Days] ) VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[stock_value_usd] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[days_toexpiry] >= lo && fact_inventory_snapshot[days_toexpiry] <= hi ) ) + 0
+
+At-Risk Value Trend $ =
+    VAR v = [At-Risk Value $] RETURN IF ( v > 0, v )
+
+Short Pairs =
+    [Stockout Pairs] + [Stockout Risk Pairs]
+
+Top 10 Short Class =
+    VAR t = TOPN ( 10, FILTER ( ALLSELECTED ( dim_medicine[med_class] ), [Short Pairs] > 0 ), [Short Pairs], DESC, dim_medicine[med_class], ASC ) RETURN IF ( COUNTROWS ( INTERSECT ( VALUES ( dim_medicine[med_class] ), t ) ) > 0, 1, 0 )
+
+FEFO Breaches to Date =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( fact_inventory_snapshot ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] <= k, fact_inventory_snapshot[qty_shipped] > 0, dim_stock_flags[fefo_flag] = "N" )
+
+Shipping Rows to Date =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( fact_inventory_snapshot ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] <= k, fact_inventory_snapshot[qty_shipped] > 0 )

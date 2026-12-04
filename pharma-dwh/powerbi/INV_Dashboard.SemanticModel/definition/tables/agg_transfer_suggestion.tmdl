@@ -69,4 +69,3 @@ table agg_transfer_suggestion
 				    inv_agg_transfer_suggestion
 
 	annotation PBI_ResultType = Table
-

@@ -138,4 +138,3 @@ relationship 48d18938-fdac-5daa-92f9-8cec8f7ac35e
 relationship a010d0a0-52e7-51f7-86ce-db742ee1b7cc
 	fromColumn: agg_transfer_suggestion.from_warehousekey
 	toColumn: dim_warehouse.warehouse_key
-
