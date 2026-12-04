@@ -1,0 +1,172 @@
+table agg_stock_daily
+	lineageTag: a1c6c8d0-2595-5c60-82eb-9625afb65158
+
+	column snapshot_datekey
+		dataType: int64
+		formatString: 0
+		lineageTag: bb1cfe8c-c552-5758-a90c-454ecc19a7d1
+		summarizeBy: none
+		sourceColumn: snapshot_datekey
+
+		annotation SummarizationSetBy = User
+
+	column warehouse_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 32a24b42-2bd5-5cc6-8b09-6afe604293cc
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+		annotation SummarizationSetBy = User
+
+	column med_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 87b7c3b9-c71a-5920-b5e7-ada9eee069d2
+		summarizeBy: none
+		sourceColumn: med_key
+
+		annotation SummarizationSetBy = User
+
+	column qty_available
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e86de3e-d22d-50f4-93bc-f108bf89f619
+		summarizeBy: none
+		sourceColumn: qty_available
+
+		annotation SummarizationSetBy = User
+
+	column qty_closing
+		dataType: int64
+		formatString: 0
+		lineageTag: df4105fe-eea1-5ada-a241-4ed5b4f262cb
+		summarizeBy: none
+		sourceColumn: qty_closing
+
+		annotation SummarizationSetBy = User
+
+	column qty_shipped
+		dataType: int64
+		formatString: 0
+		lineageTag: de6e9e88-1605-5d52-b65e-4a34fb401ab7
+		summarizeBy: none
+		sourceColumn: qty_shipped
+
+		annotation SummarizationSetBy = User
+
+	column avgdaily_shipped
+		dataType: double
+		lineageTag: c8e05b0c-9841-5b11-8fbc-7fd259fb507f
+		summarizeBy: none
+		sourceColumn: avgdaily_shipped
+
+		annotation SummarizationSetBy = User
+
+	column days_ofcover
+		dataType: double
+		lineageTag: cae7124a-7a55-512b-9155-508b90eb7be8
+		summarizeBy: none
+		sourceColumn: days_ofcover
+
+		annotation SummarizationSetBy = User
+
+	column stock_status
+		dataType: string
+		lineageTag: 92dfdd31-5b5f-571e-a5c0-10b1246c3896
+		summarizeBy: none
+		sourceColumn: stock_status
+
+		annotation SummarizationSetBy = User
+
+	column qty_expiry30
+		dataType: int64
+		formatString: 0
+		lineageTag: 8108e4b7-238f-5d5a-bec3-c19b897304c7
+		summarizeBy: none
+		sourceColumn: qty_expiry30
+
+		annotation SummarizationSetBy = User
+
+	column qty_expiry60
+		dataType: int64
+		formatString: 0
+		lineageTag: 18b5fdf0-f233-5c3f-b9d7-2e181925cc1b
+		summarizeBy: none
+		sourceColumn: qty_expiry60
+
+		annotation SummarizationSetBy = User
+
+	column qty_expiry90
+		dataType: int64
+		formatString: 0
+		lineageTag: 02c5ea65-1189-572e-b8cf-3278679399f5
+		summarizeBy: none
+		sourceColumn: qty_expiry90
+
+		annotation SummarizationSetBy = User
+
+	column qty_expiry180
+		dataType: int64
+		formatString: 0
+		lineageTag: cd46c4e4-a3fc-58f4-83ad-7a78578245cc
+		summarizeBy: none
+		sourceColumn: qty_expiry180
+
+		annotation SummarizationSetBy = User
+
+	column atrisk_value_usd
+		dataType: double
+		lineageTag: c894bee8-eb8f-5b0f-bdd2-29754327ad6e
+		summarizeBy: none
+		sourceColumn: atrisk_value_usd
+
+		annotation SummarizationSetBy = User
+
+	column qty_intransit
+		dataType: int64
+		formatString: 0
+		lineageTag: 34954f5f-fc05-5ef4-ab79-0bd0c54279b1
+		summarizeBy: none
+		sourceColumn: qty_intransit
+
+		annotation SummarizationSetBy = User
+
+	column qty_projectedexpiry
+		dataType: int64
+		formatString: 0
+		lineageTag: ce2cc6a0-fa05-52a6-821a-bc468360ad7a
+		summarizeBy: none
+		sourceColumn: qty_projectedexpiry
+
+		annotation SummarizationSetBy = User
+
+	column qty_suggestedorder
+		dataType: int64
+		formatString: 0
+		lineageTag: 45760d9d-600b-5216-9b03-1da6745e138b
+		summarizeBy: none
+		sourceColumn: qty_suggestedorder
+
+		annotation SummarizationSetBy = User
+
+	column qty_suggestedtransferin
+		dataType: int64
+		formatString: 0
+		lineageTag: c683ad46-00ec-5a95-a615-ffea85a94df1
+		summarizeBy: none
+		sourceColumn: qty_suggestedtransferin
+
+		annotation SummarizationSetBy = User
+
+	partition agg_stock_daily = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    inv_agg_stock_daily = Source{[Schema="inv",Item="agg_stock_daily"]}[Data]
+				in
+				    inv_agg_stock_daily
+
+	annotation PBI_ResultType = Table
+

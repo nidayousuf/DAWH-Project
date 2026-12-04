@@ -1,0 +1,307 @@
+table fact_inventory_snapshot
+	lineageTag: 71f3d695-9102-5ad4-9c6d-0300cfef545e
+
+	column snapshot_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d3dacf5-90a1-5381-92eb-f997f82e75c2
+		summarizeBy: none
+		sourceColumn: snapshot_key
+
+		annotation SummarizationSetBy = User
+
+	column snapshot_datekey
+		dataType: int64
+		formatString: 0
+		lineageTag: da646efc-b2e7-5dcd-adb9-b74d0b11ee1f
+		summarizeBy: none
+		sourceColumn: snapshot_datekey
+
+		annotation SummarizationSetBy = User
+
+	column expiry_datekey
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e0790cc-953e-5363-865d-2bac188dea50
+		summarizeBy: none
+		sourceColumn: expiry_datekey
+
+		annotation SummarizationSetBy = User
+
+	column med_key
+		dataType: int64
+		formatString: 0
+		lineageTag: bb608897-44e8-5b5f-9ba9-3ba438835eda
+		summarizeBy: none
+		sourceColumn: med_key
+
+		annotation SummarizationSetBy = User
+
+	column warehouse_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c30b7665-9f4b-57fd-9755-7d3afd7915f3
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+		annotation SummarizationSetBy = User
+
+	column zone_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e7f3fb35-1d78-5bf4-9e2b-ed20ee58cfea
+		summarizeBy: none
+		sourceColumn: zone_key
+
+		annotation SummarizationSetBy = User
+
+	column batch_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c73bb735-9726-5872-94f4-9b31c700cf1a
+		summarizeBy: none
+		sourceColumn: batch_key
+
+		annotation SummarizationSetBy = User
+
+	column stockflags_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b95262e8-3fab-56d7-97c5-a2a0ab065601
+		summarizeBy: none
+		sourceColumn: stockflags_key
+
+		annotation SummarizationSetBy = User
+
+	column snapshot_id
+		dataType: string
+		lineageTag: a0657024-0e4f-5122-aae9-c9fbb3b6a59b
+		summarizeBy: none
+		sourceColumn: snapshot_id
+
+		annotation SummarizationSetBy = User
+
+	column warehouselot_id
+		dataType: string
+		lineageTag: 836828d9-305a-5b82-8b43-e5f51341ab64
+		summarizeBy: none
+		sourceColumn: warehouselot_id
+
+		annotation SummarizationSetBy = User
+
+	column inbound_shipmentid
+		dataType: string
+		lineageTag: 1f601e72-65cc-5e5b-a900-b833687c0a45
+		summarizeBy: none
+		sourceColumn: inbound_shipmentid
+
+		annotation SummarizationSetBy = User
+
+	column inbound_lineno
+		dataType: int64
+		formatString: 0
+		lineageTag: 870cea16-5e9e-522b-8896-ce4f1163c535
+		summarizeBy: none
+		sourceColumn: inbound_lineno
+
+		annotation SummarizationSetBy = User
+
+	column qty_opening
+		dataType: int64
+		formatString: 0
+		lineageTag: bc20025e-1cb4-58f7-bd79-3d94a004c64f
+		summarizeBy: none
+		sourceColumn: qty_opening
+
+		annotation SummarizationSetBy = User
+
+	column qty_received
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ea12e5d-3b11-54d6-ad47-c2719b7a8ea6
+		summarizeBy: none
+		sourceColumn: qty_received
+
+		annotation SummarizationSetBy = User
+
+	column qty_putaway
+		dataType: int64
+		formatString: 0
+		lineageTag: ebbf512e-8552-5da8-aec2-325e6bfffc7f
+		summarizeBy: none
+		sourceColumn: qty_putaway
+
+		annotation SummarizationSetBy = User
+
+	column qty_quarantine
+		dataType: int64
+		formatString: 0
+		lineageTag: a5357835-1437-5889-bacd-afbcbebed386
+		summarizeBy: none
+		sourceColumn: qty_quarantine
+
+		annotation SummarizationSetBy = User
+
+	column qty_available
+		dataType: int64
+		formatString: 0
+		lineageTag: 39c2d771-3049-5d30-8564-ae836cfcf7cf
+		summarizeBy: none
+		sourceColumn: qty_available
+
+		annotation SummarizationSetBy = User
+
+	column qty_reserved
+		dataType: int64
+		formatString: 0
+		lineageTag: e4fb01f3-ca3d-5282-82e7-53937498b8e2
+		summarizeBy: none
+		sourceColumn: qty_reserved
+
+		annotation SummarizationSetBy = User
+
+	column qty_picked
+		dataType: int64
+		formatString: 0
+		lineageTag: 70b89a18-7a14-59b0-b33e-0698574cf599
+		summarizeBy: none
+		sourceColumn: qty_picked
+
+		annotation SummarizationSetBy = User
+
+	column qty_shipped
+		dataType: int64
+		formatString: 0
+		lineageTag: 81779884-c05a-5004-9a9c-42bd4cc8705d
+		summarizeBy: none
+		sourceColumn: qty_shipped
+
+		annotation SummarizationSetBy = User
+
+	column qty_transferin
+		dataType: int64
+		formatString: 0
+		lineageTag: 28403f5a-abfd-5a00-9e03-77a6e5740566
+		summarizeBy: none
+		sourceColumn: qty_transferin
+
+		annotation SummarizationSetBy = User
+
+	column qty_transferout
+		dataType: int64
+		formatString: 0
+		lineageTag: cfd29678-0099-5028-99a5-5dc350dde2dd
+		summarizeBy: none
+		sourceColumn: qty_transferout
+
+		annotation SummarizationSetBy = User
+
+	column qty_damaged
+		dataType: int64
+		formatString: 0
+		lineageTag: ba17d26c-ead7-5a17-9ff8-10ca3e6013e0
+		summarizeBy: none
+		sourceColumn: qty_damaged
+
+		annotation SummarizationSetBy = User
+
+	column qty_expired
+		dataType: int64
+		formatString: 0
+		lineageTag: c073a587-ffbc-5479-8f89-3519cc613ff7
+		summarizeBy: none
+		sourceColumn: qty_expired
+
+		annotation SummarizationSetBy = User
+
+	column qty_adjustment
+		dataType: int64
+		formatString: 0
+		lineageTag: eaedcfee-0c85-5be2-a2e3-cf92161e67a4
+		summarizeBy: none
+		sourceColumn: qty_adjustment
+
+		annotation SummarizationSetBy = User
+
+	column qty_closing
+		dataType: int64
+		formatString: 0
+		lineageTag: cb366fec-7eed-5f96-8293-12b00283f5b4
+		summarizeBy: none
+		sourceColumn: qty_closing
+
+		annotation SummarizationSetBy = User
+
+	column days_toexpiry
+		dataType: int64
+		formatString: 0
+		lineageTag: d594f1d0-8955-5a87-ac1b-427c4dfb92fb
+		summarizeBy: none
+		sourceColumn: days_toexpiry
+
+		annotation SummarizationSetBy = User
+
+	column stock_value_usd
+		dataType: double
+		lineageTag: 2e2d2410-4abb-5227-91f1-92d8462d5881
+		summarizeBy: none
+		sourceColumn: stock_value_usd
+
+		annotation SummarizationSetBy = User
+
+	column cyclecount_variance
+		dataType: int64
+		formatString: 0
+		lineageTag: 299a24ca-fba2-5f74-aed2-60f743e0d37e
+		summarizeBy: none
+		sourceColumn: cyclecount_variance
+
+		annotation SummarizationSetBy = User
+
+	column docktostock_hours
+		dataType: double
+		lineageTag: 52c200ce-1952-571e-b103-70cbc20d2f8f
+		summarizeBy: none
+		sourceColumn: docktostock_hours
+
+		annotation SummarizationSetBy = User
+
+	column pickaccuracy_pct
+		dataType: double
+		lineageTag: ef5bc627-5d0b-560e-b76a-ca5d367aadf0
+		summarizeBy: none
+		sourceColumn: pickaccuracy_pct
+
+		annotation SummarizationSetBy = User
+
+	column bincapacity_packs
+		dataType: int64
+		formatString: 0
+		lineageTag: b0acf069-c061-5ceb-ae19-59a04bf4e902
+		summarizeBy: none
+		sourceColumn: bincapacity_packs
+
+		annotation SummarizationSetBy = User
+
+	column 'Expiry Bucket' = SWITCH ( TRUE (), fact_inventory_snapshot[days_toexpiry] <= 0, "Expired", fact_inventory_snapshot[days_toexpiry] <= 30, "1-30 days", fact_inventory_snapshot[days_toexpiry] <= 60, "31-60 days", fact_inventory_snapshot[days_toexpiry] <= 90, "61-90 days", "Over 90 days" )
+		dataType: string
+		lineageTag: 49182ac9-9270-589e-b897-31de89b8069e
+		summarizeBy: none
+		sortByColumn: 'Expiry Bucket Sort'
+
+	column 'Expiry Bucket Sort' = SWITCH ( TRUE (), fact_inventory_snapshot[days_toexpiry] <= 0, 0, fact_inventory_snapshot[days_toexpiry] <= 30, 1, fact_inventory_snapshot[days_toexpiry] <= 60, 2, fact_inventory_snapshot[days_toexpiry] <= 90, 3, 4 )
+		dataType: int64
+		lineageTag: c2694356-919e-588d-a667-50375372e4e0
+		summarizeBy: none
+
+	partition fact_inventory_snapshot = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    inv_fact_inventory_snapshot = Source{[Schema="inv",Item="fact_inventory_snapshot"]}[Data]
+				in
+				    inv_fact_inventory_snapshot
+
+	annotation PBI_ResultType = Table
+

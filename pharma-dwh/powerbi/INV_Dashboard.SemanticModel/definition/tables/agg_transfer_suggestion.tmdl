@@ -1,0 +1,72 @@
+table agg_transfer_suggestion
+	lineageTag: 3b98acb8-02ae-5fa4-b221-d1a83798f20f
+
+	column snapshot_datekey
+		dataType: int64
+		formatString: 0
+		lineageTag: bdff893b-904d-5d6f-889b-b4bd16be4e1b
+		summarizeBy: none
+		sourceColumn: snapshot_datekey
+
+		annotation SummarizationSetBy = User
+
+	column med_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ac05e383-f958-5809-83f5-117da80f7c50
+		summarizeBy: none
+		sourceColumn: med_key
+
+		annotation SummarizationSetBy = User
+
+	column from_warehousekey
+		dataType: int64
+		formatString: 0
+		lineageTag: dc56c1bf-25d0-5646-89b3-82a400da370c
+		summarizeBy: none
+		sourceColumn: from_warehousekey
+
+		annotation SummarizationSetBy = User
+
+	column to_warehousekey
+		dataType: int64
+		formatString: 0
+		lineageTag: 2976ecc1-a148-57f3-9267-460d50501389
+		summarizeBy: none
+		sourceColumn: to_warehousekey
+
+		annotation SummarizationSetBy = User
+
+	column qty_suggested
+		dataType: int64
+		formatString: 0
+		lineageTag: c48999b0-2b7b-50ab-875b-6fa06732335a
+		summarizeBy: none
+		sourceColumn: qty_suggested
+
+		annotation SummarizationSetBy = User
+
+	column transfer_value_usd
+		dataType: double
+		lineageTag: 7b409c3a-8fc5-5b85-9b09-c97433862599
+		summarizeBy: none
+		sourceColumn: transfer_value_usd
+
+		annotation SummarizationSetBy = User
+
+	column 'Receiving Warehouse' = LOOKUPVALUE ( dim_warehouse[Short Name], dim_warehouse[warehouse_key], agg_transfer_suggestion[to_warehousekey] )
+		dataType: string
+		lineageTag: 050c90d1-4c3e-5176-9fb8-99bc72bf3c97
+		summarizeBy: none
+
+	partition agg_transfer_suggestion = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    inv_agg_transfer_suggestion = Source{[Schema="inv",Item="agg_transfer_suggestion"]}[Data]
+				in
+				    inv_agg_transfer_suggestion
+
+	annotation PBI_ResultType = Table
+

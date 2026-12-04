@@ -1,0 +1,47 @@
+table dim_plant
+	lineageTag: 09ceacbe-eb0e-56a3-8d09-73da0444dea4
+
+	column plant_key
+		dataType: int64
+		formatString: 0
+		lineageTag: fdf320c2-ae19-53c3-ba19-af72b2c60c88
+		summarizeBy: none
+		sourceColumn: plant_key
+
+		annotation SummarizationSetBy = User
+
+	column plant_id
+		dataType: string
+		lineageTag: 7ba1739e-c60b-50c7-9cc3-24b8386fd9dc
+		summarizeBy: none
+		sourceColumn: plant_id
+
+		annotation SummarizationSetBy = User
+
+	column plant_gln
+		dataType: string
+		lineageTag: cd3be6f3-bd0c-52c9-9e33-26edb29e8070
+		summarizeBy: none
+		sourceColumn: plant_gln
+
+		annotation SummarizationSetBy = User
+
+	column plant_name
+		dataType: string
+		lineageTag: bc0baf39-1490-588c-a169-ff7f2b4aca48
+		summarizeBy: none
+		sourceColumn: plant_name
+
+		annotation SummarizationSetBy = User
+
+	partition dim_plant = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    inv_dim_plant = Source{[Schema="inv",Item="dim_plant"]}[Data]
+				in
+				    inv_dim_plant
+
+	annotation PBI_ResultType = Table
+

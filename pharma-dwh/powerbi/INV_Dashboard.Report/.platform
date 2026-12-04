@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "INV_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "76a8fbf3-882f-5431-9750-530e994bb10b"
+  }
+}

@@ -1,0 +1,154 @@
+// Measures of INV_Dashboard (table _Measures)
+
+Latest Date Key =
+    CALCULATE ( MAX ( agg_stock_daily[snapshot_datekey] ), REMOVEFILTERS () )
+
+Selected Date Key =
+    IF ( MIN ( dim_date[date_key] ) <= [Latest Date Key], MIN ( [Latest Date Key], MAX ( dim_date[date_key] ) ) )
+
+Data Through =
+    VAR k = [Latest Date Key] RETURN DATE ( INT ( k / 10000 ), MOD ( INT ( k / 100 ), 100 ), MOD ( k, 100 ) )
+
+Snapshot Rows in DWH =
+    CALCULATE ( COUNTROWS ( fact_inventory_snapshot ), REMOVEFILTERS () )
+
+Delivery Lines in DWH =
+    CALCULATE ( COUNTROWS ( fact_delivery ), REMOVEFILTERS () )
+
+Manufacturing Orders in DWH =
+    CALCULATE ( COUNTROWS ( fact_manufacturing ), REMOVEFILTERS () )
+
+Days With Data =
+    COUNTROWS ( agg_stock_daily )
+
+Qty Available =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_stock_daily[qty_available] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+
+Qty Closing =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_stock_daily[qty_closing] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+
+Stock Value $ =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[stock_value_usd] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k )
+
+Qty In Transit =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_stock_daily[qty_intransit] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+
+Warehouse Utilisation % =
+    DIVIDE ( [Qty Closing], SUMX ( VALUES ( dim_warehouse[warehouse_key] ), CALCULATE ( MAX ( dim_warehouse[capacity_packs] ) ) ) )
+
+Days of Cover =
+    VAR k = [Selected Date Key] RETURN DIVIDE ( [Qty Available], CALCULATE ( SUM ( agg_stock_daily[avgdaily_shipped] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k ) )
+
+Avg Safety Stock Days =
+    CALCULATE ( AVERAGE ( dim_medicine[safety_stockdays] ), dim_medicine[is_current] = "Y" )
+
+Avg Healthy Limit Days =
+    CALCULATE ( AVERAGEX ( dim_medicine, dim_medicine[safety_stockdays] + dim_medicine[mfg_leadtimedays] + dim_medicine[reorder_cycledays] ), dim_medicine[is_current] = "Y" )
+
+Pairs =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+
+Stockout Pairs =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k, agg_stock_daily[stock_status] = "Stockout" ) + 0
+
+Stockout Risk Pairs =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k, agg_stock_daily[stock_status] = "Stockout risk" ) + 0
+
+Healthy Pairs =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k, agg_stock_daily[stock_status] = "Healthy" ) + 0
+
+Overstock Pairs =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k, agg_stock_daily[stock_status] = "Overstock" ) + 0
+
+Not Active Pairs =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k, agg_stock_daily[stock_status] = "Not active" ) + 0
+
+Stockout Rate % =
+    DIVIDE ( [Stockout Pairs], [Stockout Pairs] + [Stockout Risk Pairs] + [Healthy Pairs] + [Overstock Pairs] )
+
+Expiry 1-30 Qty =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_stock_daily[qty_expiry30] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+
+Expiry 31-60 Qty =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_stock_daily[qty_expiry60] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+
+Expiry 61-90 Qty =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_stock_daily[qty_expiry90] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+
+At-Risk Value $ =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_stock_daily[atrisk_value_usd] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+
+Near-Expiry Packs =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[qty_closing] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[Expiry Bucket Sort] IN { 1, 2, 3 } ) )
+
+Near-Expiry Value $ =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[stock_value_usd] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[Expiry Bucket Sort] IN { 1, 2, 3 } ) )
+
+Expired Qty =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[qty_closing] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[days_toexpiry] = 0 ) ) + 0
+
+Days Remaining Shelf Life =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( DIVIDE ( SUMX ( fact_inventory_snapshot, fact_inventory_snapshot[days_toexpiry] * fact_inventory_snapshot[qty_closing] ), SUM ( fact_inventory_snapshot[qty_closing] ) ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k )
+
+Projected Expiry Qty =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_stock_daily[qty_projectedexpiry] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+
+Projected Expiry Value $ =
+    SUMX ( VALUES ( dim_medicine[med_key] ), [Projected Expiry Qty] * CALCULATE ( MAX ( dim_medicine[unit_mfgcost_usd] ) ) )
+
+Suggested Order Qty =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_stock_daily[qty_suggestedorder] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+
+Suggested Order Value $ =
+    SUMX ( VALUES ( dim_medicine[med_key] ), [Suggested Order Qty] * CALCULATE ( MAX ( dim_medicine[unit_mfgcost_usd] ) ) )
+
+Suggested Transfer Qty =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_transfer_suggestion[qty_suggested] ), REMOVEFILTERS ( dim_date ), agg_transfer_suggestion[snapshot_datekey] = k )
+
+Transfer Value $ =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( agg_transfer_suggestion[transfer_value_usd] ), REMOVEFILTERS ( dim_date ), agg_transfer_suggestion[snapshot_datekey] = k )
+
+FEFO Compliance % =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( DIVIDE ( CALCULATE ( COUNTROWS ( fact_inventory_snapshot ), dim_stock_flags[fefo_flag] = "Y" ), COUNTROWS ( fact_inventory_snapshot ) ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] <= k, fact_inventory_snapshot[qty_shipped] > 0 )
+
+FEFO Compliance % (All Warehouses) =
+    CALCULATE ( [FEFO Compliance %], REMOVEFILTERS ( dim_warehouse ) )
+
+FEFO Breaches =
+    CALCULATE ( COUNTROWS ( fact_inventory_snapshot ), fact_inventory_snapshot[qty_shipped] > 0, dim_stock_flags[fefo_flag] = "N" )
+
+OTIF % =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( DIVIDE ( CALCULATE ( COUNTROWS ( fact_delivery ), dim_delivery_flags[otif_flag] = "Y" ), COUNTROWS ( fact_delivery ) ), REMOVEFILTERS ( dim_date ), fact_delivery[delivered_datekey] <= k )
+
+On-Time % =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( DIVIDE ( CALCULATE ( COUNTROWS ( fact_delivery ), dim_delivery_flags[ontime_flag] = "Y" ), COUNTROWS ( fact_delivery ) ), REMOVEFILTERS ( dim_date ), fact_delivery[delivered_datekey] <= k )
+
+In-Full % =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( DIVIDE ( CALCULATE ( COUNTROWS ( fact_delivery ), dim_delivery_flags[infull_flag] = "Y" ), COUNTROWS ( fact_delivery ) ), REMOVEFILTERS ( dim_date ), fact_delivery[delivered_datekey] <= k )
+
+Avg Transit Hours =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( AVERAGE ( fact_delivery[transit_hours] ), REMOVEFILTERS ( dim_date ), fact_delivery[delivered_datekey] <= k )
+
+Freight Cost per Pack $ =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( DIVIDE ( SUM ( fact_delivery[freight_cost_usd] ), SUM ( fact_delivery[qty_delivered] ) ), REMOVEFILTERS ( dim_date ), fact_delivery[delivered_datekey] <= k )
+
+Yield % =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( DIVIDE ( SUM ( fact_manufacturing[qty_released] ), SUM ( fact_manufacturing[qty_produced] ) ), REMOVEFILTERS ( dim_date ), fact_manufacturing[release_datekey] <= k, NOT ISBLANK ( fact_manufacturing[release_datekey] ) )
+
+Order-to-Release Days =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( AVERAGE ( fact_manufacturing[ordertorelease_days] ), REMOVEFILTERS ( dim_date ), fact_manufacturing[release_datekey] <= k, NOT ISBLANK ( fact_manufacturing[release_datekey] ) )
+
+Order to Start Days =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( AVERAGEX ( fact_manufacturing, DATEDIFF ( DATE ( INT ( fact_manufacturing[order_datekey] / 10000 ), MOD ( INT ( fact_manufacturing[order_datekey] / 100 ), 100 ), MOD ( fact_manufacturing[order_datekey], 100 ) ), DATE ( INT ( fact_manufacturing[actualstart_datekey] / 10000 ), MOD ( INT ( fact_manufacturing[actualstart_datekey] / 100 ), 100 ), MOD ( fact_manufacturing[actualstart_datekey], 100 ) ), DAY ) ), REMOVEFILTERS ( dim_date ), fact_manufacturing[release_datekey] <= k, NOT ISBLANK ( fact_manufacturing[release_datekey] ) )
+
+Start to End Days =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( AVERAGEX ( fact_manufacturing, DATEDIFF ( DATE ( INT ( fact_manufacturing[actualstart_datekey] / 10000 ), MOD ( INT ( fact_manufacturing[actualstart_datekey] / 100 ), 100 ), MOD ( fact_manufacturing[actualstart_datekey], 100 ) ), DATE ( INT ( fact_manufacturing[actualend_datekey] / 10000 ), MOD ( INT ( fact_manufacturing[actualend_datekey] / 100 ), 100 ), MOD ( fact_manufacturing[actualend_datekey], 100 ) ), DAY ) ), REMOVEFILTERS ( dim_date ), fact_manufacturing[release_datekey] <= k, NOT ISBLANK ( fact_manufacturing[release_datekey] ) )
+
+End to Sample Days =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( AVERAGEX ( fact_manufacturing, DATEDIFF ( DATE ( INT ( fact_manufacturing[actualend_datekey] / 10000 ), MOD ( INT ( fact_manufacturing[actualend_datekey] / 100 ), 100 ), MOD ( fact_manufacturing[actualend_datekey], 100 ) ), DATE ( INT ( fact_manufacturing[sample_datekey] / 10000 ), MOD ( INT ( fact_manufacturing[sample_datekey] / 100 ), 100 ), MOD ( fact_manufacturing[sample_datekey], 100 ) ), DAY ) ), REMOVEFILTERS ( dim_date ), fact_manufacturing[release_datekey] <= k, NOT ISBLANK ( fact_manufacturing[release_datekey] ) )
+
+Sample to Release Days =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( AVERAGEX ( fact_manufacturing, DATEDIFF ( DATE ( INT ( fact_manufacturing[sample_datekey] / 10000 ), MOD ( INT ( fact_manufacturing[sample_datekey] / 100 ), 100 ), MOD ( fact_manufacturing[sample_datekey], 100 ) ), DATE ( INT ( fact_manufacturing[release_datekey] / 10000 ), MOD ( INT ( fact_manufacturing[release_datekey] / 100 ), 100 ), MOD ( fact_manufacturing[release_datekey], 100 ) ), DAY ) ), REMOVEFILTERS ( dim_date ), fact_manufacturing[release_datekey] <= k, NOT ISBLANK ( fact_manufacturing[release_datekey] ) )
+
+Open Orders =
+    COALESCE ( CALCULATE ( COUNTROWS ( fact_manufacturing ), REMOVEFILTERS ( dim_date ), ISBLANK ( fact_manufacturing[release_datekey] ) ), 0 )
