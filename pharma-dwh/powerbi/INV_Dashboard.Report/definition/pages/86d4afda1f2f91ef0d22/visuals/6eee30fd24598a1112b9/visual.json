@@ -1,92 +1,40 @@
 {
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6eee30fd24598a1112b9",
+  "position": {
+    "x": 1540,
+    "y": 868,
+    "z": 4300,
+    "width": 352,
+    "height": 36,
+    "tabOrder": 4300
+  },
   "visual": {
-    "visualType": "tableEx",
-    "query": {
-      "queryState": {
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_warehouse"
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "DATA WAREHOUSE STATUS",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#FFB900",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
                     }
-                  },
-                  "Property": "Short Name"
-                }
-              },
-              "queryRef": "dim_warehouse.Short Name",
-              "nativeQueryRef": "Short Name",
-              "displayName": "Warehouse"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "FEFO Compliance %"
-                }
-              },
-              "queryRef": "_Measures.FEFO Compliance %",
-              "nativeQueryRef": "FEFO Compliance %",
-              "displayName": "FEFO"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "FEFO Breaches to Date"
-                }
-              },
-              "queryRef": "_Measures.FEFO Breaches to Date",
-              "nativeQueryRef": "FEFO Breaches to Date",
-              "displayName": "Breaches"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Shipping Rows to Date"
-                }
-              },
-              "queryRef": "_Measures.Shipping Rows to Date",
-              "nativeQueryRef": "Shipping Rows to Date",
-              "displayName": "Shipping Rows"
-            }
-          ]
-        }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "_Measures"
                   }
-                },
-                "Property": "FEFO Compliance %"
+                ],
+                "horizontalTextAlignment": "center"
               }
-            },
-            "direction": "Descending"
+            ]
           }
-        ]
-      }
+        }
+      ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -94,21 +42,27 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'FEFO SCORECARD (TO THE SELECTED DATE)'"
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "subTitle": [
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
         {
           "properties": {
             "show": {
@@ -122,57 +76,6 @@
         }
       ]
     },
-    "objects": {
-      "grid": [
-        {
-          "properties": {
-            "textSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10D"
-                }
-              }
-            },
-            "rowPadding": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {
-            "autoSizeColumnWidth": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "columnAdjustment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'growToFit'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
-  },
-  "name": "6eee30fd24598a1112b9",
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "position": {
-    "x": 888,
-    "y": 116,
-    "z": 4300,
-    "width": 624,
-    "height": 330,
-    "tabOrder": 4300
+    "drillFilterOtherVisuals": true
   }
 }

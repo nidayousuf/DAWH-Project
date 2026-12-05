@@ -1,6 +1,6 @@
-"""DAG I1 - Transformation & dimensional modelling (Inventory, Expiry & Replenishment mart, Phase 2).
+"""Inventory DAG 1 - Transformation & dimensional modelling (Inventory, Expiry & Replenishment mart, Phase 2).
 
-    extract daily snapshots -> dimensions -> facts -> stock summary (+ I1, I2, I4) -> quality gates -> publish -> log
+    extract daily snapshots -> dimensions -> facts -> stock summary (+ suggestions) -> quality gates -> publish -> log
 
 The daily snapshot extraction copies the new staging batches of files 01-04 into DuckDB and sets the as-of date
 (newest snapshot date in staging, or the `as_of` parameter). Nothing dated after the as-of date is loaded: new

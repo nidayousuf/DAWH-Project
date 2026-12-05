@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "28cf5b8cb13856182c5a",
   "position": {
-    "x": 1540,
-    "y": 964,
+    "x": 1538,
+    "y": 754,
     "z": 4000,
-    "width": 175,
-    "height": 60,
+    "width": 176,
+    "height": 92,
     "tabOrder": 4000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Delivery Lines in DWH"
+                  "Property": "Suggested Order Value $"
                 }
               },
-              "queryRef": "_Measures.Delivery Lines in DWH",
-              "nativeQueryRef": "Delivery Lines in DWH"
+              "queryRef": "_Measures.Suggested Order Value $",
+              "nativeQueryRef": "Suggested Order Value $"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "16D"
                 }
               }
             },
@@ -86,7 +86,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Delivery Lines in DWH"
+            "metadata": "_Measures.Suggested Order Value $"
           }
         }
       ],
@@ -103,7 +103,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Delivery Lines'"
+                  "Value": "'Suggested Orders'"
                 }
               }
             },
@@ -125,8 +125,9 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#BFBFBF'"
+                    "ThemeDataColor": {
+                      "ColorId": 8,
+                      "Percent": 0
                     }
                   }
                 }

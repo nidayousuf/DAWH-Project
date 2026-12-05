@@ -3,10 +3,10 @@
   "name": "261d1279d5ab5db382a5",
   "position": {
     "x": 1540,
-    "y": 868,
+    "y": 624,
     "z": 3400,
     "width": 352,
-    "height": 36,
+    "height": 30,
     "tabOrder": 3400
   },
   "visual": {
@@ -19,10 +19,10 @@
               {
                 "textRuns": [
                   {
-                    "value": "DATA WAREHOUSE STATUS",
+                    "value": "MORE KEY FIGURES",
                     "textStyle": {
                       "fontSize": "9pt",
-                      "color": "#FFB900",
+                      "color": "#000000",
                       "fontFamily": "Segoe UI",
                       "fontWeight": "bold"
                     }

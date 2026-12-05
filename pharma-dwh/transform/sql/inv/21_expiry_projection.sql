@@ -1,4 +1,4 @@
--- I1 Projected expiry: packs that will not ship before they expire at the recent daily shipping rate.
+-- Projected expiry: packs that will not ship before they expire at the recent daily shipping rate.
 -- Per warehouse and medicine, lots are taken in expiry order (first-expired-first-out). With
 --   C_k = packs in lots 1..k   and   t_k = days left of lot k,  D = average daily shipments of the last 30 days,
 -- the packs of lots 1..k that cannot be sold in time are  max(0, C_k - D * t_k - packs already lost)  per lot, which adds up to

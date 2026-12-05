@@ -271,8 +271,8 @@ inventory = dashboard("dwh-inventory", "5 - Inventory Mart (Phase 2): refresh, s
     bar("Stock status of warehouse-medicine pairs after each refresh", f"""SELECT refresh_label, pairs_stockout AS "Stockout",
             pairs_at_risk AS "Stockout risk", pairs_healthy AS "Healthy", pairs_overstock AS "Overstock" FROM {LL} ORDER BY load_id""",
         0, 13, 12, 9, False, "short", stacking="normal"),
-    bar("Expiry exposure and suggestions after each refresh (packs)", f"""SELECT refresh_label, projected_expiry_packs AS "Projected expiry (I1)",
-            suggested_order_packs AS "Suggested order (I2)", suggested_transfer_packs AS "Suggested transfer (I4)" FROM {LL} ORDER BY load_id""",
+    bar("Expiry exposure and suggestions after each refresh (packs)", f"""SELECT refresh_label, projected_expiry_packs AS "Projected expiry",
+            suggested_order_packs AS "Suggested order", suggested_transfer_packs AS "Suggested transfer" FROM {LL} ORDER BY load_id""",
         12, 13, 12, 9, False, "short"),
     bar("Rows added per refresh by table", """SELECT refresh_label, sum(rows_inserted) FILTER (WHERE object_name='inv.fact_inventory_snapshot') AS "Inventory snapshot",
             sum(rows_inserted) FILTER (WHERE object_name='inv.fact_delivery') AS "Delivery", sum(rows_inserted) FILTER (WHERE object_name='inv.fact_manufacturing') AS "Manufacturing"

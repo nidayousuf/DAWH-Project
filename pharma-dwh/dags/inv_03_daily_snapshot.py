@@ -1,4 +1,4 @@
-"""DAG I3 - Daily snapshot extraction (Inventory, Expiry & Replenishment mart, Phase 2). Scheduled once a day.
+"""Inventory DAG 3 - Daily snapshot extraction (Inventory, Expiry & Replenishment mart, Phase 2). Scheduled once a day.
 
     new snapshots in staging? -> conformed dimensions -> INV transform -> INV queries & monitoring
 

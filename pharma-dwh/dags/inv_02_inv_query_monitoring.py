@@ -1,4 +1,4 @@
-"""DAG I2 - Analytical query layer & storage observability for the Inventory mart (Phase 2).
+"""Inventory DAG 2 - Analytical query layer & storage observability for the Inventory mart (Phase 2).
 Runs the inventory query catalogue (base vs summary table, timed and logged), captures the storage metrics of the
 inv schema, and signals the BI layer to refresh. Logs go to meta.inv_* tables so Phase 1's dashboards are unchanged."""
 from airflow import DAG

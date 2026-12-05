@@ -488,7 +488,7 @@
           "rawQuery": true,
           "editorMode": "code",
           "format": "table",
-          "rawSql": "SELECT refresh_label, projected_expiry_packs AS \"Projected expiry (I1)\",\n            suggested_order_packs AS \"Suggested order (I2)\", suggested_transfer_packs AS \"Suggested transfer (I4)\" FROM meta.inv_load_log ORDER BY load_id"
+          "rawSql": "SELECT refresh_label, projected_expiry_packs AS \"Projected expiry\",\n            suggested_order_packs AS \"Suggested order\", suggested_transfer_packs AS \"Suggested transfer\" FROM meta.inv_load_log ORDER BY load_id"
         }
       ],
       "options": {
