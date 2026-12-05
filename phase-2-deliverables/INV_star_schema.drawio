@@ -1,0 +1,292 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="inv" name="INV Star Schema">
+    <mxGraphModel dx="3076" dy="2282" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frame" parent="1" style="rounded=0;fillColor=none;strokeColor=#333333;strokeWidth=2;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;" value="" vertex="1">
+          <mxGeometry height="1956" width="2210" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="FactDelivery" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#6c8ebf;exitX=0.2000;exitY=0;exitDx=0;exitDy=0;entryX=0.5000;entryY=1;entryDx=0;entryDy=0;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#dae8fc;" target="DimCarrier" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="910" y="414" />
+              <mxPoint x="175" y="414" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l0" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="Carrier.Key" vertex="1">
+          <mxGeometry height="18" width="83" x="178" y="276" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="FactDelivery" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#6c8ebf;exitX=0.4000;exitY=0;exitDx=0;exitDy=0;entryX=0.5000;entryY=1;entryDx=0;entryDy=0;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#dae8fc;edgeStyle=orthogonalEdgeStyle;" target="DimDeliveryFlags" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="970" y="500" />
+              <mxPoint x="475" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="DeliveryFlags.Key" vertex="1">
+          <mxGeometry height="18" width="125" x="478" y="298" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="FactManufacturing" style="endArrow=none;html=1;rounded=0;strokeWidth=1;strokeColor=#82b366;exitX=0.3333;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;edgeStyle=orthogonalEdgeStyle;fillColor=#d5e8d4;" target="DimDate" value="">
+          <mxGeometry relative="1" x="-0.1729" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="350" />
+              <mxPoint x="710" y="350" />
+              <mxPoint x="710" y="262" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l2" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="Date.Key" vertex="1">
+          <mxGeometry height="18" width="62" x="715" y="241" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="FactDelivery" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#82b366;exitX=0.6000;exitY=0;exitDx=0;exitDy=0;entryX=0.5000;entryY=1;entryDx=0;entryDy=0;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#d5e8d4;" target="DimDate" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="582" />
+              <mxPoint x="895" y="582" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l3" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="Date.Key" vertex="1">
+          <mxGeometry height="18" width="62" x="898" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="FactInventorySnapshot" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#82b366;exitX=0.2000;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;edgeStyle=orthogonalEdgeStyle;fillColor=#d5e8d4;" target="DimDate_a" value="">
+          <mxGeometry relative="1" x="-0.0562" as="geometry">
+            <Array as="points">
+              <mxPoint x="1660" y="481" />
+              <mxPoint x="1080" y="481" />
+              <mxPoint x="1080" y="272.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l4" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="Date.Key" vertex="1">
+          <mxGeometry height="18" width="62" x="1015" y="254" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="FactManufacturing" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#b85450;exitX=0.6667;exitY=0;exitDx=0;exitDy=0;entryX=0.2500;entryY=1;entryDx=0;entryDy=0;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#f8cecc;" target="DimBatch" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="390" />
+              <mxPoint x="1222" y="390" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l5" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="Batch.Key" vertex="1">
+          <mxGeometry height="18" width="69" x="1226" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="FactDelivery" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#b85450;exitX=0.8000;exitY=0;exitDx=0;exitDy=0;entryX=0.5000;entryY=1;entryDx=0;entryDy=0;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#f8cecc;" target="DimBatch" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1090" y="558" />
+              <mxPoint x="1305" y="558" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l6" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="Batch.Key" vertex="1">
+          <mxGeometry height="18" width="69" x="1308" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="FactInventorySnapshot" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#b85450;exitX=0.4000;exitY=0;exitDx=0;exitDy=0;entryX=0.7500;entryY=1;entryDx=0;entryDy=0;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#f8cecc;" target="DimBatch" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1720" y="510" />
+              <mxPoint x="1388" y="510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l7" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="Batch.Key" vertex="1">
+          <mxGeometry height="18" width="69" x="1390" y="232" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="FactInventorySnapshot" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#82b366;exitX=0.633;exitY=0.008;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;edgeStyle=orthogonalEdgeStyle;exitPerimeter=0;fillColor=#d5e8d4;" target="DimStockFlags" value="">
+          <mxGeometry relative="1" x="0.0394" as="geometry">
+            <Array as="points">
+              <mxPoint x="1772.5" y="649.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l8" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="StockFlags.Key" vertex="1">
+          <mxGeometry height="18" width="104" x="1718" y="298" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="FactInventorySnapshot" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#6c8ebf;exitX=0.8000;exitY=0;exitDx=0;exitDy=0;entryX=0.5000;entryY=1;entryDx=0;entryDy=0;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#dae8fc;" target="DimStorageZone" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1840" y="534" />
+              <mxPoint x="2055" y="534" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l9" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="Zone.Key" vertex="1">
+          <mxGeometry height="18" width="62" x="2058" y="254" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="FactManufacturing" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#d79b00;exitX=0.2500;exitY=1;exitDx=0;exitDy=0;entryX=0.5000;entryY=0;entryDx=0;entryDy=0;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#ffe6cc;" target="DimProductionFlags" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="225" y="1256" />
+              <mxPoint x="155" y="1256" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l10" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="ProdFlags.Key" vertex="1">
+          <mxGeometry height="18" width="97" x="158" y="1452" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="FactManufacturing" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#b85450;exitX=0.5000;exitY=1;exitDx=0;exitDy=0;entryX=0.3333;entryY=0;entryDx=0;entryDy=0;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#f8cecc;" target="DimPlant" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="300" y="1304" />
+              <mxPoint x="557" y="1304" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l11" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="Plant.Key" vertex="1">
+          <mxGeometry height="18" width="69" x="560" y="1452" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="FactDelivery" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#b85450;exitX=0.2500;exitY=1;exitDx=0;exitDy=0;entryX=0.6667;entryY=0;entryDx=0;entryDy=0;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#f8cecc;" target="DimPlant" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="925" y="1328" />
+              <mxPoint x="633" y="1328" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l12" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="Plant.Key" vertex="1">
+          <mxGeometry height="18" width="69" x="636" y="1452" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="FactManufacturing_a" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#d6b656;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;edgeStyle=orthogonalEdgeStyle;fillColor=#fff2cc;" target="DimMedicine_a" value="">
+          <mxGeometry relative="1" x="-0.0805" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="1070" />
+              <mxPoint x="780" y="1070" />
+              <mxPoint x="780" y="1603.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l13" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="Med.Key" vertex="1">
+          <mxGeometry height="18" width="55" x="836" y="1576" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#d6b656;entryX=0.5000;entryY=0;entryDx=0;entryDy=0;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;edgeStyle=orthogonalEdgeStyle;fillColor=#fff2cc;" target="DimMedicine" value="">
+          <mxGeometry relative="1" x="0.0068" as="geometry">
+            <mxPoint x="1015" y="1148" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l14" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="Med.Key" vertex="1">
+          <mxGeometry height="18" width="55" x="1018" y="1452" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="FactInventorySnapshot" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#d6b656;exitX=0.3333;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;edgeStyle=orthogonalEdgeStyle;fillColor=#fff2cc;" target="DimMedicine" value="">
+          <mxGeometry relative="1" x="-0.0992" as="geometry">
+            <Array as="points">
+              <mxPoint x="1700" y="1210" />
+              <mxPoint x="1310" y="1210" />
+              <mxPoint x="1310" y="1572" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l15" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="Med.Key" vertex="1">
+          <mxGeometry height="18" width="55" x="1076" y="1452" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="FactDelivery" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#6c8ebf;exitX=0.7500;exitY=1;exitDx=0;exitDy=0;entryX=0.3333;entryY=0;entryDx=0;entryDy=0;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#dae8fc;" target="DimWarehouse" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1075" y="1352" />
+              <mxPoint x="1550" y="1352" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l16" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="Warehouse.Key" vertex="1">
+          <mxGeometry height="18" width="97" x="1553" y="1452" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="FactInventorySnapshot" style="endArrow=none;html=1;rounded=0;strokeWidth=1.5;strokeColor=#6c8ebf;exitX=0.6667;exitY=1;exitDx=0;exitDy=0;entryX=0.6667;entryY=0;entryDx=0;entryDy=0;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;fillColor=#dae8fc;" target="DimWarehouse" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1800" y="1280" />
+              <mxPoint x="1660" y="1280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l17" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="Warehouse.Key" vertex="1">
+          <mxGeometry height="18" width="97" x="1663" y="1452" as="geometry" />
+        </mxCell>
+        <mxCell id="DimCarrier" parent="1" style="swimlane;html=1;startSize=36;rounded=1;arcSize=8;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#6c8ebf;fontSize=17;fontStyle=0;collapsible=0;fontFamily=Architects Daughter;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DArchitects%2BDaughter;shadow=1;" value="&lt;font face=&quot;Verdana&quot;&gt;DimCarrier&lt;/font&gt;" vertex="1">
+          <mxGeometry height="172" width="230" x="60" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="DimCarrier_a" parent="DimCarrier" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;fontSize=14;fontColor=#000000;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="PK Carrier.Key&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Carrier.ID&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Carrier.GLN&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Carrier.Name&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Transport.Mode" vertex="1">
+          <mxGeometry height="130" width="230" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="DimDeliveryFlags" parent="1" style="swimlane;html=1;startSize=36;rounded=1;arcSize=8;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#6c8ebf;fontSize=17;fontStyle=0;collapsible=0;fontFamily=Verdana;shadow=1;" value="DimDeliveryFlags" vertex="1">
+          <mxGeometry height="194" width="230" x="360" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="DimDeliveryFlags_a" parent="DimDeliveryFlags" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;fontSize=14;fontColor=#000000;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="PK DeliveryFlags.Key&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Shipment.Status&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;OnTime.Flag&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;InFull.Flag&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;OTIF.Flag&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Exception.Reason" vertex="1">
+          <mxGeometry height="152" width="230" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="DimDate" parent="1" style="swimlane;html=1;startSize=36;rounded=1;arcSize=8;fillColor=#D5E8D4;swimlaneFillColor=#ffffff;strokeColor=#333333;fontColor=#000000;fontSize=17;fontStyle=0;collapsible=0;fontFamily=Verdana;" value="DimDate (role-playing)" vertex="1">
+          <mxGeometry height="216" width="230" x="780" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="DimDate_a" parent="DimDate" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;fontSize=14;fontColor=#000000;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="PK Date.Key&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Month.StartDate&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Month.No&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Month.Name&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Quarter&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Year&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Full.Date" vertex="1">
+          <mxGeometry height="174" width="230" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="DimBatch" parent="1" style="swimlane;html=1;startSize=36;rounded=1;arcSize=8;fillColor=#F8CECC;swimlaneFillColor=#ffffff;strokeColor=#333333;fontColor=#000000;fontSize=17;fontStyle=0;collapsible=0;fontFamily=Verdana;" value="DimBatch" vertex="1">
+          <mxGeometry height="128" width="330" x="1140" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="DimBatch_a" parent="DimBatch" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;fontSize=14;fontColor=#000000;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="PK Batch.Key&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Batch.ID&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Expiry.Date" vertex="1">
+          <mxGeometry height="86" width="330" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="DimStockFlags" parent="1" style="swimlane;html=1;startSize=36;rounded=1;arcSize=8;fillColor=#D5E8D4;swimlaneFillColor=#ffffff;strokeColor=#333333;fontColor=#000000;fontSize=17;fontStyle=0;collapsible=0;fontFamily=Verdana;" value="DimStockFlags" vertex="1">
+          <mxGeometry height="194" width="230" x="1600" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="DimStockFlags_a" parent="DimStockFlags" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;fontSize=14;fontColor=#000000;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="PK StockFlags.Key&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Inventory.Status&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Stockout.Flag&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;NearExpiry.Flag&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;FEFO.Flag&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Activity.Status" vertex="1">
+          <mxGeometry height="152" width="230" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="DimStorageZone" parent="1" style="swimlane;html=1;startSize=36;rounded=1;arcSize=8;fillColor=#DAE8FC;swimlaneFillColor=#ffffff;strokeColor=#333333;fontColor=#000000;fontSize=17;fontStyle=0;collapsible=0;fontFamily=Verdana;" value="DimStorageZone" vertex="1">
+          <mxGeometry height="150" width="230" x="1940" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="DimStorageZone_a" parent="DimStorageZone" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;fontSize=14;fontColor=#000000;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="PK Zone.Key&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Zone.ID&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Zone.WarehouseID&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Storage.Condition" vertex="1">
+          <mxGeometry height="108" width="230" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="FactManufacturing" parent="1" style="swimlane;html=1;startSize=36;rounded=1;arcSize=8;fillColor=#FFE6CC;swimlaneFillColor=#ffffff;strokeColor=#333333;fontColor=#000000;fontSize=17;fontStyle=0;collapsible=0;fontFamily=Verdana;" value="Fact Manufacturing" vertex="1">
+          <mxGeometry height="546" width="300" x="150" y="646" as="geometry" />
+        </mxCell>
+        <mxCell id="FactManufacturing_a" parent="FactManufacturing" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;fontSize=14;fontColor=#000000;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="PK Mfg.Key&lt;br&gt;FK Order.DateKey&lt;br&gt;FK PlanStart.DateKey&lt;br&gt;FK PlanEnd.DateKey&lt;br&gt;FK ActualStart.DateKey&lt;br&gt;FK ActualEnd.DateKey&lt;br&gt;FK Sample.DateKey&lt;br&gt;FK Release.DateKey&lt;br&gt;FK Med.Key&lt;br&gt;FK Plant.Key&lt;br&gt;FK Batch.Key&lt;br&gt;FK ProdFlags.Key&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Mfg.OrderID&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Qty.Planned&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Qty.Produced&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Qty.Rejected&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Qty.Released&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Yield.Pct&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Delay.Days&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Total.Cost.USD&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Cost.PerPack.USD&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;OrderToRelease.Days" vertex="1">
+          <mxGeometry height="504" width="300" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="FactDelivery" parent="1" style="swimlane;html=1;startSize=36;rounded=1;arcSize=8;fillColor=#E1D5E7;swimlaneFillColor=#ffffff;strokeColor=#333333;fontColor=#000000;fontSize=17;fontStyle=0;collapsible=0;fontFamily=Verdana;" value="Fact Delivery" vertex="1">
+          <mxGeometry height="502" width="300" x="850" y="646" as="geometry" />
+        </mxCell>
+        <mxCell id="FactDelivery_a" parent="FactDelivery" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;fontSize=14;fontColor=#000000;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="PK Delivery.Key&lt;br&gt;FK Dispatch.DateKey&lt;br&gt;FK Promised.DateKey&lt;br&gt;FK Delivered.DateKey&lt;br&gt;FK Med.Key&lt;br&gt;FK Plant.Key&lt;br&gt;FK Warehouse.Key&lt;br&gt;FK Carrier.Key&lt;br&gt;FK Batch.Key&lt;br&gt;FK DeliveryFlags.Key&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Shipment.ID&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Shipment.LineNo&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Mfg.OrderID&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Qty.Shipped&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Qty.Delivered&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Qty.Damaged&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Qty.Short&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Transit.Hours&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Freight.Cost.USD&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Delay.Days" vertex="1">
+          <mxGeometry height="460" width="300" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="FactInventorySnapshot" parent="1" style="swimlane;html=1;startSize=36;rounded=1;arcSize=8;fillColor=#DAE8FC;swimlaneFillColor=#ffffff;strokeColor=#333333;fontColor=#000000;fontSize=17;fontStyle=0;collapsible=0;fontFamily=Verdana;" value="Fact Inventory Snapshot" vertex="1">
+          <mxGeometry height="480" width="300" x="1600" y="646" as="geometry" />
+        </mxCell>
+        <mxCell id="FactInventorySnapshot_a" parent="FactInventorySnapshot" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;fontSize=14;fontColor=#000000;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="PK Snapshot.Key&lt;br&gt;FK Snapshot.DateKey&lt;br&gt;FK Expiry.DateKey&lt;br&gt;FK Med.Key&lt;br&gt;FK Warehouse.Key&lt;br&gt;FK Zone.Key&lt;br&gt;FK Batch.Key&lt;br&gt;FK StockFlags.Key&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;WarehouseLot.ID&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Qty.Opening&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Qty.Received&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Qty.Available&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Qty.Reserved&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Qty.Shipped&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Qty.Damaged&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Qty.Expired&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Qty.Closing&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Days.ToExpiry&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Stock.Value.USD" vertex="1">
+          <mxGeometry height="438" width="300" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="DimProductionFlags" parent="1" style="swimlane;html=1;startSize=36;rounded=1;arcSize=8;fillColor=#FFE6CC;swimlaneFillColor=#ffffff;strokeColor=#333333;fontColor=#000000;fontSize=17;fontStyle=0;collapsible=0;fontFamily=Verdana;" value="DimProductionFlags" vertex="1">
+          <mxGeometry height="194" width="230" x="40" y="1474" as="geometry" />
+        </mxCell>
+        <mxCell id="DimProductionFlags_a" parent="DimProductionFlags" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;fontSize=14;fontColor=#000000;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="PK ProdFlags.Key&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Batch.Status&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;QualityTest.Status&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Deviation.Flag&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Delay.Reason&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Mfg.Priority" vertex="1">
+          <mxGeometry height="152" width="230" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="DimPlant" parent="1" style="swimlane;html=1;startSize=36;rounded=1;arcSize=8;fillColor=#F8CECC;swimlaneFillColor=#ffffff;strokeColor=#333333;fontColor=#000000;fontSize=17;fontStyle=0;collapsible=0;fontFamily=Verdana;" value="DimPlant" vertex="1">
+          <mxGeometry height="150" width="230" x="480" y="1474" as="geometry" />
+        </mxCell>
+        <mxCell id="DimPlant_a" parent="DimPlant" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;fontSize=14;fontColor=#000000;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="PK Plant.Key&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Plant.ID&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Plant.GLN&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Plant.Name" vertex="1">
+          <mxGeometry height="108" width="230" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="DimMedicine" parent="1" style="swimlane;html=1;startSize=36;rounded=1;arcSize=8;fillColor=#FFF2CC;swimlaneFillColor=#ffffff;strokeColor=#333333;fontColor=#000000;fontSize=17;fontStyle=0;collapsible=0;fontFamily=Verdana;" value="DimMedicine" vertex="1">
+          <mxGeometry height="392" width="230" x="900" y="1474" as="geometry" />
+        </mxCell>
+        <mxCell id="DimMedicine_a" parent="DimMedicine" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;fontSize=14;fontColor=#000000;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="PK Med.Key&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Med.ID&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;InternalSKU&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;GTIN14&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Med.Name&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;ICD10.Code&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Disease.Cat&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Med.Class&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Pack.Size&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Cold.Chain&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Safety.StockDays&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Reorder.CycleDays&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Mfg.LeadTimeDays&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Min.RemShelfLifeDays&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Unit.MfgCost.USD" vertex="1">
+          <mxGeometry height="350" width="230" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="DimWarehouse" parent="1" style="swimlane;html=1;startSize=36;rounded=1;arcSize=8;fillColor=#DAE8FC;swimlaneFillColor=#ffffff;strokeColor=#333333;fontColor=#000000;fontSize=17;fontStyle=0;collapsible=0;fontFamily=Verdana;" value="DimWarehouse" vertex="1">
+          <mxGeometry height="260" width="330" x="1440" y="1474" as="geometry" />
+        </mxCell>
+        <mxCell id="DimWarehouse_a" parent="DimWarehouse" style="text;html=1;align=left;verticalAlign=top;spacingLeft=10;fontSize=14;fontColor=#000000;curveFitting=1;jiggle=1;fontFamily=Verdana;" value="PK Warehouse.Key&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Warehouse.ID&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Warehouse.GLN&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Warehouse.Name&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;City&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;State&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Region&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Country&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Capacity.Packs" vertex="1">
+          <mxGeometry height="218" width="330" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" style="text;html=1;align=center;fontSize=28;curveFitting=1;jiggle=1;fontFamily=Times New Roman;" value="Fact Constellation: Inventory, Expiry and Replenishment (cold-chain)" vertex="1">
+          <mxGeometry height="44" width="2210" y="28" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
