@@ -1,4 +1,4 @@
--- I4 Transfer suggestion: surplus stock in overstocked warehouses that could cover a shortage in another warehouse.
+-- Transfer suggestion: surplus stock in overstocked warehouses that could cover a shortage in another warehouse.
 --   Giving:    status Overstock. Surplus = available packs above avgdaily x (safety + lead time + review cycle days),
 --              but only from unexpired lots that still have at least the medicine's minimum remaining shelf life.
 --   Receiving: status Stockout or Stockout risk. Need = avgdaily x safety stock days - (available + in transit).

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "ffe16c684e2cbb13b894",
   "position": {
-    "x": 1540,
-    "y": 892,
+    "x": 1538,
+    "y": 658,
     "z": 3800,
-    "width": 175,
-    "height": 60,
+    "width": 176,
+    "height": 92,
     "tabOrder": 3800
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Data Through"
+                  "Property": "Days of Cover"
                 }
               },
-              "queryRef": "_Measures.Data Through",
-              "nativeQueryRef": "Data Through"
+              "queryRef": "_Measures.Days of Cover",
+              "nativeQueryRef": "Days of Cover"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "16D"
                 }
               }
             },
@@ -74,6 +74,20 @@
           "selector": {
             "id": "default"
           }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Days of Cover"
+          }
         }
       ],
       "label": [
@@ -89,7 +103,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Data Through'"
+                  "Value": "'Days of Cover'"
                 }
               }
             },
@@ -111,8 +125,9 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#BFBFBF'"
+                    "ThemeDataColor": {
+                      "ColorId": 8,
+                      "Percent": 0
                     }
                   }
                 }

@@ -1,154 +1,96 @@
 {
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a7105e973ee92da0c7d1",
+  "position": {
+    "x": 1719,
+    "y": 964,
+    "z": 4700,
+    "width": 176,
+    "height": 60,
+    "tabOrder": 4700
+  },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "cardVisual",
     "query": {
       "queryState": {
-        "Values": {
+        "Data": {
           "projections": [
             {
               "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_plant"
-                    }
-                  },
-                  "Property": "plant_name"
-                }
-              },
-              "queryRef": "dim_plant.plant_name",
-              "nativeQueryRef": "plant_name",
-              "displayName": "Plant"
-            },
-            {
-              "field": {
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Order to Start Days"
+                  "Property": "Manufacturing Orders in DWH"
                 }
               },
-              "queryRef": "_Measures.Order to Start Days",
-              "nativeQueryRef": "Order to Start Days",
-              "displayName": "To Start"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Start to End Days"
-                }
-              },
-              "queryRef": "_Measures.Start to End Days",
-              "nativeQueryRef": "Start to End Days",
-              "displayName": "Production"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "End to Sample Days"
-                }
-              },
-              "queryRef": "_Measures.End to Sample Days",
-              "nativeQueryRef": "End to Sample Days",
-              "displayName": "To Sample"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Sample to Release Days"
-                }
-              },
-              "queryRef": "_Measures.Sample to Release Days",
-              "nativeQueryRef": "Sample to Release Days",
-              "displayName": "To Release"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Order-to-Release Days"
-                }
-              },
-              "queryRef": "_Measures.Order-to-Release Days",
-              "nativeQueryRef": "Order-to-Release Days",
-              "displayName": "Total Days"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Yield %"
-                }
-              },
-              "queryRef": "_Measures.Yield %",
-              "nativeQueryRef": "Yield %",
-              "displayName": "Yield"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Open Orders"
-                }
-              },
-              "queryRef": "_Measures.Open Orders",
-              "nativeQueryRef": "Open Orders",
-              "displayName": "Open"
+              "queryRef": "_Measures.Manufacturing Orders in DWH",
+              "nativeQueryRef": "Manufacturing Orders in DWH"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "_Measures"
-                  }
-                },
-                "Property": "Order-to-Release Days"
-              }
-            },
-            "direction": "Descending"
-          }
-        ]
       }
     },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {
-      "title": [
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Manufacturing Orders in DWH"
+          }
+        }
+      ],
+      "label": [
         {
           "properties": {
             "show": {
@@ -161,14 +103,109 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'PRODUCTION BY PLANT: DAYS BY MILESTONE (I3)'"
+                  "Value": "'Mfg Orders'"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'belowValue'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#BFBFBF'"
+                    }
+                  }
+                }
+              }
+            },
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "outline": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "paddingUniform": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "subTitle": [
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
         {
           "properties": {
             "show": {
@@ -182,43 +219,6 @@
         }
       ]
     },
-    "objects": {
-      "values": [
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
-  },
-  "name": "a7105e973ee92da0c7d1",
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "position": {
-    "x": 818,
-    "y": 760,
-    "z": 4700,
-    "width": 694,
-    "height": 308,
-    "tabOrder": 4700
+    "drillFilterOtherVisuals": true
   }
 }

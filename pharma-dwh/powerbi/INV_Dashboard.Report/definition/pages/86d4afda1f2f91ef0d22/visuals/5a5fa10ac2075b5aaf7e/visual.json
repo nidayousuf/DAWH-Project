@@ -3,10 +3,10 @@
   "name": "5a5fa10ac2075b5aaf7e",
   "position": {
     "x": 1540,
-    "y": 222,
+    "y": 220,
     "z": 3500,
     "width": 352,
-    "height": 620,
+    "height": 388,
     "tabOrder": 3500
   },
   "visual": {
@@ -108,7 +108,7 @@
                     }
                   },
                   {
-                    "value": "shipping rows picked in first-expired order ÷ all shipping rows, up to the selected date. The scorecard total is all warehouses.",
+                    "value": "shipping rows picked in first-expired order ÷ all shipping rows, up to the selected date.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1e1e1e",
@@ -152,7 +152,7 @@
                     }
                   },
                   {
-                    "value": "shipping rows not in first-expired order, by month. The date slicer does not limit this trend.",
+                    "value": "rows not in first-expired order: the medicines with most of them, and the monthly trend.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1e1e1e",
@@ -275,7 +275,7 @@
                     }
                   },
                   {
-                    "value": "Production (I3): ",
+                    "value": "Production: ",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1e1e1e",

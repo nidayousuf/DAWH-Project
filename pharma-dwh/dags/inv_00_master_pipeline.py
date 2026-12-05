@@ -1,7 +1,7 @@
-"""DAG I0 - Master orchestration for one refresh cycle of the Inventory, Expiry & Replenishment mart (Phase 2).
+"""Inventory DAG 0 - Master orchestration for one refresh cycle of the Inventory, Expiry & Replenishment mart (Phase 2).
 
     oversampling -> batch ingestion -> SDI transform (conformed Date and Medicine) -> INV transform -> INV queries & monitoring
-                                    \-> stream ingestion (IoT)
+                                    +-> stream ingestion (IoT)
 
 It reuses Phase 1's DAGs for data generation, ingestion and the shared dimensions, so the Phase 1 master pipeline is
 unchanged. Streaming ingestion runs beside the transform so that every refresh exercises all pipeline layers; the IoT

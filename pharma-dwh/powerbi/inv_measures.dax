@@ -188,3 +188,12 @@ FEFO Compliance % in Period =
 
 Delivery Lines to Date =
     VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( fact_delivery ), REMOVEFILTERS ( dim_date ), fact_delivery[delivered_datekey] <= k )
+
+Cover Axis Max =
+    CEILING ( 1.15 * MAXX ( ALLSELECTED ( dim_warehouse[warehouse_name] ), MAX ( [Days of Cover], [Avg Healthy Limit Days] ) ), 10 )
+
+Top 8 Expiry Medicine =
+    VAR t = TOPN ( 8, FILTER ( ALLSELECTED ( dim_medicine[med_name] ), [Projected Expiry Value $] > 0 ), [Projected Expiry Value $], DESC, dim_medicine[med_name], ASC ) RETURN IF ( COUNTROWS ( INTERSECT ( VALUES ( dim_medicine[med_name] ), t ) ) > 0, 1, 0 )
+
+Top 10 Breach Medicine =
+    VAR t = TOPN ( 10, FILTER ( ALLSELECTED ( dim_medicine[med_name] ), [FEFO Breaches to Date] > 0 ), [FEFO Breaches to Date], DESC, dim_medicine[med_name], ASC ) RETURN IF ( COUNTROWS ( INTERSECT ( VALUES ( dim_medicine[med_name] ), t ) ) > 0, 1, 0 )

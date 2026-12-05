@@ -1,157 +1,40 @@
 {
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "15a86d9ca04ac70b2d37",
+  "position": {
+    "x": 1540,
+    "y": 868,
+    "z": 4000,
+    "width": 352,
+    "height": 36,
+    "tabOrder": 4000
+  },
   "visual": {
-    "visualType": "map",
-    "query": {
-      "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_warehouse"
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "DATA WAREHOUSE STATUS",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#FFB900",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
                     }
-                  },
-                  "Property": "Short Name"
-                }
-              },
-              "queryRef": "dim_warehouse.Short Name",
-              "nativeQueryRef": "Short Name",
-              "active": true,
-              "displayName": "Warehouse"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "dim_warehouse"
-                        }
-                      },
-                      "Property": "Latitude"
-                    }
-                  },
-                  "Function": 1
-                }
-              },
-              "queryRef": "Avg(dim_warehouse.Latitude)",
-              "nativeQueryRef": "Average of Latitude",
-              "displayName": "Latitude"
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "dim_warehouse"
-                        }
-                      },
-                      "Property": "Longitude"
-                    }
-                  },
-                  "Function": 1
-                }
-              },
-              "queryRef": "Avg(dim_warehouse.Longitude)",
-              "nativeQueryRef": "Average of Longitude",
-              "displayName": "Longitude"
-            }
-          ]
-        },
-        "Size": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Stock Value $"
-                }
-              },
-              "queryRef": "_Measures.Stock Value $",
-              "nativeQueryRef": "Stock Value $"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Stockout Pairs"
-                }
-              },
-              "queryRef": "_Measures.Stockout Pairs",
-              "nativeQueryRef": "Stockout Pairs"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Stockout Risk Pairs"
-                }
-              },
-              "queryRef": "_Measures.Stockout Risk Pairs",
-              "nativeQueryRef": "Stockout Risk Pairs"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Overstock Pairs"
-                }
-              },
-              "queryRef": "_Measures.Overstock Pairs",
-              "nativeQueryRef": "Overstock Pairs"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "At-Risk Value $"
-                }
-              },
-              "queryRef": "_Measures.At-Risk Value $",
-              "nativeQueryRef": "At-Risk Value $"
-            }
-          ]
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
         }
-      }
+      ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -159,21 +42,27 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'WAREHOUSE MAP: BUBBLE SIZE = STOCK VALUE'"
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "subTitle": [
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
         {
           "properties": {
             "show": {
@@ -187,47 +76,6 @@
         }
       ]
     },
-    "objects": {
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#C0310F'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ],
-      "bubbles": [
-        {
-          "properties": {
-            "bubbleSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "10L"
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
-  },
-  "name": "15a86d9ca04ac70b2d37",
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "position": {
-    "x": 1028,
-    "y": 116,
-    "z": 4000,
-    "width": 484,
-    "height": 466,
-    "tabOrder": 4000
+    "drillFilterOtherVisuals": true
   }
 }

@@ -215,6 +215,19 @@
             "width": 234
           },
           "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2014.3290005494491,
+            "y": 898.41225437821
+          },
+          "nodeIndex": "expiry_window",
+          "nodeLineageTag": "791e7f5a-b8aa-5631-b20d-6d5ddbbf71aa",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

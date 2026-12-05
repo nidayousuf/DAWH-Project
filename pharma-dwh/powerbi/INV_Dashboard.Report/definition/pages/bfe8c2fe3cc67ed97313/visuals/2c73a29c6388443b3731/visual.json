@@ -1,77 +1,40 @@
 {
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "2c73a29c6388443b3731",
+  "position": {
+    "x": 1540,
+    "y": 868,
+    "z": 4300,
+    "width": 352,
+    "height": 36,
+    "tabOrder": 4300
+  },
   "visual": {
-    "visualType": "clusteredColumnChart",
-    "query": {
-      "queryState": {
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_warehouse"
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "DATA WAREHOUSE STATUS",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#FFB900",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
                     }
-                  },
-                  "Property": "warehouse_name"
-                }
-              },
-              "queryRef": "dim_warehouse.warehouse_name",
-              "nativeQueryRef": "warehouse_name",
-              "active": true,
-              "displayName": "Warehouse"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Days of Cover"
-                }
-              },
-              "queryRef": "_Measures.Days of Cover",
-              "nativeQueryRef": "Days of Cover"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Avg Safety Stock Days"
-                }
-              },
-              "queryRef": "_Measures.Avg Safety Stock Days",
-              "nativeQueryRef": "Avg Safety Stock Days"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Avg Healthy Limit Days"
-                }
-              },
-              "queryRef": "_Measures.Avg Healthy Limit Days",
-              "nativeQueryRef": "Avg Healthy Limit Days"
-            }
-          ]
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
         }
-      }
+      ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -79,21 +42,27 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'DAYS OF COVER VS HEALTHY RANGE'"
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "subTitle": [
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
         {
           "properties": {
             "show": {
@@ -107,97 +76,6 @@
         }
       ]
     },
-    "objects": {
-      "valueAxis": [
-        {
-          "properties": {
-            "gridlineShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "categoryAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "labels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            }
-          }
-        }
-      ]
-    }
-  },
-  "name": "2c73a29c6388443b3731",
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "position": {
-    "x": 748,
-    "y": 116,
-    "z": 4300,
-    "width": 764,
-    "height": 280,
-    "tabOrder": 4300
+    "drillFilterOtherVisuals": true
   }
 }

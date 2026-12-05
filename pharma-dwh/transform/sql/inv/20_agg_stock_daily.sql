@@ -1,6 +1,6 @@
 -- AggStockDaily: one row per warehouse, medicine and date for every pair that has held stock up to that date
 -- (pairs with zero stock included). Holds stock status, days of cover, expiry buckets, in-transit packs and
--- the columns that the added features (I1, I2, I4) fill in later. Rebuilt on every run.
+-- the columns that the added features fill in later. Rebuilt on every run.
 CREATE OR REPLACE TABLE inv.agg_stock_daily AS
 WITH lots AS (
     SELECT d.full_date AS dt, w.warehouse_id, m.med_id,

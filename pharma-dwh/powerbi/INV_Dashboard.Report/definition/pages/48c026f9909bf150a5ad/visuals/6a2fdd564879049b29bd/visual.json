@@ -3,10 +3,10 @@
   "name": "6a2fdd564879049b29bd",
   "position": {
     "x": 1540,
-    "y": 126,
+    "y": 124,
     "z": 3200,
     "width": 352,
-    "height": 716,
+    "height": 484,
     "tabOrder": 3200
   },
   "visual": {
@@ -108,7 +108,7 @@
                     }
                   },
                   {
-                    "value": "packs and value at manufacturing cost for each expiry window on the selected date.",
+                    "value": "packs and value at manufacturing cost for each expiry window; a dash means none. Highest value at risk first.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1e1e1e",
@@ -187,7 +187,7 @@
                     }
                   },
                   {
-                    "value": "Projected expiry (I1): ",
+                    "value": "Projected expiry: ",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1e1e1e",

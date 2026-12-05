@@ -1,4 +1,4 @@
--- I2 Suggested order: for each warehouse and medicine, how many packs to order now.
+-- Suggested order: for each warehouse and medicine, how many packs to order now.
 -- Stock position = available packs + packs in transit to the warehouse. When the position covers fewer days of
 -- shipments than safety stock + manufacturing lead time, order up to the order-up-to level
 --   average daily shipments x (safety stock + lead time + review cycle days) - position.

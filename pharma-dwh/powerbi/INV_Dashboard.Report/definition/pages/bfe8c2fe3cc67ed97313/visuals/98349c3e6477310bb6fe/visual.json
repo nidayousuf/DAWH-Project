@@ -3,10 +3,10 @@
   "name": "98349c3e6477310bb6fe",
   "position": {
     "x": 1540,
-    "y": 222,
+    "y": 220,
     "z": 3500,
     "width": 352,
-    "height": 620,
+    "height": 388,
     "tabOrder": 3500
   },
   "visual": {
@@ -196,7 +196,7 @@
                     }
                   },
                   {
-                    "value": "days of cover beside the average safety stock days and the average Healthy upper limit.",
+                    "value": "a column between the two lines is in the Healthy range; below the lower line is short, above the upper line is excess.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1e1e1e",
@@ -231,7 +231,7 @@
                     }
                   },
                   {
-                    "value": "Reorder (I2) and transfers (I4): ",
+                    "value": "Reorder and transfers: ",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1e1e1e",

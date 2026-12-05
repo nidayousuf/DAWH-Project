@@ -206,11 +206,11 @@ table _Measures
 		lineageTag: 78edac3d-9799-5f17-821c-b96470601b81
 
 	measure 'Matrix Packs' = VAR lo = MIN ( expiry_window[Min Days] ) VAR hi = MAX ( expiry_window[Max Days] ) VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[qty_closing] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[days_toexpiry] >= lo && fact_inventory_snapshot[days_toexpiry] <= hi ) ) + 0
-		formatString: #,0
+		formatString: #,0;-#,0;–
 		lineageTag: 61e61e52-c0a9-59d7-9419-5376cee06b0f
 
 	measure 'Matrix Value $' = VAR lo = MIN ( expiry_window[Min Days] ) VAR hi = MAX ( expiry_window[Max Days] ) VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[stock_value_usd] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[days_toexpiry] >= lo && fact_inventory_snapshot[days_toexpiry] <= hi ) ) + 0
-		formatString: \$#,0
+		formatString: \$#,0;-\$#,0;–
 		lineageTag: fccb44f5-06f8-5300-89b4-68b1df4deaa1
 
 	measure 'At-Risk Value Trend $' = VAR v = [At-Risk Value $] RETURN IF ( v > 0, v )
@@ -252,6 +252,18 @@ table _Measures
 	measure 'Delivery Lines to Date' = VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( fact_delivery ), REMOVEFILTERS ( dim_date ), fact_delivery[delivered_datekey] <= k )
 		formatString: #,0
 		lineageTag: 70bd2c65-4816-5a60-babb-4bfa1a927258
+
+	measure 'Cover Axis Max' = CEILING ( 1.15 * MAXX ( ALLSELECTED ( dim_warehouse[warehouse_name] ), MAX ( [Days of Cover], [Avg Healthy Limit Days] ) ), 10 )
+		formatString: 0
+		lineageTag: bf853da6-aa51-5b2f-9c9f-c01db33f0153
+
+	measure 'Top 8 Expiry Medicine' = VAR t = TOPN ( 8, FILTER ( ALLSELECTED ( dim_medicine[med_name] ), [Projected Expiry Value $] > 0 ), [Projected Expiry Value $], DESC, dim_medicine[med_name], ASC ) RETURN IF ( COUNTROWS ( INTERSECT ( VALUES ( dim_medicine[med_name] ), t ) ) > 0, 1, 0 )
+		formatString: 0
+		lineageTag: 40bf99a5-f3d1-5fb2-aa0e-0b6dcfd16dbe
+
+	measure 'Top 10 Breach Medicine' = VAR t = TOPN ( 10, FILTER ( ALLSELECTED ( dim_medicine[med_name] ), [FEFO Breaches to Date] > 0 ), [FEFO Breaches to Date], DESC, dim_medicine[med_name], ASC ) RETURN IF ( COUNTROWS ( INTERSECT ( VALUES ( dim_medicine[med_name] ), t ) ) > 0, 1, 0 )
+		formatString: 0
+		lineageTag: bf2a8a7e-6b43-54a9-80b2-bab485f1db04
 
 	column Column
 		isHidden

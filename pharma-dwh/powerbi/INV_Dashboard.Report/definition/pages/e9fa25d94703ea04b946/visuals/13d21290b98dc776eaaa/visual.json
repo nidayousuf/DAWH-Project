@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "13d21290b98dc776eaaa",
   "position": {
-    "x": 1719,
-    "y": 964,
+    "x": 1718,
+    "y": 754,
     "z": 3800,
     "width": 176,
-    "height": 60,
+    "height": 92,
     "tabOrder": 3800
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Manufacturing Orders in DWH"
+                  "Property": "Open Orders"
                 }
               },
-              "queryRef": "_Measures.Manufacturing Orders in DWH",
-              "nativeQueryRef": "Manufacturing Orders in DWH"
+              "queryRef": "_Measures.Open Orders",
+              "nativeQueryRef": "Open Orders"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "16D"
                 }
               }
             },
@@ -86,7 +86,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Manufacturing Orders in DWH"
+            "metadata": "_Measures.Open Orders"
           }
         }
       ],
@@ -103,7 +103,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mfg Orders'"
+                  "Value": "'Open Orders'"
                 }
               }
             },
@@ -125,8 +125,9 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#BFBFBF'"
+                    "ThemeDataColor": {
+                      "ColorId": 8,
+                      "Percent": 0
                     }
                   }
                 }

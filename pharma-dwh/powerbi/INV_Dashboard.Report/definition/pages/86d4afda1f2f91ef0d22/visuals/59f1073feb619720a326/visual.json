@@ -3,10 +3,10 @@
   "name": "59f1073feb619720a326",
   "position": {
     "x": 1528,
-    "y": 864,
+    "y": 620,
     "z": 3600,
     "width": 376,
-    "height": 204,
+    "height": 232,
     "tabOrder": 3600
   },
   "visual": {
@@ -50,7 +50,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#000000'"
+                      "Value": "'#FFFFFF'"
                     }
                   }
                 }

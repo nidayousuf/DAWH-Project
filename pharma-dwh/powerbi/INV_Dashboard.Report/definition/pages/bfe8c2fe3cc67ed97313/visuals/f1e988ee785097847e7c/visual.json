@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "f1e988ee785097847e7c",
   "position": {
-    "x": 1719,
-    "y": 892,
+    "x": 1718,
+    "y": 658,
     "z": 3900,
     "width": 176,
-    "height": 60,
+    "height": 92,
     "tabOrder": 3900
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Snapshot Rows in DWH"
+                  "Property": "Warehouse Utilisation %"
                 }
               },
-              "queryRef": "_Measures.Snapshot Rows in DWH",
-              "nativeQueryRef": "Snapshot Rows in DWH"
+              "queryRef": "_Measures.Warehouse Utilisation %",
+              "nativeQueryRef": "Warehouse Utilisation %"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "16D"
                 }
               }
             },
@@ -86,7 +86,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Snapshot Rows in DWH"
+            "metadata": "_Measures.Warehouse Utilisation %"
           }
         }
       ],
@@ -103,7 +103,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Snapshot Rows'"
+                  "Value": "'Utilisation'"
                 }
               }
             },
@@ -125,8 +125,9 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#BFBFBF'"
+                    "ThemeDataColor": {
+                      "ColorId": 8,
+                      "Percent": 0
                     }
                   }
                 }

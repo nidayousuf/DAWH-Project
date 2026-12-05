@@ -1,9 +1,9 @@
 {
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Values": {
+        "Rows": {
           "projections": [
             {
               "field": {
@@ -13,43 +13,38 @@
                       "Entity": "dim_warehouse"
                     }
                   },
-                  "Property": "Short Name"
+                  "Property": "warehouse_name"
                 }
               },
-              "queryRef": "dim_warehouse.Short Name",
-              "nativeQueryRef": "Short Name",
-              "displayName": "From"
-            },
+              "queryRef": "dim_warehouse.warehouse_name",
+              "nativeQueryRef": "warehouse_name",
+              "active": true,
+              "displayName": "Warehouse"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "agg_transfer_suggestion"
+                      "Entity": "agg_stock_daily"
                     }
                   },
-                  "Property": "Receiving Warehouse"
+                  "Property": "stock_status"
                 }
               },
-              "queryRef": "agg_transfer_suggestion.Receiving Warehouse",
-              "nativeQueryRef": "Receiving Warehouse",
-              "displayName": "To"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "dim_medicine"
-                    }
-                  },
-                  "Property": "med_name"
-                }
-              },
-              "queryRef": "dim_medicine.med_name",
-              "nativeQueryRef": "med_name",
-              "displayName": "Medicine"
-            },
+              "queryRef": "agg_stock_daily.stock_status",
+              "nativeQueryRef": "stock_status",
+              "active": true,
+              "displayName": "Status"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -58,32 +53,14 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Suggested Transfer Qty"
+                  "Property": "Pairs"
                 }
               },
-              "queryRef": "_Measures.Suggested Transfer Qty",
-              "nativeQueryRef": "Suggested Transfer Qty",
-              "displayName": "Packs"
+              "queryRef": "_Measures.Pairs",
+              "nativeQueryRef": "Pairs"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "_Measures"
-                  }
-                },
-                "Property": "Suggested Transfer Qty"
-              }
-            },
-            "direction": "Descending"
-          }
-        ]
       }
     },
     "drillFilterOtherVisuals": true,
@@ -101,7 +78,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'TRANSFER SUGGESTIONS (I4)'"
+                  "Value": "'STOCKOUT VS OVERSTOCK HEATMAP (ACTIVE PAIRS)'"
                 }
               }
             }
@@ -123,91 +100,169 @@
       ]
     },
     "objects": {
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "values": [
         {
           "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "FillRule": {
+                      "Input": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "_Measures"
+                            }
+                          },
+                          "Property": "Pairs"
+                        }
+                      },
+                      "FillRule": {
+                        "linearGradient2": {
+                          "min": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#FFFFFF'"
+                              }
+                            }
+                          },
+                          "max": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#F4A460'"
+                              }
+                            }
+                          },
+                          "nullColoringStrategy": {
+                            "strategy": {
+                              "Literal": {
+                                "Value": "'asZero'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
-          }
-        }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
                 }
               }
-            }
-          }
-        }
-      ],
-      "total": [
-        {
-          "properties": {
-            "totals": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
+            ],
+            "metadata": "_Measures.Pairs"
           }
         }
       ]
     }
   },
+  "name": "d4967047c601a9712dfb",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "position": {
+    "x": 116,
+    "y": 116,
+    "z": 4800,
+    "width": 620,
+    "height": 280,
+    "tabOrder": 4800
+  },
   "filterConfig": {
     "filters": [
       {
-        "name": "7eee0ff16a55cac031e1",
+        "name": "4026db240a4db0edc411",
         "field": {
-          "Measure": {
+          "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "_Measures"
+                "Entity": "agg_stock_daily"
               }
             },
-            "Property": "Suggested Transfer Qty"
+            "Property": "stock_status"
           }
         },
-        "type": "Advanced",
+        "type": "Categorical",
         "filter": {
           "Version": 2,
           "From": [
             {
-              "Name": "_",
-              "Entity": "_Measures",
+              "Name": "t",
+              "Entity": "agg_stock_daily",
               "Type": 0
             }
           ],
           "Where": [
             {
               "Condition": {
-                "Comparison": {
-                  "ComparisonKind": 1,
-                  "Left": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Source": "_"
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "t"
+                          }
+                        },
+                        "Property": "stock_status"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Stockout'"
                         }
-                      },
-                      "Property": "Suggested Transfer Qty"
-                    }
-                  },
-                  "Right": {
-                    "Literal": {
-                      "Value": "0L"
-                    }
-                  }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Stockout risk'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Healthy'"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'Overstock'"
+                        }
+                      }
+                    ]
+                  ]
                 }
               }
             }
@@ -216,15 +271,5 @@
         "howCreated": "User"
       }
     ]
-  },
-  "name": "d4967047c601a9712dfb",
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "position": {
-    "x": 1112,
-    "y": 748,
-    "z": 4800,
-    "width": 400,
-    "height": 320,
-    "tabOrder": 4800
   }
 }
