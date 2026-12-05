@@ -169,3 +169,4 @@ table agg_stock_daily
 				    inv_agg_stock_daily
 
 	annotation PBI_ResultType = Table
+

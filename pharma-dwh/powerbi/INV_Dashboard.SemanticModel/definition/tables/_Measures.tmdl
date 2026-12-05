@@ -61,7 +61,7 @@ table _Measures
 		formatString: #,0.0
 		lineageTag: 604d211c-d208-530b-8247-cd133b517b0d
 
-	measure 'Pairs' = VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
+	measure Pairs = VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = k )
 		formatString: #,0
 		lineageTag: a7bf1316-baf4-5ccb-8bf0-5c57393afa02
 
@@ -265,14 +265,12 @@ table _Measures
 		formatString: 0
 		lineageTag: bf2a8a7e-6b43-54a9-80b2-bab485f1db04
 
-	column Column
-		isHidden
-		formatString: 0
-		lineageTag: 70363218-ee44-5add-b4a1-9b4dbe89dfcd
-		summarizeBy: sum
+	column Value
+		lineageTag: 7de84580-b9ee-40a3-a395-95ad100097a4
 		isNameInferred
-		sourceColumn: [Column]
+		sourceColumn: [Value]
 
 	partition _Measures = calculated
 		mode: import
 		source = { 0 }
+
