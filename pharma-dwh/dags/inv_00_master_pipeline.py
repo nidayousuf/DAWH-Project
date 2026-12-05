@@ -1,9 +1,11 @@
 """DAG I0 - Master orchestration for one refresh cycle of the Inventory, Expiry & Replenishment mart (Phase 2).
 
     oversampling -> batch ingestion -> SDI transform (conformed Date and Medicine) -> INV transform -> INV queries & monitoring
+                                    \-> stream ingestion (IoT)
 
 It reuses Phase 1's DAGs for data generation, ingestion and the shared dimensions, so the Phase 1 master pipeline is
-unchanged. Streaming ingestion is not needed here (the IoT file belongs to Phase 3). Phase 4 will merge the master DAGs.
+unchanged. Streaming ingestion runs beside the transform so that every refresh exercises all pipeline layers; the IoT
+readings stay in staging and are modelled in Phase 3, so the inventory mart does not use them. Phase 4 will merge the master DAGs.
 
 Trigger with {"refresh": 0} for the historical initial load, then {"refresh": 1} and {"refresh": 2}."""
 import shutil
@@ -52,6 +54,8 @@ with DAG(
     sdi = trigger("run_sdi_transform_shared_dimensions", "sdi_04_sdi_transform")
     inv = trigger("run_inv_transform", "inv_01_inv_transform")
     mon = trigger("run_inv_queries_and_monitoring", "inv_02_inv_query_monitoring")
+    stream = trigger("run_stream_ingestion", "sdi_03_stream_ingestion")
     end = EmptyOperator(task_id="refresh_complete")
     start >> branch >> [seed, gen]
     [seed, gen] >> batch >> sdi >> inv >> mon >> end
+    batch >> stream >> end

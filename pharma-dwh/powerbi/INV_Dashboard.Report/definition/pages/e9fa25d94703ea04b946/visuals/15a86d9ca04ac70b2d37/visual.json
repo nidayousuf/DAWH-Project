@@ -1,6 +1,6 @@
 {
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "map",
     "query": {
       "queryState": {
         "Category": {
@@ -13,17 +13,65 @@
                       "Entity": "dim_warehouse"
                     }
                   },
-                  "Property": "warehouse_name"
+                  "Property": "Short Name"
                 }
               },
-              "queryRef": "dim_warehouse.warehouse_name",
-              "nativeQueryRef": "warehouse_name",
+              "queryRef": "dim_warehouse.Short Name",
+              "nativeQueryRef": "Short Name",
               "active": true,
               "displayName": "Warehouse"
             }
           ]
         },
         "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_warehouse"
+                        }
+                      },
+                      "Property": "Latitude"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(dim_warehouse.Latitude)",
+              "nativeQueryRef": "Average of Latitude",
+              "displayName": "Latitude"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_warehouse"
+                        }
+                      },
+                      "Property": "Longitude"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(dim_warehouse.Longitude)",
+              "nativeQueryRef": "Average of Longitude",
+              "displayName": "Longitude"
+            }
+          ]
+        },
+        "Size": {
           "projections": [
             {
               "field": {
@@ -40,24 +88,67 @@
               "nativeQueryRef": "Stock Value $"
             }
           ]
-        }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "_Measures"
-                  }
-                },
-                "Property": "Stock Value $"
-              }
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Stockout Pairs"
+                }
+              },
+              "queryRef": "_Measures.Stockout Pairs",
+              "nativeQueryRef": "Stockout Pairs"
             },
-            "direction": "Descending"
-          }
-        ]
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Stockout Risk Pairs"
+                }
+              },
+              "queryRef": "_Measures.Stockout Risk Pairs",
+              "nativeQueryRef": "Stockout Risk Pairs"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Overstock Pairs"
+                }
+              },
+              "queryRef": "_Measures.Overstock Pairs",
+              "nativeQueryRef": "Overstock Pairs"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "At-Risk Value $"
+                }
+              },
+              "queryRef": "_Measures.At-Risk Value $",
+              "nativeQueryRef": "At-Risk Value $"
+            }
+          ]
+        }
       }
     },
     "drillFilterOtherVisuals": true,
@@ -75,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'STOCK VALUE BY WAREHOUSE'"
+                  "Value": "'WAREHOUSE MAP: BUBBLE SIZE = STOCK VALUE'"
                 }
               }
             }
@@ -97,86 +188,6 @@
       ]
     },
     "objects": {
-      "valueAxis": [
-        {
-          "properties": {
-            "gridlineShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "categoryAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "labels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Top'"
-                }
-              }
-            }
-          }
-        }
-      ],
       "dataPoint": [
         {
           "properties": {
@@ -185,9 +196,22 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0B2D4F'"
+                      "Value": "'#C0310F'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "bubbles": [
+        {
+          "properties": {
+            "bubbleSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10L"
                 }
               }
             }

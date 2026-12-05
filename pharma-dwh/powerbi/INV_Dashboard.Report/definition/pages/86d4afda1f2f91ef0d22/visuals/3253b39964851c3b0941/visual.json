@@ -1,29 +1,49 @@
 {
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Category": {
+        "Rows": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_carrier"
+                      "Entity": "dim_warehouse"
                     }
                   },
-                  "Property": "carrier_name"
+                  "Property": "Short Name"
                 }
               },
-              "queryRef": "dim_carrier.carrier_name",
-              "nativeQueryRef": "carrier_name",
+              "queryRef": "dim_warehouse.Short Name",
+              "nativeQueryRef": "Short Name",
               "active": true,
-              "displayName": "Carrier"
+              "displayName": "Warehouse"
             }
           ]
         },
-        "Y": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
+                  "Property": "Year Qtr"
+                }
+              },
+              "queryRef": "dim_date.Year Qtr",
+              "nativeQueryRef": "Year Qtr",
+              "active": true,
+              "displayName": "Quarter"
+            }
+          ]
+        },
+        "Values": {
           "projections": [
             {
               "field": {
@@ -33,91 +53,14 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "OTIF %"
+                  "Property": "FEFO Compliance % in Period"
                 }
               },
-              "queryRef": "_Measures.OTIF %",
-              "nativeQueryRef": "OTIF %"
-            }
-          ]
-        },
-        "Tooltips": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "On-Time %"
-                }
-              },
-              "queryRef": "_Measures.On-Time %",
-              "nativeQueryRef": "On-Time %"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "In-Full %"
-                }
-              },
-              "queryRef": "_Measures.In-Full %",
-              "nativeQueryRef": "In-Full %"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Avg Transit Hours"
-                }
-              },
-              "queryRef": "_Measures.Avg Transit Hours",
-              "nativeQueryRef": "Avg Transit Hours"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Freight Cost per Pack $"
-                }
-              },
-              "queryRef": "_Measures.Freight Cost per Pack $",
-              "nativeQueryRef": "Freight Cost per Pack $"
+              "queryRef": "_Measures.FEFO Compliance % in Period",
+              "nativeQueryRef": "FEFO Compliance % in Period"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "_Measures"
-                  }
-                },
-                "Property": "OTIF %"
-              }
-            },
-            "direction": "Descending"
-          }
-        ]
       }
     },
     "drillFilterOtherVisuals": true,
@@ -135,7 +78,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'OTIF BY CARRIER'"
+                  "Value": "'FEFO COMPLIANCE HEATMAP: WAREHOUSE BY QUARTER'"
                 }
               }
             }
@@ -157,100 +100,131 @@
       ]
     },
     "objects": {
-      "valueAxis": [
+      "grid": [
         {
           "properties": {
-            "gridlineShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "categoryAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "labels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontSize": {
+            "textSize": {
               "expr": {
                 "Literal": {
                   "Value": "8D"
                 }
               }
             },
-            "labelDisplayUnits": {
+            "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "3D"
                 }
               }
             }
           }
         }
       ],
-      "legend": [
+      "columnHeaders": [
         {
           "properties": {
-            "show": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
               "expr": {
                 "Literal": {
                   "Value": "false"
                 }
               }
             },
-            "position": {
+            "columnSubtotals": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top'"
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "dataPoint": [
+      "values": [
         {
           "properties": {
-            "fill": {
+            "backColor": {
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#0B2D4F'"
+                    "FillRule": {
+                      "Input": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "_Measures"
+                            }
+                          },
+                          "Property": "FEFO Compliance % in Period"
+                        }
+                      },
+                      "FillRule": {
+                        "linearGradient3": {
+                          "min": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#F08A70'"
+                              }
+                            }
+                          },
+                          "mid": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#FFE699'"
+                              }
+                            }
+                          },
+                          "max": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#A9D18E'"
+                              }
+                            }
+                          },
+                          "nullColoringStrategy": {
+                            "strategy": {
+                              "Literal": {
+                                "Value": "'noColor'"
+                              }
+                            }
+                          }
+                        }
+                      }
                     }
                   }
                 }
               }
             }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Measures.FEFO Compliance % in Period"
           }
         }
       ]
@@ -259,11 +233,11 @@
   "name": "3253b39964851c3b0941",
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "position": {
-    "x": 116,
-    "y": 760,
+    "x": 592,
+    "y": 458,
     "z": 4500,
-    "width": 690,
-    "height": 308,
+    "width": 920,
+    "height": 290,
     "tabOrder": 4500
   }
 }

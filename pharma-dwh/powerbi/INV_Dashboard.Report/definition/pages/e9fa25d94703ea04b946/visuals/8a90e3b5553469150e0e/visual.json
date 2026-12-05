@@ -1,6 +1,6 @@
 {
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
         "Category": {
@@ -10,16 +10,16 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_warehouse"
+                      "Entity": "dim_date"
                     }
                   },
-                  "Property": "warehouse_name"
+                  "Property": "month_start_date"
                 }
               },
-              "queryRef": "dim_warehouse.warehouse_name",
-              "nativeQueryRef": "warehouse_name",
+              "queryRef": "dim_date.month_start_date",
+              "nativeQueryRef": "month_start_date",
               "active": true,
-              "displayName": "Warehouse"
+              "displayName": "Month"
             }
           ]
         },
@@ -33,11 +33,42 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "FEFO Compliance %"
+                  "Property": "Stockout Pairs Trend"
                 }
               },
-              "queryRef": "_Measures.FEFO Compliance %",
-              "nativeQueryRef": "FEFO Compliance %"
+              "queryRef": "_Measures.Stockout Pairs Trend",
+              "nativeQueryRef": "Stockout Pairs Trend",
+              "displayName": "Stockout"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Stockout Risk Pairs Trend"
+                }
+              },
+              "queryRef": "_Measures.Stockout Risk Pairs Trend",
+              "nativeQueryRef": "Stockout Risk Pairs Trend",
+              "displayName": "At risk"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Overstock Pairs Trend"
+                }
+              },
+              "queryRef": "_Measures.Overstock Pairs Trend",
+              "nativeQueryRef": "Overstock Pairs Trend",
+              "displayName": "Overstock"
             }
           ]
         }
@@ -46,16 +77,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Measures"
+                    "Entity": "dim_date"
                   }
                 },
-                "Property": "FEFO Compliance %"
+                "Property": "month_start_date"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -75,7 +106,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'FEFO COMPLIANCE BY WAREHOUSE'"
+                  "Value": "'SHORT AND OVERSTOCKED PAIRS, END OF EACH MONTH'"
                 }
               }
             }
@@ -130,40 +161,13 @@
           }
         }
       ],
-      "labels": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "8D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ],
       "legend": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -185,12 +189,51 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#00A3A1'"
+                      "Value": "'#C0310F'"
                     }
                   }
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Measures.Stockout Pairs Trend"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFB900'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Stockout Risk Pairs Trend"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F7BC4'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Overstock Pairs Trend"
           }
         }
       ]
@@ -199,10 +242,10 @@
   "name": "8a90e3b5553469150e0e",
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "position": {
-    "x": 1028,
+    "x": 818,
     "y": 594,
     "z": 4200,
-    "width": 484,
+    "width": 694,
     "height": 474,
     "tabOrder": 4200
   }

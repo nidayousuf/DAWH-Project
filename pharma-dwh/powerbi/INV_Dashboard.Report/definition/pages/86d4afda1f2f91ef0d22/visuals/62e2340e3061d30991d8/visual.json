@@ -1,25 +1,30 @@
 {
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "scatterChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_plant"
+                      "Entity": "dim_carrier"
                     }
                   },
-                  "Property": "plant_name"
+                  "Property": "carrier_name"
                 }
               },
-              "queryRef": "dim_plant.plant_name",
-              "nativeQueryRef": "plant_name",
-              "displayName": "Plant"
-            },
+              "queryRef": "dim_carrier.carrier_name",
+              "nativeQueryRef": "carrier_name",
+              "active": true,
+              "displayName": "Carrier"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -28,13 +33,16 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Order to Start Days"
+                  "Property": "Freight Cost per Pack $"
                 }
               },
-              "queryRef": "_Measures.Order to Start Days",
-              "nativeQueryRef": "Order to Start Days",
-              "displayName": "To Start"
-            },
+              "queryRef": "_Measures.Freight Cost per Pack $",
+              "nativeQueryRef": "Freight Cost per Pack $"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -43,13 +51,16 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Start to End Days"
+                  "Property": "OTIF %"
                 }
               },
-              "queryRef": "_Measures.Start to End Days",
-              "nativeQueryRef": "Start to End Days",
-              "displayName": "Production"
-            },
+              "queryRef": "_Measures.OTIF %",
+              "nativeQueryRef": "OTIF %"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -58,92 +69,14 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "End to Sample Days"
+                  "Property": "Delivery Lines to Date"
                 }
               },
-              "queryRef": "_Measures.End to Sample Days",
-              "nativeQueryRef": "End to Sample Days",
-              "displayName": "To Sample"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Sample to Release Days"
-                }
-              },
-              "queryRef": "_Measures.Sample to Release Days",
-              "nativeQueryRef": "Sample to Release Days",
-              "displayName": "To Release"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Order-to-Release Days"
-                }
-              },
-              "queryRef": "_Measures.Order-to-Release Days",
-              "nativeQueryRef": "Order-to-Release Days",
-              "displayName": "Total Days"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Yield %"
-                }
-              },
-              "queryRef": "_Measures.Yield %",
-              "nativeQueryRef": "Yield %",
-              "displayName": "Yield"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Open Orders"
-                }
-              },
-              "queryRef": "_Measures.Open Orders",
-              "nativeQueryRef": "Open Orders",
-              "displayName": "Open"
+              "queryRef": "_Measures.Delivery Lines to Date",
+              "nativeQueryRef": "Delivery Lines to Date"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "_Measures"
-                  }
-                },
-                "Property": "Order-to-Release Days"
-              }
-            },
-            "direction": "Descending"
-          }
-        ]
       }
     },
     "drillFilterOtherVisuals": true,
@@ -161,7 +94,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'PRODUCTION BY PLANT: DAYS BY MILESTONE (I3)'"
+                  "Value": "'CARRIERS: OTIF VS FREIGHT COST PER PACK (SIZE = LINES)'"
                 }
               }
             }
@@ -183,22 +116,76 @@
       ]
     },
     "objects": {
-      "values": [
+      "valueAxis": [
         {
           "properties": {
-            "fontSize": {
+            "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "8D"
+                  "Value": "true"
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
           }
         }
       ],
-      "columnHeaders": [
+      "categoryAxis": [
         {
           "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -214,10 +201,10 @@
   "name": "62e2340e3061d30991d8",
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "position": {
-    "x": 818,
+    "x": 116,
     "y": 760,
     "z": 4600,
-    "width": 694,
+    "width": 690,
     "height": 308,
     "tabOrder": 4600
   }
