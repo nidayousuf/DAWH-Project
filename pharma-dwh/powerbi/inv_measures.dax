@@ -173,3 +173,18 @@ FEFO Breaches to Date =
 
 Shipping Rows to Date =
     VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( fact_inventory_snapshot ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] <= k, fact_inventory_snapshot[qty_shipped] > 0 )
+
+Stockout Pairs Trend =
+    IF ( CALCULATE ( COUNTROWS ( agg_stock_daily ) ) > 0, [Stockout Pairs] )
+
+Stockout Risk Pairs Trend =
+    IF ( CALCULATE ( COUNTROWS ( agg_stock_daily ) ) > 0, [Stockout Risk Pairs] )
+
+Overstock Pairs Trend =
+    IF ( CALCULATE ( COUNTROWS ( agg_stock_daily ) ) > 0, [Overstock Pairs] )
+
+FEFO Compliance % in Period =
+    DIVIDE ( CALCULATE ( COUNTROWS ( fact_inventory_snapshot ), fact_inventory_snapshot[qty_shipped] > 0, dim_stock_flags[fefo_flag] = "Y" ), CALCULATE ( COUNTROWS ( fact_inventory_snapshot ), fact_inventory_snapshot[qty_shipped] > 0 ) )
+
+Delivery Lines to Date =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( fact_delivery ), REMOVEFILTERS ( dim_date ), fact_delivery[delivered_datekey] <= k )

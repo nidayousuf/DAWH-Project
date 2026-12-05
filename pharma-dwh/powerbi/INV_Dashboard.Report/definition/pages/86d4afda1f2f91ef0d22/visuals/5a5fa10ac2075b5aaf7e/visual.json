@@ -187,7 +187,7 @@
                     }
                   },
                   {
-                    "value": "OTIF: ",
+                    "value": "Heatmap: ",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1e1e1e",
@@ -196,7 +196,51 @@
                     }
                   },
                   {
-                    "value": "delivery lines on time and in full.",
+                    "value": "FEFO score within each quarter; red is weakest.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1e1e1e",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": " ",
+                    "textStyle": {
+                      "fontSize": "6pt",
+                      "color": "#1e1e1e",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• ",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#c0310f",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Carriers: ",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#1e1e1e",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "higher is better OTIF (on time and in full); further left is cheaper.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1e1e1e",

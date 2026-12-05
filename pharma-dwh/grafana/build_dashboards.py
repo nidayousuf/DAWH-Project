@@ -303,9 +303,37 @@ inventory = dashboard("dwh-inventory", "5 - Inventory Mart (Phase 2): refresh, s
     table("Failed queries", f"""SELECT executed_at, query_name, widget, error_message FROM {IQ} WHERE status='FAILED' AND {LABEL_FILTER} ORDER BY executed_at DESC""", 16, 49, 8, 10),
 ], [label_var("inv_query_log")], refresh="30s")
 
+# --------------------------------------------------------------------------- 6 LIVE STOCK MONITOR (Phase 2)
+_id[0] = 0
+A = "inv.agg_stock_daily a"
+LATEST = "a.snapshot_datekey = (SELECT max(snapshot_datekey) FROM inv.agg_stock_daily)"
+def status_count(status):
+    return f"SELECT count(*) FROM {A} WHERE {LATEST} AND a.stock_status = '{status}'"
+live = dashboard("dwh-live-stock", "6 - Live Stock Monitor: stockout vs overstock (Phase 2)", [
+    text("**Regional warehouse stockout vs overstock**, read straight from PostgreSQL and refreshed every 10 seconds. It always shows "
+         "the newest daily snapshot in the mart, so a new load appears here without any manual refresh. A *pair* is one medicine in one warehouse.", 0, 0, 24, 2),
+    stat("Newest snapshot", "SELECT to_char(to_date(max(snapshot_datekey)::text, 'YYYYMMDD'), 'DD Mon YYYY') FROM inv.agg_stock_daily", 0, 2, 4, 4),
+    stat("Last load finished", f"SELECT to_char(max(executed_at), 'DD Mon HH24:MI') || ' UTC' FROM {LL}", 4, 2, 4, 4),
+    stat("Stockout pairs", status_count("Stockout"), 8, 2, 4, 4, thresholds=[{"color": "green", "value": None}, {"color": "red", "value": 1}]),
+    stat("Stockout risk pairs", status_count("Stockout risk"), 12, 2, 4, 4, thresholds=[{"color": "green", "value": None}, {"color": "orange", "value": 1}]),
+    stat("Healthy pairs", status_count("Healthy"), 16, 2, 4, 4, thresholds=[{"color": "green", "value": None}]),
+    stat("Overstock pairs", status_count("Overstock"), 20, 2, 4, 4, thresholds=[{"color": "blue", "value": None}]),
+    bar("Stockout vs overstock by warehouse (active pairs)", f"""SELECT w.warehouse_name AS warehouse,
+            count(*) FILTER (WHERE a.stock_status='Stockout') AS "Stockout", count(*) FILTER (WHERE a.stock_status='Stockout risk') AS "Stockout risk",
+            count(*) FILTER (WHERE a.stock_status='Healthy') AS "Healthy", count(*) FILTER (WHERE a.stock_status='Overstock') AS "Overstock"
+         FROM {A} JOIN inv.dim_warehouse w USING (warehouse_key) WHERE {LATEST} GROUP BY 1 ORDER BY 1""", 0, 6, 24, 10, True, stacking="normal"),
+    table("Act now: stockout and at-risk medicines", f"""SELECT w.warehouse_name AS warehouse, m.med_name AS medicine, a.stock_status AS status,
+            a.qty_available AS "available", a.qty_intransit AS "in transit", a.days_ofcover AS "days of cover", m.safety_stockdays AS "safety days",
+            a.qty_suggestedorder AS "suggested order" FROM {A} JOIN inv.dim_warehouse w USING (warehouse_key) JOIN inv.dim_medicine m USING (med_key)
+         WHERE {LATEST} AND a.stock_status IN ('Stockout','Stockout risk') ORDER BY a.stock_status, a.days_ofcover NULLS FIRST, 1""", 0, 16, 24, 12),
+], refresh="10s")
+colors = {"Stockout": "red", "Stockout risk": "orange", "Healthy": "green", "Overstock": "blue"}
+next(p for p in live["panels"] if p["type"] == "barchart")["fieldConfig"]["overrides"] = [
+    {"matcher": {"id": "byName", "options": k}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": v}}]} for k, v in colors.items()]
+
 OUT.mkdir(exist_ok=True)
 for name, d in [("00_de_observability", overview), ("01_batch_ingestion", batch),
                 ("02_stream_ingestion", stream), ("03_storage", storage), ("04_query_layer", query),
-                    ("05_inventory_mart", inventory)]:
+                    ("05_inventory_mart", inventory), ("06_live_stock_monitor", live)]:
     (OUT / f"{name}.json").write_text(json.dumps(d, indent=2))
     print("wrote", name)

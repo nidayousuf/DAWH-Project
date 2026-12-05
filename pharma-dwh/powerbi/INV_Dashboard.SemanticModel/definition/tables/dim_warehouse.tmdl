@@ -105,6 +105,18 @@ table dim_warehouse
 
 		annotation SummarizationSetBy = User
 
+	column 'Latitude' = SWITCH ( dim_warehouse[city], "Allentown", 40.6023, "Joliet", 41.525, "Dallas", 32.7767, "Ontario", 34.0633, "Atlanta", 33.749, "Worcester", 42.2626 )
+		dataType: double
+		lineageTag: 0b15749d-4b84-51b1-9099-c890d6b36d87
+		summarizeBy: none
+		dataCategory: Latitude
+
+	column 'Longitude' = SWITCH ( dim_warehouse[city], "Allentown", -75.4714, "Joliet", -88.0817, "Dallas", -96.797, "Ontario", -117.6509, "Atlanta", -84.388, "Worcester", -71.8023 )
+		dataType: double
+		lineageTag: f0c5e994-2e98-5707-912a-7c5887f838e2
+		summarizeBy: none
+		dataCategory: Longitude
+
 	column 'Short Name' = SUBSTITUTE ( SUBSTITUTE ( dim_warehouse[warehouse_name], " Distribution Center", "" ), " Cold Chain Hub", " Hub" )
 		dataType: string
 		lineageTag: 220fe191-7200-56cf-9240-5c243ea5cd54

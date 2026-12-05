@@ -233,6 +233,26 @@ table _Measures
 		formatString: #,0
 		lineageTag: 8d7bdc0e-e8fd-5d75-a22b-f4eafdcfd4f4
 
+	measure 'Stockout Pairs Trend' = IF ( CALCULATE ( COUNTROWS ( agg_stock_daily ) ) > 0, [Stockout Pairs] )
+		formatString: #,0
+		lineageTag: f5e72afb-d71d-523a-a5f2-ce57f0fd6d7d
+
+	measure 'Stockout Risk Pairs Trend' = IF ( CALCULATE ( COUNTROWS ( agg_stock_daily ) ) > 0, [Stockout Risk Pairs] )
+		formatString: #,0
+		lineageTag: 507ce2c0-4005-581d-9707-9860c45d03b4
+
+	measure 'Overstock Pairs Trend' = IF ( CALCULATE ( COUNTROWS ( agg_stock_daily ) ) > 0, [Overstock Pairs] )
+		formatString: #,0
+		lineageTag: f43b13b5-62ea-5988-a601-0eee1dd26750
+
+	measure 'FEFO Compliance % in Period' = DIVIDE ( CALCULATE ( COUNTROWS ( fact_inventory_snapshot ), fact_inventory_snapshot[qty_shipped] > 0, dim_stock_flags[fefo_flag] = "Y" ), CALCULATE ( COUNTROWS ( fact_inventory_snapshot ), fact_inventory_snapshot[qty_shipped] > 0 ) )
+		formatString: 0.0%
+		lineageTag: dfe2d1b0-45f5-5983-9748-5b1f89cc9260
+
+	measure 'Delivery Lines to Date' = VAR k = [Selected Date Key] RETURN CALCULATE ( COUNTROWS ( fact_delivery ), REMOVEFILTERS ( dim_date ), fact_delivery[delivered_datekey] <= k )
+		formatString: #,0
+		lineageTag: 70bd2c65-4816-5a60-babb-4bfa1a927258
+
 	column Column
 		isHidden
 		formatString: 0

@@ -75,7 +75,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'FEFO BREACHES BY MONTH (USE THE WAREHOUSE SLICER FOR ONE SITE)'"
+                  "Value": "'FEFO BREACHES BY MONTH'"
                 }
               }
             }
@@ -175,7 +175,7 @@
     "x": 116,
     "y": 458,
     "z": 4400,
-    "width": 1396,
+    "width": 464,
     "height": 290,
     "tabOrder": 4400
   }

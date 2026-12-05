@@ -187,7 +187,7 @@
                     }
                   },
                   {
-                    "value": "Stock value: ",
+                    "value": "Map: ",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1e1e1e",
@@ -196,7 +196,7 @@
                     }
                   },
                   {
-                    "value": "where the money is held, at manufacturing cost.",
+                    "value": "where the stock value is held; hover for each warehouse's stockout, risk and overstock pairs.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1e1e1e",
@@ -231,7 +231,7 @@
                     }
                   },
                   {
-                    "value": "At-risk value: ",
+                    "value": "Trends: ",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1e1e1e",
@@ -240,7 +240,7 @@
                     }
                   },
                   {
-                    "value": "last snapshot of each month, so stock is never added across days. The date slicer does not limit this trend.",
+                    "value": "last snapshot of each month, so stock is never added across days. The date slicer does not limit them.",
                     "textStyle": {
                       "fontSize": "10pt",
                       "color": "#1e1e1e",

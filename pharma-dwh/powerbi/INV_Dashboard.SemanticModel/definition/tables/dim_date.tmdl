@@ -78,6 +78,17 @@ table dim_date
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	column 'Year Qtr' = dim_date[year] & " " & dim_date[quarter]
+		dataType: string
+		lineageTag: 034198fa-4361-5767-93b9-49600a248140
+		summarizeBy: none
+		sortByColumn: 'Year Qtr No'
+
+	column 'Year Qtr No' = dim_date[year] * 10 + VALUE ( RIGHT ( dim_date[quarter], 1 ) )
+		dataType: int64
+		lineageTag: a5f46d94-053a-5cf6-9647-e94226ca0d3d
+		summarizeBy: none
+
 	partition dim_date = m
 		mode: import
 		source =
