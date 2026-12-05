@@ -331,6 +331,16 @@ colors = {"Stockout": "red", "Stockout risk": "orange", "Healthy": "green", "Ove
 next(p for p in live["panels"] if p["type"] == "barchart")["fieldConfig"]["overrides"] = [
     {"matcher": {"id": "byName", "options": k}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": v}}]} for k, v in colors.items()]
 
+# text values (dates) need all fields in the stat reducer; status series get fixed colours
+STATUS_COLORS = {"Stockout": "red", "Stockout risk": "orange", "Healthy": "green", "Overstock": "blue"}
+for d in (inventory, live):
+    for p in d["panels"]:
+        if p["title"] in ("Data through (as-of date)", "Newest snapshot", "Last load finished"):
+            p["options"]["reduceOptions"]["fields"] = "/.*/"
+        if p["title"].startswith("Stock status of warehouse-medicine pairs"):
+            p["fieldConfig"]["overrides"] = [{"matcher": {"id": "byName", "options": k}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": v}}]}
+                                             for k, v in STATUS_COLORS.items()]
+
 OUT.mkdir(exist_ok=True)
 for name, d in [("00_de_observability", overview), ("01_batch_ingestion", batch),
                 ("02_stream_ingestion", stream), ("03_storage", storage), ("04_query_layer", query),
