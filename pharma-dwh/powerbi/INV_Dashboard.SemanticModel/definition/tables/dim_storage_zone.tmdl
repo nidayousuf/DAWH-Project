@@ -74,3 +74,4 @@ table dim_storage_zone
 				    inv_dim_storage_zone
 
 	annotation PBI_ResultType = Table
+

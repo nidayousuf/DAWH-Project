@@ -1,4 +1,14 @@
 {
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5abf170e35bb1c1124d3",
+  "position": {
+    "x": 116,
+    "y": 760,
+    "z": 5200,
+    "height": 308,
+    "width": 690,
+    "tabOrder": 5200
+  },
   "visual": {
     "visualType": "scatterChart",
     "query": {
@@ -23,39 +33,23 @@
             }
           ]
         },
-        "X": {
+        "Series": {
           "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Measures"
+                      "Entity": "dim_carrier"
                     }
                   },
-                  "Property": "Freight Cost per Pack $"
+                  "Property": "carrier_name"
                 }
               },
-              "queryRef": "_Measures.Freight Cost per Pack $",
-              "nativeQueryRef": "Freight Cost per Pack $"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "OTIF %"
-                }
-              },
-              "queryRef": "_Measures.OTIF %",
-              "nativeQueryRef": "OTIF %"
+              "queryRef": "dim_carrier.carrier_name",
+              "nativeQueryRef": "carrier_name",
+              "active": true,
+              "displayName": "Carrier"
             }
           ]
         },
@@ -77,63 +71,44 @@
             }
           ]
         },
-        "Series": {
+        "X": {
           "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_carrier"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "carrier_name"
+                  "Property": "Freight Cost per Pack $"
                 }
               },
-              "queryRef": "dim_carrier.carrier_name",
-              "nativeQueryRef": "carrier_name",
-              "active": true,
-              "displayName": "Carrier"
+              "queryRef": "_Measures.Freight Cost per Pack $",
+              "nativeQueryRef": "Freight Cost per Pack $",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "OTIF %"
+                }
+              },
+              "queryRef": "_Measures.OTIF %",
+              "nativeQueryRef": "OTIF %"
             }
           ]
         }
       }
-    },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'CARRIERS: OTIF VS FREIGHT COST PER PACK (SIZE = LINES)'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ]
     },
     "objects": {
       "valueAxis": [
@@ -223,16 +198,42 @@
           }
         }
       ]
-    }
-  },
-  "name": "5abf170e35bb1c1124d3",
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "position": {
-    "x": 116,
-    "y": 760,
-    "z": 5200,
-    "width": 690,
-    "height": 308,
-    "tabOrder": 5200
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'CARRIERS: OTIF VS FREIGHT COST PER PACK (SIZE = LINES)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   }
 }

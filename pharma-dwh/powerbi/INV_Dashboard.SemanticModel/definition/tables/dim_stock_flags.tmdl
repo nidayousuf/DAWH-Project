@@ -68,3 +68,4 @@ table dim_stock_flags
 				    inv_dim_stock_flags
 
 	annotation PBI_ResultType = Table
+

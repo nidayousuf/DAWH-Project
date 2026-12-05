@@ -29,7 +29,8 @@ ref table fact_delivery
 ref table fact_manufacturing
 ref table agg_stock_daily
 ref table agg_transfer_suggestion
-ref table expiry_window
 ref table _Measures
+ref table expiry_window
 
 ref cultureInfo en-US
+

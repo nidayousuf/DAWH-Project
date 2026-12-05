@@ -304,3 +304,4 @@ table fact_inventory_snapshot
 				    inv_fact_inventory_snapshot
 
 	annotation PBI_ResultType = Table
+

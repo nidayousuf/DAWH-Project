@@ -216,3 +216,4 @@ table dim_medicine
 				    inv_dim_medicine
 
 	annotation PBI_ResultType = Table
+

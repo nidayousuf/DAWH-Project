@@ -1,4 +1,14 @@
 {
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "923ceac4e393fccbf9ce",
+  "position": {
+    "x": 1008,
+    "y": 406,
+    "z": 5100,
+    "height": 334,
+    "width": 504,
+    "tabOrder": 5100
+  },
   "visual": {
     "visualType": "scatterChart",
     "query": {
@@ -23,6 +33,24 @@
             }
           ]
         },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Stock Value $"
+                }
+              },
+              "queryRef": "_Measures.Stock Value $",
+              "nativeQueryRef": "Stock Value $"
+            }
+          ]
+        },
         "X": {
           "projections": [
             {
@@ -37,7 +65,8 @@
                 }
               },
               "queryRef": "_Measures.Days of Cover",
-              "nativeQueryRef": "Days of Cover"
+              "nativeQueryRef": "Days of Cover",
+              "active": true
             }
           ]
         },
@@ -58,62 +87,8 @@
               "nativeQueryRef": "Warehouse Utilisation %"
             }
           ]
-        },
-        "Size": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Stock Value $"
-                }
-              },
-              "queryRef": "_Measures.Stock Value $",
-              "nativeQueryRef": "Stock Value $"
-            }
-          ]
         }
       }
-    },
-    "drillFilterOtherVisuals": true,
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'DAYS OF COVER VS UTILISATION (SIZE = STOCK VALUE)'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ]
     },
     "objects": {
       "valueAxis": [
@@ -196,16 +171,42 @@
           }
         }
       ]
-    }
-  },
-  "name": "923ceac4e393fccbf9ce",
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "position": {
-    "x": 1008,
-    "y": 406,
-    "z": 5100,
-    "width": 504,
-    "height": 334,
-    "tabOrder": 5100
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'DAYS OF COVER VS UTILISATION (SIZE = STOCK VALUE)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
   }
 }

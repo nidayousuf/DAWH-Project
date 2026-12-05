@@ -44,3 +44,4 @@ table dim_plant
 				    inv_dim_plant
 
 	annotation PBI_ResultType = Table
+
