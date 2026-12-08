@@ -206,6 +206,17 @@ table dim_medicine
 
 		annotation SummarizationSetBy = User
 
+	hierarchy Product
+		lineageTag: fb743216-273f-5979-a241-10c7b74778d9
+
+		level Class
+			lineageTag: d0ad7789-add1-557f-b308-581394c2de26
+			column: med_class
+
+		level Medicine
+			lineageTag: 26c10ced-e0f9-55b9-a7b3-2985f4150e74
+			column: med_name
+
 	partition dim_medicine = m
 		mode: import
 		source =

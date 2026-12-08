@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "48c026f9909bf150a5ad",
-  "displayName": "Expiry Risk",
+  "displayName": "Expiry risk",
   "displayOption": "FitToPage",
   "height": 1080,
   "width": 1920,
@@ -14,7 +14,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#CDD6E4'"
+                    "Value": "'#EEF1F4'"
                   }
                 }
               }
@@ -38,7 +38,7 @@
               "color": {
                 "expr": {
                   "Literal": {
-                    "Value": "'#CDD6E4'"
+                    "Value": "'#EEF1F4'"
                   }
                 }
               }
@@ -54,12 +54,5 @@
         }
       }
     ]
-  },
-  "visualInteractions": [
-    {
-      "source": "62a6b5d373adc6c6603d",
-      "target": "f2edcc0ab984107245f5",
-      "type": "NoFilter"
-    }
-  ]
+  }
 }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "31e06da89ce963415e3d",
   "position": {
-    "x": 1110,
-    "y": 20,
+    "x": 936.630565925253,
+    "y": 68.023448921945743,
     "z": 2100,
-    "width": 176,
-    "height": 76,
+    "height": 71.511830917942959,
+    "width": 282.55894167577463,
     "tabOrder": 2100
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Stockout Risk Pairs"
+                  "Property": "Overstock Pairs"
                 }
               },
-              "queryRef": "_Measures.Stockout Risk Pairs",
-              "nativeQueryRef": "Stockout Risk Pairs"
+              "queryRef": "_Measures.Overstock Pairs",
+              "nativeQueryRef": "Overstock Pairs"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "26D"
                 }
               }
             },
@@ -86,7 +86,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Stockout Risk Pairs"
+            "metadata": "_Measures.Overstock Pairs"
           }
         }
       ],
@@ -103,7 +103,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'At-Risk Pairs'"
+                  "Value": "'Overstock pairs'"
                 }
               }
             },
@@ -125,9 +125,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 8,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#BFBFBF'"
                     }
                   }
                 }

@@ -159,6 +159,22 @@ table agg_stock_daily
 
 		annotation SummarizationSetBy = User
 
+	column 'Cover Band' = SWITCH ( TRUE (), ISBLANK ( agg_stock_daily[days_ofcover] ), "No shipments", agg_stock_daily[days_ofcover] < 30, "Under 30", agg_stock_daily[days_ofcover] < 60, "30-59", agg_stock_daily[days_ofcover] < 90, "60-89", agg_stock_daily[days_ofcover] < 180, "90-179", agg_stock_daily[days_ofcover] < 365, "180-364", "365 or more" )
+		dataType: string
+		lineageTag: 08188a71-bae7-5ddc-8f45-3203425f8492
+		summarizeBy: none
+		sortByColumn: 'Cover Band No'
+
+	column 'Cover Band No' = SWITCH ( TRUE (), ISBLANK ( agg_stock_daily[days_ofcover] ), 8, agg_stock_daily[days_ofcover] < 30, 1, agg_stock_daily[days_ofcover] < 60, 2, agg_stock_daily[days_ofcover] < 90, 3, agg_stock_daily[days_ofcover] < 180, 4, agg_stock_daily[days_ofcover] < 365, 5, 6 )
+		dataType: int64
+		lineageTag: d6ebc4a4-11a8-51cb-8aa4-0e7f4fe9352d
+		summarizeBy: none
+
+	column 'Cover Days Capped' = IF ( ISBLANK ( agg_stock_daily[days_ofcover] ), BLANK (), MIN ( agg_stock_daily[days_ofcover], 365 ) )
+		dataType: double
+		lineageTag: 1dbae774-9384-51cd-86fe-2841cf1c6c72
+		summarizeBy: none
+
 	partition agg_stock_daily = m
 		mode: import
 		source =

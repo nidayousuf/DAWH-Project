@@ -2,18 +2,18 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "a9b4cdd0c82b0e826cb2",
   "position": {
-    "x": 1718,
-    "y": 754,
+    "x": 498.83862542760215,
+    "y": 305.23342464975656,
     "z": 4100,
-    "width": 176,
-    "height": 92,
+    "height": 373.25687357170227,
+    "width": 423.838412513662,
     "tabOrder": 4100
   },
   "visual": {
-    "visualType": "cardVisual",
+    "visualType": "decompositionTreeVisual",
     "query": {
       "queryState": {
-        "Data": {
+        "Analyze": {
           "projections": [
             {
               "field": {
@@ -23,74 +23,113 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Transfer Value $"
+                  "Property": "Short Pairs"
                 }
               },
-              "queryRef": "_Measures.Transfer Value $",
-              "nativeQueryRef": "Transfer Value $"
+              "queryRef": "_Measures.Short Pairs",
+              "nativeQueryRef": "Understocked pairs",
+              "displayName": "Understocked pairs"
+            }
+          ]
+        },
+        "ExplainBy": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_medicine"
+                    }
+                  },
+                  "Property": "med_name"
+                }
+              },
+              "queryRef": "dim_medicine.med_name",
+              "nativeQueryRef": "med_name",
+              "displayName": "Medicine"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_warehouse"
+                    }
+                  },
+                  "Property": "Short Name"
+                }
+              },
+              "queryRef": "dim_warehouse.Short Name",
+              "nativeQueryRef": "Short Name",
+              "displayName": "Warehouse"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_medicine"
+                    }
+                  },
+                  "Property": "med_class"
+                }
+              },
+              "queryRef": "dim_medicine.med_class",
+              "nativeQueryRef": "med_class",
+              "displayName": "Medicine Class"
             }
           ]
         }
       }
     },
-    "objects": {
-      "value": [
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "16D"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "horizontalAlignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'center'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 1,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            }
+    "expansionStates": [
+      {
+        "roles": [
+          "ExplainBy"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "dim_medicine.med_name"
+            ],
+            "isCollapsed": true
           },
-          "selector": {
-            "id": "default"
+          {
+            "queryRefs": [
+              "dim_warehouse.Short Name"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "dim_medicine.med_class"
+            ],
+            "isCollapsed": true
           }
-        },
+        ],
+        "root": {
+          "isToggled": true
+        }
+      }
+    ],
+    "objects": {
+      "tree": [
         {
           "properties": {
-            "labelDisplayUnits": {
+            "effectiveBarsPerLevel": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "3L"
                 }
               }
             }
-          },
-          "selector": {
-            "metadata": "_Measures.Transfer Value $"
           }
         }
-      ],
-      "label": [
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
         {
           "properties": {
             "show": {
@@ -103,116 +142,27 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Possible Transfers'"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'belowValue'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 8,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            },
-            "horizontalAlignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'center'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        }
-      ],
-      "outline": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        }
-      ],
-      "padding": [
-        {
-          "properties": {
-            "paddingUniform": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        }
-      ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "'Where is the shortage coming from?'"
                 }
               }
             }
           }
         }
       ],
-      "background": [
+      "subTitle": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
-            }
-          }
-        }
-      ],
-      "border": [
-        {
-          "properties": {
-            "show": {
+            },
+            "text": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "'Understocked = stockout or below safety stock'"
                 }
               }
             }

@@ -1,0 +1,29 @@
+table expiry_horizon
+	lineageTag: ca893d0a-0ad6-521d-af1f-1bbc71e97a40
+
+	column Horizon
+		dataType: string
+		lineageTag: 2b4e0840-4872-5f2d-bb37-af50f5412ad5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Horizon]
+		sortByColumn: Sort
+
+	column Days
+		dataType: int64
+		lineageTag: 46c64990-f1e4-5833-b46e-a8839d678050
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Days]
+
+	column Sort
+		dataType: int64
+		lineageTag: f502002d-2526-51c9-afc2-87841928de24
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sort]
+
+	partition expiry_horizon = calculated
+		mode: import
+		source = DATATABLE ( "Horizon", STRING, "Days", INTEGER, "Sort", INTEGER, { { "30 d", 30, 1 }, { "60 d", 60, 2 }, { "90 d", 90, 3 }, { "120 d", 120, 4 }, { "180 d", 180, 5 }, { "270 d", 270, 6 }, { "365 d", 365, 7 } } )
+

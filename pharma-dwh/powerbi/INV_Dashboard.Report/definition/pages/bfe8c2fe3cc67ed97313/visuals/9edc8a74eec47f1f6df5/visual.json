@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "9edc8a74eec47f1f6df5",
   "position": {
-    "x": 1650,
-    "y": 20,
+    "x": 1241.8639905750094,
+    "y": 64.535066925948527,
     "z": 2400,
-    "width": 176,
-    "height": 76,
+    "height": 75.000212913940175,
+    "width": 280.81475067777603,
     "tabOrder": 2400
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Qty In Transit"
+                  "Property": "Stock Value $"
                 }
               },
-              "queryRef": "_Measures.Qty In Transit",
-              "nativeQueryRef": "Qty In Transit"
+              "queryRef": "_Measures.Stock Value $",
+              "nativeQueryRef": "Stock Value $"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "26D"
                 }
               }
             },
@@ -86,7 +86,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Qty In Transit"
+            "metadata": "_Measures.Stock Value $"
           }
         }
       ],
@@ -103,7 +103,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Packs In Transit'"
+                  "Value": "'Stock value'"
                 }
               }
             },
@@ -125,9 +125,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 8,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#BFBFBF'"
                     }
                   }
                 }

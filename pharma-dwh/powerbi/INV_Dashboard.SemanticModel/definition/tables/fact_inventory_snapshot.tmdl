@@ -294,6 +294,17 @@ table fact_inventory_snapshot
 		lineageTag: c2694356-919e-588d-a667-50375372e4e0
 		summarizeBy: none
 
+	column 'Days Left Band' = SWITCH ( TRUE (), fact_inventory_snapshot[days_toexpiry] <= 0, "Expired", fact_inventory_snapshot[days_toexpiry] <= 30, "1-30 days", fact_inventory_snapshot[days_toexpiry] <= 60, "31-60 days", fact_inventory_snapshot[days_toexpiry] <= 90, "61-90 days", fact_inventory_snapshot[days_toexpiry] <= 180, "91-180 days", fact_inventory_snapshot[days_toexpiry] <= 365, "181-365 days", "Over 365 days" )
+		dataType: string
+		lineageTag: a4077fc8-39c3-5be8-9ed5-143414571721
+		summarizeBy: none
+		sortByColumn: 'Days Left Band No'
+
+	column 'Days Left Band No' = SWITCH ( TRUE (), fact_inventory_snapshot[days_toexpiry] <= 0, 0, fact_inventory_snapshot[days_toexpiry] <= 30, 1, fact_inventory_snapshot[days_toexpiry] <= 60, 2, fact_inventory_snapshot[days_toexpiry] <= 90, 3, fact_inventory_snapshot[days_toexpiry] <= 180, 4, fact_inventory_snapshot[days_toexpiry] <= 365, 5, 6 )
+		dataType: int64
+		lineageTag: 9be5fbc9-945c-59b6-a602-da49cf57c626
+		summarizeBy: none
+
 	partition fact_inventory_snapshot = m
 		mode: import
 		source =

@@ -1,0 +1,94 @@
+{
+  "refresh": 1,
+  "label": "refresh_1",
+  "period": "2026-01_to_2026-03",
+  "generated_at": "2026-12-04T06:39:55.142300+00:00",
+  "files": {
+    "master": {
+      "file": "01_master_data__refresh_1__2026-01_to_2026-03.csv",
+      "rows": 63,
+      "columns": 34,
+      "size_mb": 0.02
+    },
+    "manufacturing": {
+      "file": "02_manufacturing_data__refresh_1__2026-01_to_2026-03.csv",
+      "rows": 62,
+      "columns": 39,
+      "size_mb": 0.02,
+      "min_date": "2026-01-03",
+      "max_date": "2026-03-20"
+    },
+    "delivery": {
+      "file": "03_manufacturer_delivery_data__refresh_1__2026-01_to_2026-03.csv",
+      "rows": 112,
+      "columns": 42,
+      "size_mb": 0.05,
+      "min_date": "2026-01-24",
+      "max_date": "2026-04-30"
+    },
+    "warehouse": {
+      "file": "04_warehouse_data__refresh_1__2026-01_to_2026-03.csv",
+      "rows": 13367,
+      "columns": 41,
+      "size_mb": 4.0,
+      "min_date": "2026-01-01",
+      "max_date": "2026-03-31"
+    },
+    "sales": {
+      "file": "05_pharmacy_sales_data__refresh_1__2026-01_to_2026-03.csv",
+      "rows": 119224,
+      "columns": 45,
+      "size_mb": 51.93,
+      "min_date": "2026-01-01",
+      "max_date": "2026-03-31",
+      "net_sales_usd": 1462943.94,
+      "qty_sold": 141677
+    },
+    "demand": {
+      "file": "06_hospital_demand_data__refresh_1__2026-01_to_2026-03.csv",
+      "rows": 2268,
+      "columns": 41,
+      "size_mb": 0.73,
+      "min_date": "2026-01-01",
+      "max_date": "2026-03-01"
+    },
+    "iot": {
+      "file": "07_iot_streaming_data__refresh_1__2026-01_to_2026-03.csv",
+      "rows": 25624,
+      "columns": 30,
+      "size_mb": 6.58,
+      "min_date": "2026-01-01",
+      "max_date": "2026-03-31"
+    }
+  },
+  "sales_defects_injected": {
+    "neg_qty": 48,
+    "null_sku": 48,
+    "bad_date": 48,
+    "zero_price": 47,
+    "dup_id": 47
+  },
+  "iot_defects_injected": 51,
+  "scd_changes": [
+    {
+      "medicines": [
+        "MED037"
+      ],
+      "change": "Omeprazole Rx-to-OTC switch (Presc.Class, SCD Type 2)"
+    },
+    {
+      "medicines": [
+        "MED007",
+        "MED008",
+        "MED009"
+      ],
+      "change": "Cold-chain price rise +6% (affects sales amounts)"
+    }
+  ],
+  "assumptions": {
+    "growth_factor": 1.091,
+    "noise_pct": 3.0,
+    "corrupt_rate_pct": 0.2,
+    "seasonal_base_year": 2025
+  }
+}

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "35198ec9cc116b1bb7f5",
   "position": {
-    "x": 1540,
-    "y": 624,
+    "x": 1560,
+    "y": 534,
     "z": 3700,
-    "width": 352,
-    "height": 30,
+    "width": 320,
+    "height": 28,
     "tabOrder": 3700
   },
   "visual": {
@@ -19,16 +19,16 @@
               {
                 "textRuns": [
                   {
-                    "value": "MORE KEY FIGURES",
+                    "value": "Cold chain",
                     "textStyle": {
-                      "fontSize": "9pt",
-                      "color": "#000000",
+                      "fontSize": "11pt",
+                      "color": "#1E1E1E",
                       "fontFamily": "Segoe UI",
                       "fontWeight": "bold"
                     }
                   }
                 ],
-                "horizontalTextAlignment": "center"
+                "horizontalTextAlignment": "left"
               }
             ]
           }

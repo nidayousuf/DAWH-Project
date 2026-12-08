@@ -153,6 +153,9 @@ Sample to Release Days =
 Open Orders =
     COALESCE ( CALCULATE ( COUNTROWS ( fact_manufacturing ), REMOVEFILTERS ( dim_date ), ISBLANK ( fact_manufacturing[release_datekey] ) ), 0 )
 
+Packs Held =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[qty_closing] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k )
+
 Matrix Packs =
     VAR lo = MIN ( expiry_window[Min Days] ) VAR hi = MAX ( expiry_window[Max Days] ) VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[qty_closing] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[days_toexpiry] >= lo && fact_inventory_snapshot[days_toexpiry] <= hi ) ) + 0
 
@@ -197,3 +200,78 @@ Top 8 Expiry Medicine =
 
 Top 10 Breach Medicine =
     VAR t = TOPN ( 10, FILTER ( ALLSELECTED ( dim_medicine[med_name] ), [FEFO Breaches to Date] > 0 ), [FEFO Breaches to Date], DESC, dim_medicine[med_name], ASC ) RETURN IF ( COUNTROWS ( INTERSECT ( VALUES ( dim_medicine[med_name] ), t ) ) > 0, 1, 0 )
+
+Prior Month Date Key =
+    VAR k = [Selected Date Key] VAR first = INT ( k / 100 ) * 100 + 1 RETURN CALCULATE ( MAX ( agg_stock_daily[snapshot_datekey] ), REMOVEFILTERS (), agg_stock_daily[snapshot_datekey] < first )
+
+Stockout Pairs vs Prior Month =
+    VAR pk = [Prior Month Date Key] RETURN IF ( ISBLANK ( pk ), BLANK (), [Stockout Pairs] - ( CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = pk, agg_stock_daily[stock_status] = "Stockout" ) + 0 ) )
+
+Overstock Pairs vs Prior Month =
+    VAR pk = [Prior Month Date Key] RETURN IF ( ISBLANK ( pk ), BLANK (), [Overstock Pairs] - ( CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = pk, agg_stock_daily[stock_status] = "Overstock" ) + 0 ) )
+
+Short Pairs vs Prior Month =
+    VAR pk = [Prior Month Date Key] RETURN IF ( ISBLANK ( pk ), BLANK (), [Short Pairs] - ( CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = pk, agg_stock_daily[stock_status] IN { "Stockout", "Stockout risk" } ) + 0 ) )
+
+At-Risk Value vs Prior Month $ =
+    VAR pk = [Prior Month Date Key] RETURN IF ( ISBLANK ( pk ), BLANK (), [At-Risk Value $] - ( CALCULATE ( SUM ( agg_stock_daily[atrisk_value_usd] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = pk ) + 0 ) )
+
+FEFO vs Target =
+    [FEFO Compliance %] - 0.95
+
+OTIF vs Target =
+    [OTIF %] - 0.95
+
+Cumulative Expiry Share % =
+    VAR v = [Projected Expiry Value $] VAR tot = CALCULATE ( [Projected Expiry Value $], ALLSELECTED ( dim_medicine[med_name] ) ) RETURN IF ( v > 0, DIVIDE ( SUMX ( FILTER ( ALLSELECTED ( dim_medicine[med_name] ), [Projected Expiry Value $] >= v ), [Projected Expiry Value $] ), tot ) )
+
+Value Expiring Within Horizon $ =
+    VAR h = MAX ( expiry_horizon[Days] ) VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[stock_value_usd] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[days_toexpiry] > 0 && fact_inventory_snapshot[days_toexpiry] <= h ) ) + 0
+
+Short Pairs Trend =
+    IF ( CALCULATE ( COUNTROWS ( agg_stock_daily ) ) > 0, [Short Pairs] )
+
+Short Pairs 3-Month Average =
+    VAR lk = [Latest Date Key] VAR mo = MIN ( MAX ( dim_date[month_start_date] ), DATE ( INT ( lk / 10000 ), MOD ( INT ( lk / 100 ), 100 ), 1 ) ) VAR win = FILTER ( ALL ( dim_date[month_start_date] ), dim_date[month_start_date] <= mo && dim_date[month_start_date] > EDATE ( mo, -3 ) ) RETURN IF ( NOT ISBLANK ( [Short Pairs Trend] ), CALCULATE ( AVERAGEX ( win, [Short Pairs Trend] ), REMOVEFILTERS ( dim_date ) ) )
+
+Medicines With Projected Expiry =
+    COUNTROWS ( FILTER ( ALLSELECTED ( dim_medicine[med_name] ), [Projected Expiry Value $] > 0 ) )
+
+Expiry 1-30 Value $ =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[stock_value_usd] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[Expiry Bucket Sort] = 1 ) ) + 0
+
+Expiry 31-60 Value $ =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[stock_value_usd] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[Expiry Bucket Sort] = 2 ) ) + 0
+
+Expiry 61-90 Value $ =
+    VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[stock_value_usd] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[Expiry Bucket Sort] = 3 ) ) + 0
+
+Avg Min Shelf Life Days =
+    CALCULATE ( AVERAGE ( dim_medicine[min_remshelflifedays] ), dim_medicine[is_current] = "Y" )
+
+Shelf Life Gauge Max =
+    CEILING ( 1.3 * MAX ( [Days Remaining Shelf Life], 1 ), 100 )
+
+Pairs Active =
+    [Stockout Pairs] + [Stockout Risk Pairs] + [Healthy Pairs] + [Overstock Pairs]
+
+Cover Status =
+    VAR c = [Days of Cover] VAR lo = [Avg Safety Stock Days] VAR hi = [Avg Healthy Limit Days] RETURN IF ( ISBLANK ( c ), "No shipments", IF ( c < lo, "Understocked", IF ( c > hi, "Excess", "Healthy" ) ) )
+
+Stage Days =
+    SWITCH ( MAX ( prod_stage[Sort] ), 1, [Order to Start Days], 2, [Start to End Days], 3, [End to Sample Days], 4, [Sample to Release Days] )
+
+Summary Stock =
+    VAR d = [Stockout Pairs vs Prior Month] RETURN [Short Pairs] & " of " & [Pairs Active] & " active pairs are understocked and " & [Overstock Pairs] & " are overstocked; " & IF ( ISBLANK ( d ), "no earlier month to compare", IF ( d = 0, "stockouts are unchanged", "stockouts are " & IF ( d > 0, "up ", "down " ) & ABS ( d ) ) & " since the prior month" ) & ". Average cover is " & FORMAT ( [Days of Cover], "0" ) & " days."
+
+Summary Expiry =
+    "$" & FORMAT ( [Near-Expiry Value $], "#,0" ) & " (" & FORMAT ( [Near-Expiry Packs], "#,0" ) & " packs) expires within 90 days; $" & FORMAT ( [Projected Expiry Value $], "#,0" ) & " is projected not to sell before it expires. Remaining shelf life averages " & FORMAT ( [Days Remaining Shelf Life], "0" ) & " days."
+
+Summary FEFO =
+    "FEFO compliance is " & FORMAT ( [FEFO Compliance %], "0.0%" ) & " against the assumed 95% target; on-time-in-full is " & FORMAT ( [OTIF %], "0.0%" ) & "; " & FORMAT ( [FEFO Breaches to Date], "#,0" ) & " shipping rows were not picked first-expired-first-out."
+
+Top 8 Order Medicine =
+    VAR t = TOPN ( 8, FILTER ( ALLSELECTED ( dim_medicine[med_name] ), [Suggested Order Value $] > 0 ), [Suggested Order Value $], DESC, dim_medicine[med_name], ASC ) RETURN IF ( COUNTROWS ( INTERSECT ( VALUES ( dim_medicine[med_name] ), t ) ) > 0, 1, 0 )
+
+Top 8 Breach Class =
+    VAR t = TOPN ( 8, FILTER ( ALLSELECTED ( dim_medicine[med_class] ), [FEFO Breaches] > 0 ), [FEFO Breaches], DESC, dim_medicine[med_class], ASC ) RETURN IF ( COUNTROWS ( INTERSECT ( VALUES ( dim_medicine[med_class] ), t ) ) > 0, 1, 0 )

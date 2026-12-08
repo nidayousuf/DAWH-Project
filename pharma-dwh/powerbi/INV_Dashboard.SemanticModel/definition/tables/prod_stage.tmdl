@@ -1,0 +1,22 @@
+table prod_stage
+	lineageTag: e338e802-a630-51b6-9e49-9723390b4d66
+
+	column Stage
+		dataType: string
+		lineageTag: 17e2a841-6425-54d2-aba9-0d26a8a7bc61
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Stage]
+		sortByColumn: Sort
+
+	column Sort
+		dataType: int64
+		lineageTag: 69dd4b9e-673b-5182-bd62-a778f1232aa8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Sort]
+
+	partition prod_stage = calculated
+		mode: import
+		source = DATATABLE ( "Stage", STRING, "Sort", INTEGER, { { "Order to start", 1 }, { "Production", 2 }, { "To sample", 3 }, { "To release", 4 } } )
+

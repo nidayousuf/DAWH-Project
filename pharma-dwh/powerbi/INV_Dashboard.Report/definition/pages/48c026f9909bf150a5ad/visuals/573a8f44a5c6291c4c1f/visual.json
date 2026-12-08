@@ -1,49 +1,29 @@
 {
   "visual": {
-    "visualType": "pivotTable",
+    "visualType": "lineClusteredColumnComboChart",
     "query": {
       "queryState": {
-        "Rows": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_warehouse"
+                      "Entity": "dim_medicine"
                     }
                   },
-                  "Property": "warehouse_name"
+                  "Property": "med_name"
                 }
               },
-              "queryRef": "dim_warehouse.warehouse_name",
-              "nativeQueryRef": "warehouse_name",
+              "queryRef": "dim_medicine.med_name",
+              "nativeQueryRef": "med_name",
               "active": true,
-              "displayName": "Warehouse"
+              "displayName": "Medicine"
             }
           ]
         },
-        "Columns": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "expiry_window"
-                    }
-                  },
-                  "Property": "Window"
-                }
-              },
-              "queryRef": "expiry_window.Window",
-              "nativeQueryRef": "Window",
-              "active": true,
-              "displayName": "Expiry Window"
-            }
-          ]
-        },
-        "Values": {
+        "Y": {
           "projections": [
             {
               "field": {
@@ -53,13 +33,17 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Matrix Packs"
+                  "Property": "Projected Expiry Value $"
                 }
               },
-              "queryRef": "_Measures.Matrix Packs",
-              "nativeQueryRef": "Matrix Packs",
-              "displayName": "Packs"
-            },
+              "queryRef": "_Measures.Projected Expiry Value $",
+              "nativeQueryRef": "Projected Expiry Value $",
+              "displayName": "Projected loss"
+            }
+          ]
+        },
+        "Y2": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -68,12 +52,30 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Matrix Value $"
+                  "Property": "Cumulative Expiry Share %"
                 }
               },
-              "queryRef": "_Measures.Matrix Value $",
-              "nativeQueryRef": "Matrix Value $",
-              "displayName": "Value $"
+              "queryRef": "_Measures.Cumulative Expiry Share %",
+              "nativeQueryRef": "Cumulative Expiry Share %",
+              "displayName": "Cumulative share"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Projected Expiry Qty"
+                }
+              },
+              "queryRef": "_Measures.Projected Expiry Qty",
+              "nativeQueryRef": "Projected Expiry Qty"
             }
           ]
         }
@@ -88,7 +90,7 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Matrix Value $"
+                "Property": "Projected Expiry Value $"
               }
             },
             "direction": "Descending"
@@ -111,7 +113,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'NEAR-EXPIRY RISK MATRIX: PACKS AND AT-RISK VALUE (DARKER = MORE VALUE AT RISK)'"
+                  "Value": "'Which medicines cause most of the projected loss?'"
                 }
               }
             }
@@ -124,7 +126,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pareto: bars = projected loss; line = cumulative share'"
                 }
               }
             }
@@ -133,17 +142,106 @@
       ]
     },
     "objects": {
-      "grid": [
+      "valueAxis": [
         {
           "properties": {
-            "textSize": {
+            "gridlineShow": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "false"
                 }
               }
             },
-            "rowPadding": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "secStart": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "secEnd": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "secShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "20L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
                   "Value": "1D"
@@ -151,76 +249,58 @@
               }
             }
           }
-        }
-      ],
-      "columnHeaders": [
+        },
         {
           "properties": {
-            "autoSizeColumnWidth": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Cumulative Expiry Share %"
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             },
-            "columnAdjustment": {
+            "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'growToFit'"
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
                 }
               }
             }
           }
         }
       ],
-      "values": [
+      "dataPoint": [
         {
           "properties": {
-            "backColor": {
+            "fill": {
               "solid": {
                 "color": {
                   "expr": {
-                    "FillRule": {
-                      "Input": {
-                        "Measure": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "_Measures"
-                            }
-                          },
-                          "Property": "Matrix Value $"
-                        }
-                      },
-                      "FillRule": {
-                        "linearGradient2": {
-                          "min": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#FFFFFF'"
-                              }
-                            },
-                            "value": {
-                              "Literal": {
-                                "Value": "0D"
-                              }
-                            }
-                          },
-                          "max": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#F08A70'"
-                              }
-                            }
-                          },
-                          "nullColoringStrategy": {
-                            "strategy": {
-                              "Literal": {
-                                "Value": "'asZero'"
-                              }
-                            }
-                          }
-                        }
-                      }
+                    "Literal": {
+                      "Value": "'#117A74'"
                     }
                   }
                 }
@@ -228,27 +308,91 @@
             }
           },
           "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
+            "metadata": "_Measures.Projected Expiry Value $"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0B2D4F'"
+                    }
+                  }
                 }
               }
-            ],
-            "metadata": "_Measures.Matrix Value $"
+            }
+          },
+          "selector": {
+            "metadata": "_Measures.Cumulative Expiry Share %"
           }
         }
       ]
     }
   },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "374c4c7b4b46cb091377",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Projected Expiry Value $"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "_",
+              "Entity": "_Measures",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 1,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "_"
+                        }
+                      },
+                      "Property": "Projected Expiry Value $"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "0D"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
+  },
   "name": "573a8f44a5c6291c4c1f",
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "position": {
-    "x": 116,
-    "y": 116,
+    "x": 1030,
+    "y": 690,
     "z": 4500,
-    "width": 1396,
-    "height": 342,
+    "width": 502,
+    "height": 372,
     "tabOrder": 4500
   }
 }

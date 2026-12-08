@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "8f016b66678537ad498d",
   "position": {
-    "x": 1110,
-    "y": 20,
+    "x": 933.14218392925579,
+    "y": 66.279257923947142,
     "z": 2100,
-    "width": 176,
-    "height": 76,
+    "height": 75.000212913940175,
+    "width": 287.79151466977044,
     "tabOrder": 2100
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Expiry 31-60 Qty"
+                  "Property": "Near-Expiry Value $"
                 }
               },
-              "queryRef": "_Measures.Expiry 31-60 Qty",
-              "nativeQueryRef": "Expiry 31-60 Qty"
+              "queryRef": "_Measures.Near-Expiry Value $",
+              "nativeQueryRef": "Near-Expiry Value $"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "26D"
                 }
               }
             },
@@ -86,7 +86,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Expiry 31-60 Qty"
+            "metadata": "_Measures.Near-Expiry Value $"
           }
         }
       ],
@@ -103,7 +103,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Packs 31-60 Days'"
+                  "Value": "'At-risk value, 90 days'"
                 }
               }
             },
@@ -125,9 +125,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 8,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#BFBFBF'"
                     }
                   }
                 }

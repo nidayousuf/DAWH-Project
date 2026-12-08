@@ -1,19 +1,9 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "30a78382f380cdbcf383",
-  "position": {
-    "x": 1719,
-    "y": 892,
-    "z": 4200,
-    "width": 176,
-    "height": 60,
-    "tabOrder": 4200
-  },
   "visual": {
-    "visualType": "cardVisual",
+    "visualType": "gauge",
     "query": {
       "queryState": {
-        "Data": {
+        "Y": {
           "projections": [
             {
               "field": {
@@ -23,74 +13,55 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Snapshot Rows in DWH"
+                  "Property": "Days Remaining Shelf Life"
                 }
               },
-              "queryRef": "_Measures.Snapshot Rows in DWH",
-              "nativeQueryRef": "Snapshot Rows in DWH"
+              "queryRef": "_Measures.Days Remaining Shelf Life",
+              "nativeQueryRef": "Days Remaining Shelf Life"
+            }
+          ]
+        },
+        "MaxValue": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Shelf Life Gauge Max"
+                }
+              },
+              "queryRef": "_Measures.Shelf Life Gauge Max",
+              "nativeQueryRef": "Shelf Life Gauge Max"
+            }
+          ]
+        },
+        "TargetValue": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Min Shelf Life Days"
+                }
+              },
+              "queryRef": "_Measures.Avg Min Shelf Life Days",
+              "nativeQueryRef": "Avg Min Shelf Life Days"
             }
           ]
         }
       }
     },
-    "objects": {
-      "value": [
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "13D"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "horizontalAlignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'center'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 1,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Snapshot Rows in DWH"
-          }
-        }
-      ],
-      "label": [
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
         {
           "properties": {
             "show": {
@@ -103,109 +74,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Snapshot Rows'"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'belowValue'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#BFBFBF'"
-                    }
-                  }
-                }
-              }
-            },
-            "horizontalAlignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'center'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        }
-      ],
-      "outline": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        }
-      ],
-      "padding": [
-        {
-          "properties": {
-            "paddingUniform": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        }
-      ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "'Is the remaining shelf life above the minimum?'"
                 }
               }
             }
           }
         }
       ],
-      "background": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "border": [
+      "subTitle": [
         {
           "properties": {
             "show": {
@@ -218,7 +94,16 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
+  },
+  "name": "30a78382f380cdbcf383",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "position": {
+    "x": 1030,
+    "y": 306,
+    "z": 4200,
+    "width": 502,
+    "height": 372,
+    "tabOrder": 4200
   }
 }

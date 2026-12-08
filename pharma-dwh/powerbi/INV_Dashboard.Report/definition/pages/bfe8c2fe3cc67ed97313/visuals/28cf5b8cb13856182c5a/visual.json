@@ -2,18 +2,62 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "28cf5b8cb13856182c5a",
   "position": {
-    "x": 1538,
-    "y": 754,
+    "x": 15.69771898198748,
+    "y": 305.23342464975656,
     "z": 4000,
-    "width": 176,
-    "height": 92,
+    "height": 373.25687357170227,
+    "width": 469.18737846162577,
     "tabOrder": 4000
   },
   "visual": {
-    "visualType": "cardVisual",
+    "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Data": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_warehouse"
+                        }
+                      },
+                      "Hierarchy": "Location"
+                    }
+                  },
+                  "Level": "Region"
+                }
+              },
+              "queryRef": "dim_warehouse.Location.Region",
+              "nativeQueryRef": "Region",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "dim_warehouse"
+                        }
+                      },
+                      "Hierarchy": "Location"
+                    }
+                  },
+                  "Level": "Warehouse"
+                }
+              },
+              "queryRef": "dim_warehouse.Location.Warehouse",
+              "nativeQueryRef": "Warehouse",
+              "active": false
+            }
+          ]
+        },
+        "Values": {
           "projections": [
             {
               "field": {
@@ -23,74 +67,108 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Suggested Order Value $"
+                  "Property": "Days of Cover"
                 }
               },
-              "queryRef": "_Measures.Suggested Order Value $",
-              "nativeQueryRef": "Suggested Order Value $"
+              "queryRef": "_Measures.Days of Cover",
+              "nativeQueryRef": "Days of Cover",
+              "displayName": "Cover (days)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Cover Status"
+                }
+              },
+              "queryRef": "_Measures.Cover Status",
+              "nativeQueryRef": "Cover Status",
+              "displayName": "Status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Stockout Pairs"
+                }
+              },
+              "queryRef": "_Measures.Stockout Pairs",
+              "nativeQueryRef": "Stockout Pairs",
+              "displayName": "Stockouts"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Overstock Pairs"
+                }
+              },
+              "queryRef": "_Measures.Overstock Pairs",
+              "nativeQueryRef": "Overstock Pairs",
+              "displayName": "Overstock"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "HierarchyLevel": {
+                "Expression": {
+                  "Hierarchy": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "dim_warehouse"
+                      }
+                    },
+                    "Hierarchy": "Location"
+                  }
+                },
+                "Level": "Region"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
-      "value": [
+      "grid": [
         {
           "properties": {
-            "fontSize": {
+            "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "16D"
+                  "Value": "6D"
                 }
               }
             },
-            "bold": {
+            "textSize": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "horizontalAlignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'center'"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 1,
-                      "Percent": 0
-                    }
-                  }
+                  "Value": "11D"
                 }
               }
             }
-          },
-          "selector": {
-            "id": "default"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Suggested Order Value $"
           }
         }
-      ],
-      "label": [
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
         {
           "properties": {
             "show": {
@@ -103,116 +181,27 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Suggested Orders'"
-                }
-              }
-            },
-            "position": {
-              "expr": {
-                "Literal": {
-                  "Value": "'belowValue'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 8,
-                      "Percent": 0
-                    }
-                  }
-                }
-              }
-            },
-            "horizontalAlignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'center'"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        }
-      ],
-      "outline": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        }
-      ],
-      "padding": [
-        {
-          "properties": {
-            "paddingUniform": {
-              "expr": {
-                "Literal": {
-                  "Value": "2D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "id": "default"
-          }
-        }
-      ]
-    },
-    "visualContainerObjects": {
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "'Which regions and warehouses are outside their thresholds?'"
                 }
               }
             }
           }
         }
       ],
-      "background": [
+      "subTitle": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
-            }
-          }
-        }
-      ],
-      "border": [
-        {
-          "properties": {
-            "show": {
+            },
+            "text": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "'Short below 38 days of cover, excess above 70; expand a region (+)'"
                 }
               }
             }

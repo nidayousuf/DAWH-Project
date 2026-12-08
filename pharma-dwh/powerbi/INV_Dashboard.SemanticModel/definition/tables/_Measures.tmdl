@@ -265,8 +265,112 @@ table _Measures
 		formatString: 0
 		lineageTag: bf2a8a7e-6b43-54a9-80b2-bab485f1db04
 
+	measure 'Packs Held' = VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[qty_closing] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k )
+		formatString: #,0
+		lineageTag: d5badd4d-5b7c-5af4-a3ac-b0a918c1405d
+
+	measure 'Prior Month Date Key' = VAR k = [Selected Date Key] VAR first = INT ( k / 100 ) * 100 + 1 RETURN CALCULATE ( MAX ( agg_stock_daily[snapshot_datekey] ), REMOVEFILTERS (), agg_stock_daily[snapshot_datekey] < first )
+		formatString: 0
+		lineageTag: 01c577fa-527b-5d2d-b9f4-2fa5019bc54f
+
+	measure 'Stockout Pairs vs Prior Month' = VAR pk = [Prior Month Date Key] RETURN IF ( ISBLANK ( pk ), BLANK (), [Stockout Pairs] - ( CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = pk, agg_stock_daily[stock_status] = "Stockout" ) + 0 ) )
+		formatString: \▲ +#,0;\▼ -#,0;0
+		lineageTag: 21108875-8c6c-598f-9949-08f1affbd9b2
+
+	measure 'Overstock Pairs vs Prior Month' = VAR pk = [Prior Month Date Key] RETURN IF ( ISBLANK ( pk ), BLANK (), [Overstock Pairs] - ( CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = pk, agg_stock_daily[stock_status] = "Overstock" ) + 0 ) )
+		formatString: \▲ +#,0;\▼ -#,0;0
+		lineageTag: 02ce76cf-9ec8-5e3c-99ad-02d394a5a0f7
+
+	measure 'Short Pairs vs Prior Month' = VAR pk = [Prior Month Date Key] RETURN IF ( ISBLANK ( pk ), BLANK (), [Short Pairs] - ( CALCULATE ( COUNTROWS ( agg_stock_daily ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = pk, agg_stock_daily[stock_status] IN { "Stockout", "Stockout risk" } ) + 0 ) )
+		formatString: \▲ +#,0;\▼ -#,0;0
+		lineageTag: 0e0f3b65-b669-5be9-9957-d9f640b75fca
+
+	measure 'At-Risk Value vs Prior Month $' = VAR pk = [Prior Month Date Key] RETURN IF ( ISBLANK ( pk ), BLANK (), [At-Risk Value $] - ( CALCULATE ( SUM ( agg_stock_daily[atrisk_value_usd] ), REMOVEFILTERS ( dim_date ), agg_stock_daily[snapshot_datekey] = pk ) + 0 ) )
+		formatString: \▲ +\$#,0;\▼ -\$#,0;0
+		lineageTag: 98e4797a-0518-588c-94c2-da18b92901ca
+
+	measure 'FEFO vs Target' = [FEFO Compliance %] - 0.95
+		formatString: \▲ +0.0%;\▼ -0.0%;0
+		lineageTag: 2b1d5de2-1f4b-5f9e-aafd-e4a729c1f7f1
+
+	measure 'OTIF vs Target' = [OTIF %] - 0.95
+		formatString: \▲ +0.0%;\▼ -0.0%;0
+		lineageTag: 7a88f99e-f26f-59d5-85da-2400952d0034
+
+	measure 'Cumulative Expiry Share %' = VAR v = [Projected Expiry Value $] VAR tot = CALCULATE ( [Projected Expiry Value $], ALLSELECTED ( dim_medicine[med_name] ) ) RETURN IF ( v > 0, DIVIDE ( SUMX ( FILTER ( ALLSELECTED ( dim_medicine[med_name] ), [Projected Expiry Value $] >= v ), [Projected Expiry Value $] ), tot ) )
+		formatString: 0%
+		lineageTag: cd6f8830-2c5e-531b-895e-c451a9bd9ccf
+
+	measure 'Value Expiring Within Horizon $' = VAR h = MAX ( expiry_horizon[Days] ) VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[stock_value_usd] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[days_toexpiry] > 0 && fact_inventory_snapshot[days_toexpiry] <= h ) ) + 0
+		formatString: \$#,0
+		lineageTag: e0a87074-f165-53f2-b634-356d57d27f65
+
+	measure 'Medicines With Projected Expiry' = COUNTROWS ( FILTER ( ALLSELECTED ( dim_medicine[med_name] ), [Projected Expiry Value $] > 0 ) )
+		formatString: 0
+		lineageTag: 30a0789f-25ef-5283-9e3f-75ae87c69e71
+
+	measure 'Short Pairs Trend' = IF ( CALCULATE ( COUNTROWS ( agg_stock_daily ) ) > 0, [Short Pairs] )
+		formatString: #,0
+		lineageTag: 4be363f0-3c5f-5663-985e-9514fa33ce35
+
+	measure 'Short Pairs 3-Month Average' = VAR lk = [Latest Date Key] VAR mo = MIN ( MAX ( dim_date[month_start_date] ), DATE ( INT ( lk / 10000 ), MOD ( INT ( lk / 100 ), 100 ), 1 ) ) VAR win = FILTER ( ALL ( dim_date[month_start_date] ), dim_date[month_start_date] <= mo && dim_date[month_start_date] > EDATE ( mo, -3 ) ) RETURN IF ( NOT ISBLANK ( [Short Pairs Trend] ), CALCULATE ( AVERAGEX ( win, [Short Pairs Trend] ), REMOVEFILTERS ( dim_date ) ) )
+		formatString: #,0.0
+		lineageTag: f84ec812-bcde-581d-97ea-23161fc1bc35
+
+	measure 'Expiry 1-30 Value $' = VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[stock_value_usd] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[Expiry Bucket Sort] = 1 ) ) + 0
+		formatString: \$#,0
+		lineageTag: d6660b54-0672-5ba1-8093-d9097653d867
+
+	measure 'Expiry 31-60 Value $' = VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[stock_value_usd] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[Expiry Bucket Sort] = 2 ) ) + 0
+		formatString: \$#,0
+		lineageTag: bb88fb50-0c2c-5e66-b232-5d3ccfa32359
+
+	measure 'Expiry 61-90 Value $' = VAR k = [Selected Date Key] RETURN CALCULATE ( SUM ( fact_inventory_snapshot[stock_value_usd] ), REMOVEFILTERS ( dim_date ), fact_inventory_snapshot[snapshot_datekey] = k, KEEPFILTERS ( fact_inventory_snapshot[Expiry Bucket Sort] = 3 ) ) + 0
+		formatString: \$#,0
+		lineageTag: 8769fb1c-c06d-5cbb-a6c6-80e47a38275d
+
+	measure 'Avg Min Shelf Life Days' = CALCULATE ( AVERAGE ( dim_medicine[min_remshelflifedays] ), dim_medicine[is_current] = "Y" )
+		formatString: #,0.0
+		lineageTag: e4c7cf22-a900-5b6d-8a39-23a8d093b6cf
+
+	measure 'Shelf Life Gauge Max' = CEILING ( 1.3 * MAX ( [Days Remaining Shelf Life], 1 ), 100 )
+		formatString: 0
+		lineageTag: 89b9cc7c-23cc-5ac0-9bb7-aac54214afb4
+
+	measure 'Pairs Active' = [Stockout Pairs] + [Stockout Risk Pairs] + [Healthy Pairs] + [Overstock Pairs]
+		formatString: #,0
+		lineageTag: 2683c0f2-9830-5a7f-bd1e-c0c1220bb73c
+
+	measure 'Cover Status' = VAR c = [Days of Cover] VAR lo = [Avg Safety Stock Days] VAR hi = [Avg Healthy Limit Days] RETURN IF ( ISBLANK ( c ), "No shipments", IF ( c < lo, "Understocked", IF ( c > hi, "Excess", "Healthy" ) ) )
+		formatString: @
+		lineageTag: cff0eecd-2afb-5722-bc5a-bff674288252
+
+	measure 'Stage Days' = SWITCH ( MAX ( prod_stage[Sort] ), 1, [Order to Start Days], 2, [Start to End Days], 3, [End to Sample Days], 4, [Sample to Release Days] )
+		formatString: #,0.0
+		lineageTag: c8a2a9dd-a16a-5f3f-846c-7b931e39b292
+
+	measure 'Summary Stock' = VAR d = [Stockout Pairs vs Prior Month] RETURN [Short Pairs] & " of " & [Pairs Active] & " active pairs are understocked and " & [Overstock Pairs] & " are overstocked; " & IF ( ISBLANK ( d ), "no earlier month to compare", IF ( d = 0, "stockouts are unchanged", "stockouts are " & IF ( d > 0, "up ", "down " ) & ABS ( d ) ) & " since the prior month" ) & ". Average cover is " & FORMAT ( [Days of Cover], "0" ) & " days."
+		formatString: @
+		lineageTag: bd453386-c845-546c-92cd-0168b93564df
+
+	measure 'Summary Expiry' = "$" & FORMAT ( [Near-Expiry Value $], "#,0" ) & " (" & FORMAT ( [Near-Expiry Packs], "#,0" ) & " packs) expires within 90 days; $" & FORMAT ( [Projected Expiry Value $], "#,0" ) & " is projected not to sell before it expires. Remaining shelf life averages " & FORMAT ( [Days Remaining Shelf Life], "0" ) & " days."
+		formatString: @
+		lineageTag: 6af92afc-50ce-5c9e-955c-5dbb8345f9e9
+
+	measure 'Summary FEFO' = "FEFO compliance is " & FORMAT ( [FEFO Compliance %], "0.0%" ) & " against the assumed 95% target; on-time-in-full is " & FORMAT ( [OTIF %], "0.0%" ) & "; " & FORMAT ( [FEFO Breaches to Date], "#,0" ) & " shipping rows were not picked first-expired-first-out."
+		formatString: @
+		lineageTag: 2bffda38-c67a-51e4-a406-c21cf1596764
+
+	measure 'Top 8 Breach Class' = VAR t = TOPN ( 8, FILTER ( ALLSELECTED ( dim_medicine[med_class] ), [FEFO Breaches] > 0 ), [FEFO Breaches], DESC, dim_medicine[med_class], ASC ) RETURN IF ( COUNTROWS ( INTERSECT ( VALUES ( dim_medicine[med_class] ), t ) ) > 0, 1, 0 )
+		formatString: 0
+		lineageTag: 1c3f8281-72eb-53ef-8c85-70c3c5befa09
+
+	measure 'Top 8 Order Medicine' = VAR t = TOPN ( 8, FILTER ( ALLSELECTED ( dim_medicine[med_name] ), [Suggested Order Value $] > 0 ), [Suggested Order Value $], DESC, dim_medicine[med_name], ASC ) RETURN IF ( COUNTROWS ( INTERSECT ( VALUES ( dim_medicine[med_name] ), t ) ) > 0, 1, 0 )
+		formatString: 0
+		lineageTag: 6a573250-c06e-522c-8f56-a952b1a6ec6c
+
 	column Value
-		lineageTag: 7de84580-b9ee-40a3-a395-95ad100097a4
+		lineageTag: 8a7620b1-2769-4eaa-bae2-c9edbeb1c0b1
 		isNameInferred
 		sourceColumn: [Value]
 

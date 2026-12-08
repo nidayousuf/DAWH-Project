@@ -122,6 +122,21 @@ table dim_warehouse
 		dataCategory: Longitude
 		summarizeBy: none
 
+	hierarchy Location
+		lineageTag: 7c1823f7-49fe-57af-bdc0-6ab6a63fdc3d
+
+		level Region
+			lineageTag: 769cf476-baea-526b-8109-b6b0a0446a52
+			column: region
+
+		level State
+			lineageTag: c4fde125-3fd2-5abb-936c-b59e1772c269
+			column: state
+
+		level Warehouse
+			lineageTag: 144e6bb0-ff3c-507c-8359-408472a9ef31
+			column: 'Short Name'
+
 	partition dim_warehouse = m
 		mode: import
 		source =

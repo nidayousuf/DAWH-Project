@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "efd2d45e06f039ad0f27",
   "position": {
-    "x": 1650,
-    "y": 20,
+    "x": 1238.3756085790124,
+    "y": 66.279257923947142,
     "z": 2400,
-    "width": 176,
-    "height": 76,
+    "height": 75.000212913940175,
+    "width": 287.79151466977044,
     "tabOrder": 2400
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Expired Qty"
+                  "Property": "Projected Expiry Value $"
                 }
               },
-              "queryRef": "_Measures.Expired Qty",
-              "nativeQueryRef": "Expired Qty"
+              "queryRef": "_Measures.Projected Expiry Value $",
+              "nativeQueryRef": "Projected Expiry Value $"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "20D"
+                  "Value": "26D"
                 }
               }
             },
@@ -86,7 +86,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Expired Qty"
+            "metadata": "_Measures.Projected Expiry Value $"
           }
         }
       ],
@@ -103,7 +103,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Expired Packs'"
+                  "Value": "'Projected loss'"
                 }
               }
             },
@@ -125,9 +125,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 8,
-                      "Percent": 0
+                    "Literal": {
+                      "Value": "'#BFBFBF'"
                     }
                   }
                 }

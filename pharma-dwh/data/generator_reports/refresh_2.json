@@ -1,0 +1,86 @@
+{
+  "refresh": 2,
+  "label": "refresh_2",
+  "period": "2026-04_to_2026-06",
+  "generated_at": "2026-12-04T06:43:38.392567+00:00",
+  "files": {
+    "master": {
+      "file": "01_master_data__refresh_2__2026-04_to_2026-06.csv",
+      "rows": 63,
+      "columns": 34,
+      "size_mb": 0.02
+    },
+    "manufacturing": {
+      "file": "02_manufacturing_data__refresh_2__2026-04_to_2026-06.csv",
+      "rows": 34,
+      "columns": 39,
+      "size_mb": 0.01,
+      "min_date": "2026-04-01",
+      "max_date": "2026-06-20"
+    },
+    "delivery": {
+      "file": "03_manufacturer_delivery_data__refresh_2__2026-04_to_2026-06.csv",
+      "rows": 59,
+      "columns": 42,
+      "size_mb": 0.02,
+      "min_date": "2026-04-30",
+      "max_date": "2026-07-29"
+    },
+    "warehouse": {
+      "file": "04_warehouse_data__refresh_2__2026-04_to_2026-06.csv",
+      "rows": 13424,
+      "columns": 41,
+      "size_mb": 4.01,
+      "min_date": "2026-04-01",
+      "max_date": "2026-06-30"
+    },
+    "sales": {
+      "file": "05_pharmacy_sales_data__refresh_2__2026-04_to_2026-06.csv",
+      "rows": 21113,
+      "columns": 45,
+      "size_mb": 9.2,
+      "min_date": "2026-04-01",
+      "max_date": "2026-06-30",
+      "net_sales_usd": 235372.54,
+      "qty_sold": 25012
+    },
+    "demand": {
+      "file": "06_hospital_demand_data__refresh_2__2026-04_to_2026-06.csv",
+      "rows": 2268,
+      "columns": 41,
+      "size_mb": 0.73,
+      "min_date": "2026-04-01",
+      "max_date": "2026-06-01"
+    },
+    "iot": {
+      "file": "07_iot_streaming_data__refresh_2__2026-04_to_2026-06.csv",
+      "rows": 22251,
+      "columns": 30,
+      "size_mb": 5.69,
+      "min_date": "2026-04-01",
+      "max_date": "2026-06-30"
+    }
+  },
+  "sales_defects_injected": {
+    "neg_qty": 9,
+    "null_sku": 9,
+    "bad_date": 8,
+    "zero_price": 8,
+    "dup_id": 8
+  },
+  "iot_defects_injected": 44,
+  "scd_changes": [
+    {
+      "medicines": [
+        "MED055"
+      ],
+      "change": "Paracetamol pack size 20 -> 24 with +20% price (Pack.Size, SCD Type 2)"
+    }
+  ],
+  "assumptions": {
+    "growth_factor": 1.091,
+    "noise_pct": 3.0,
+    "corrupt_rate_pct": 0.2,
+    "seasonal_base_year": 2025
+  }
+}

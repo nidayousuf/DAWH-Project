@@ -89,6 +89,21 @@ table dim_date
 		lineageTag: a5f46d94-053a-5cf6-9647-e94226ca0d3d
 		summarizeBy: none
 
+	hierarchy Calendar
+		lineageTag: 0d870b3c-8068-5fb5-9b01-ed5689d5f8e5
+
+		level Year
+			lineageTag: 10d2a9e8-dc3c-517a-b783-f7d5df0744d2
+			column: year
+
+		level Quarter
+			lineageTag: 9a954321-45a3-58d2-a9b8-e6b7446dec96
+			column: 'Year Qtr'
+
+		level Month
+			lineageTag: 53884290-4d48-5744-a655-b3ce99cb7627
+			column: month_start_date
+
 	partition dim_date = m
 		mode: import
 		source =
