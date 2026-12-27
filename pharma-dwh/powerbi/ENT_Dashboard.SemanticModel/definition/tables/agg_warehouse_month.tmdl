@@ -1,0 +1,169 @@
+table agg_warehouse_month
+	lineageTag: 3bb461cd-a089-52dd-8e71-b5f359e9fc6c
+
+	column month_start_date
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: a46c4242-9397-5007-8c9b-7121931ef02d
+		summarizeBy: none
+		sourceColumn: month_start_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column warehouse_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fe0bfc6-0f3a-5aad-b420-4e29e2bacc17
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+		annotation SummarizationSetBy = User
+
+	column qty_closing
+		dataType: int64
+		formatString: #,0
+		lineageTag: 70b5cfce-b403-5a2f-b0ed-d298d73bf731
+		summarizeBy: none
+		sourceColumn: qty_closing
+
+		annotation SummarizationSetBy = User
+
+	column stock_value_usd
+		dataType: double
+		formatString: \$#,0
+		lineageTag: bd5669b6-7de9-5321-b3bb-8751a5c0af87
+		summarizeBy: none
+		sourceColumn: stock_value_usd
+
+		annotation SummarizationSetBy = User
+
+	column understocked_pairs
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0b1ee68a-f32a-5642-9f33-3273a4f82d58
+		summarizeBy: none
+		sourceColumn: understocked_pairs
+
+		annotation SummarizationSetBy = User
+
+	column overstock_pairs
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1aa2bb90-b71d-509a-8964-2e42a30a5360
+		summarizeBy: none
+		sourceColumn: overstock_pairs
+
+		annotation SummarizationSetBy = User
+
+	column expiry_value_at_risk_usd
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 812eaf34-4f7f-57bc-b4ea-a0b6409c0f8b
+		summarizeBy: none
+		sourceColumn: expiry_value_at_risk_usd
+
+		annotation SummarizationSetBy = User
+
+	column delivery_lines
+		dataType: int64
+		formatString: #,0
+		lineageTag: a7e58f57-eebc-5c59-869a-19f7fdb047d8
+		summarizeBy: none
+		sourceColumn: delivery_lines
+
+		annotation SummarizationSetBy = User
+
+	column otif_lines
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2b31a961-e6e7-54b2-bfed-cc908d947e4d
+		summarizeBy: none
+		sourceColumn: otif_lines
+
+		annotation SummarizationSetBy = User
+
+	column qty_delivered
+		dataType: int64
+		formatString: #,0
+		lineageTag: 22557d5a-9cd5-5d6c-b0d2-fbe12e99bc7c
+		summarizeBy: none
+		sourceColumn: qty_delivered
+
+		annotation SummarizationSetBy = User
+
+	column hours_out_of_range
+		dataType: double
+		formatString: #,0
+		lineageTag: babc7cd0-d63d-5583-9efa-81c74176462a
+		summarizeBy: none
+		sourceColumn: hours_out_of_range
+
+		annotation SummarizationSetBy = User
+
+	column hours_monitored
+		dataType: double
+		formatString: #,0
+		lineageTag: 72769ad3-984a-5188-bf63-0fe32d729175
+		summarizeBy: none
+		sourceColumn: hours_monitored
+
+		annotation SummarizationSetBy = User
+
+	column excursion_events
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4104cfd5-46d0-560b-ac2a-bc1efa23a9e0
+		summarizeBy: none
+		sourceColumn: excursion_events
+
+		annotation SummarizationSetBy = User
+
+	column critical_excursions
+		dataType: int64
+		formatString: #,0
+		lineageTag: a9f86a5d-d689-522a-8864-8dc1459e1220
+		summarizeBy: none
+		sourceColumn: critical_excursions
+
+		annotation SummarizationSetBy = User
+
+	column lots_received
+		dataType: int64
+		formatString: #,0
+		lineageTag: db8d29d0-c3c0-5e8c-8c14-7edb1fb80728
+		summarizeBy: none
+		sourceColumn: lots_received
+
+		annotation SummarizationSetBy = User
+
+	column lots_over_budget
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3e5efc19-8465-5fde-9623-4586ce58668a
+		summarizeBy: none
+		sourceColumn: lots_over_budget
+
+		annotation SummarizationSetBy = User
+
+	column value_under_review_usd
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 5427b5c3-390a-56ee-9206-29731b8ab92d
+		summarizeBy: none
+		sourceColumn: value_under_review_usd
+
+		annotation SummarizationSetBy = User
+
+	partition agg_warehouse_month = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    ent_agg_warehouse_month = Source{[Schema="ent",Item="agg_warehouse_month"]}[Data]
+				in
+				    ent_agg_warehouse_month
+
+	annotation PBI_ResultType = Table
+

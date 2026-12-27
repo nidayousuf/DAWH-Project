@@ -1,0 +1,98 @@
+@navy: #1F3864;
+@blue: #2F5597;
+@accent: #C0310F;
+@bg: #F3F6FA;
+@line: #D5DDEA;
+@ink: #1E1E1E;
+@muted: #5E6B7D;
+
+.sa-root {
+    position: absolute; inset: 0; font-family: "Segoe UI", wf_segoe-ui_normal, Tahoma, Arial, sans-serif; color: @ink;
+    background: transparent;
+}
+.sa-panel {
+    position: absolute; inset: 0; display: none; flex-direction: column;
+    background: @bg; border: 1px solid @line; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 28px rgba(15, 30, 60, .28);
+}
+.sa-root.is-open .sa-panel { display: flex; animation: sa-pop .18s ease-out; }
+.sa-root.is-compact.is-open .sa-panel { bottom: 0; }
+@keyframes sa-pop { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+.sa-launcher {
+    position: absolute; right: 6px; bottom: 6px; display: none; align-items: center; gap: 8px;
+    background: @accent; color: #fff; border: 0; border-radius: 26px; padding: 9px 18px 9px 9px; cursor: pointer;
+    font-family: inherit; font-size: 15px; font-weight: 600; box-shadow: 0 4px 14px rgba(192, 49, 15, .45);
+}
+.sa-launcher:hover { background: #A02A0D; }
+.sa-launcher-icon {
+    width: 28px; height: 28px; border-radius: 50%; background: #fff; color: @accent; display: flex;
+    align-items: center; justify-content: center; font-weight: 800; font-size: 16px;
+}
+.sa-root.is-compact:not(.is-open) .sa-launcher { display: flex; }
+.sa-close {
+    display: none; background: transparent; color: #fff; border: 0; font-size: 22px; line-height: 1; cursor: pointer; padding: 0 4px; font-family: inherit;
+}
+.sa-root.is-compact .sa-close { display: block; }
+.ai-on .sa-status::before { background: #00B7C3; }
+.sa-head {
+    display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: @navy; color: #fff; flex: 0 0 auto;
+}
+.sa-avatar {
+    width: 36px; height: 36px; border-radius: 50%; background: @accent; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex: 0 0 auto;
+}
+.sa-titles { flex: 1; min-width: 0; }
+.sa-title { font-size: 15px; font-weight: 600; }
+.sa-status { font-size: 11.5px; color: #C9D5EA; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sa-status::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #7FBA00; margin-right: 6px; vertical-align: 1px; }
+.sa-clear {
+    background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .5); border-radius: 14px;
+    padding: 4px 11px; font-size: 12px; cursor: pointer; font-family: inherit;
+}
+.sa-clear:hover { background: rgba(255, 255, 255, .15); }
+
+.sa-log { flex: 1 1 auto; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.sa-row { display: flex; }
+.sa-me { justify-content: flex-end; }
+.sa-bubble {
+    max-width: 88%; padding: 9px 13px; border-radius: 14px; font-size: 13.5px; line-height: 1.45; word-wrap: break-word;
+}
+.sa-me .sa-bubble { background: @blue; color: #fff; border-bottom-right-radius: 4px; }
+.sa-bot .sa-bubble { background: #fff; border: 1px solid @line; border-bottom-left-radius: 4px; width: 88%; }
+.sa-note { margin-top: 7px; font-size: 11px; color: @muted; }
+
+.sa-typing { width: auto !important; display: flex; gap: 4px; padding: 12px 14px; }
+.sa-typing span { width: 7px; height: 7px; border-radius: 50%; background: #9AA8BD; animation: sa-blink 1s infinite ease-in-out; }
+.sa-typing span:nth-child(2) { animation-delay: .15s; }
+.sa-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes sa-blink { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+
+.sa-bars { margin-top: 9px; }
+.sa-barline { display: grid; grid-template-columns: minmax(60px, 38%) 1fr auto; gap: 8px; align-items: center; font-size: 12px; margin: 3px 0; }
+.sa-barlab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sa-track { background: #E8EDF5; border-radius: 4px; height: 12px; display: block; }
+.sa-fill { background: @blue; border-radius: 4px; height: 12px; display: block; }
+.sa-barval { color: @muted; font-variant-numeric: tabular-nums; }
+
+.sa-details { margin-top: 8px; font-size: 12px; }
+.sa-details summary { color: @blue; cursor: pointer; }
+.sa-table { border-collapse: collapse; width: 100%; margin-top: 6px; font-size: 12px; }
+.sa-table th { background: @navy; color: #fff; text-align: left; padding: 4px 7px; font-weight: 600; }
+.sa-table td { border-bottom: 1px solid #E6EBF2; padding: 3px 7px; }
+.sa-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.sa-chips { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 2px; }
+.sa-chip {
+    border: 1px solid @blue; color: @blue; background: #fff; border-radius: 16px; padding: 5px 11px;
+    font-size: 12px; cursor: pointer; font-family: inherit;
+}
+.sa-chip:hover { background: @blue; color: #fff; }
+
+.sa-bar { display: flex; gap: 8px; padding: 10px 12px; background: #fff; border-top: 1px solid @line; flex: 0 0 auto; margin: 0; }
+.sa-input {
+    flex: 1; min-width: 0; font-size: 13.5px; padding: 9px 12px; border: 1px solid @line; border-radius: 20px; outline: none; font-family: inherit;
+}
+.sa-input:focus { border-color: @blue; }
+.sa-send {
+    background: @accent; color: #fff; border: 0; border-radius: 20px; padding: 0 18px; font-size: 13.5px; font-weight: 600; cursor: pointer; font-family: inherit;
+}
+.sa-send:hover { background: #A02A0D; }

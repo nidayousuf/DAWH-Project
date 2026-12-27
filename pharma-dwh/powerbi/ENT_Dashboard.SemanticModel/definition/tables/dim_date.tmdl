@@ -1,0 +1,77 @@
+table dim_date
+	lineageTag: 483bc9e9-f56b-5feb-a3eb-2fa977692059
+
+	column month_start_date
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 1e92c784-ea94-582b-9419-9532bf7e2088
+		summarizeBy: none
+		sourceColumn: month_start_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d561088-49f8-5a80-81d5-4936007fcdda
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column quarter
+		dataType: string
+		lineageTag: a185c087-093b-514f-825e-7bc72962270b
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = User
+
+	column month_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 687a9801-004c-564b-ad4e-04b169df0763
+		summarizeBy: none
+		sourceColumn: month_no
+
+		annotation SummarizationSetBy = User
+
+	column month_name
+		dataType: string
+		lineageTag: 7b5e1947-96f1-5538-a40c-5557f711968f
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_no
+
+		annotation SummarizationSetBy = User
+
+	column year_month
+		dataType: string
+		lineageTag: f7e2a5a6-3e99-5bf0-ad1b-fcd358b03dca
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = User
+
+	column month_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fbd6fd3-fd2a-5989-b8fa-923aa768665c
+		summarizeBy: none
+		sourceColumn: month_key
+
+		annotation SummarizationSetBy = User
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    ent_dim_month = Source{[Schema="ent",Item="dim_month"]}[Data]
+				in
+				    ent_dim_month
+
+	annotation PBI_ResultType = Table
+

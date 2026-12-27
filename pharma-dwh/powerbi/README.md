@@ -60,3 +60,41 @@ that changes after every Airflow refresh.
 - `SDI_Dashboard.Report/` – report pages, visuals and custom theme (PBIR format)
 - `SDI_Dashboard.SemanticModel/` – tables, relationships, measures
 - `measures.dax` – all DAX measures and calculated columns
+
+
+---
+
+# Power BI – Traceability & Cold Chain Dashboard (Phase 3)
+
+**`TRC_Dashboard.pbip`** uses the same theme, page size, header, KPI tiles with sparklines, summary line and filter pane
+as `INV_Dashboard.pbip`. It reads the `trc` schema (plus the conformed `inv` / `sdi` dimensions) in Postgres.
+
+1. Load data with Airflow: `trc_00_master_pipeline` with `{"refresh": 0}`, then `1`, then `2`.
+2. Open `TRC_Dashboard.pbip` → **Home → Refresh** (PostgreSQL `localhost:5434`, database `pharma_dwh`, `postgres`/`postgres`, Import).
+
+| Page | Question answered | Key visuals |
+|---|---|---|
+| **Cold chain excursions** | Where and when do temperature / humidity / shock breaches happen, and how much stock is exposed? | Heatmap location × quarter (hours out of range), hour-of-day heatmap, excursion trend, excursion type × severity, sensors with most critical alerts |
+| **Carrier OTIF and freight** | Which carrier delivers on time and in full at the lowest cost, and who causes shocks? | OTIF vs freight per pack scatter, OTIF by vehicle type, OTIF by quarter per carrier, carrier scorecard, shocks per carrier, freight treemap |
+| **Batch traceability** | Which lots went over the 24-hour excursion budget and what route did they take? | Decomposition of over-budget lots, integrity by warehouse, budget gauge (95% target), end-to-end lot table, over-budget trend |
+
+Model: `agg_thermal_daily`, `agg_thermal_hourly`, `fact_excursion_event`, `fact_shipment_coldchain`, `fact_batch_trace`
+with `dim_device`, `dim_vehicle`, `dim_hour` and the conformed `dim_date`, `dim_medicine`, `dim_warehouse`,
+`dim_storage_zone`, `dim_carrier`, `dim_batch`, `dim_plant`. All measures are in `trc_measures.dax`.
+
+
+---
+
+# Power BI – 360-Degree Inventory Intelligence (Phase 4)
+
+**`ENT_Dashboard.pbip`** (same theme and layout as INV / TRC) reads the enterprise layer `ent` built by
+`ent_01_enterprise_layer`: `agg_medicine_month` (sales + hospital demand + releases + deliveries + month-end stock +
+cold-chain lots per medicine and month) and `agg_warehouse_month` (stock value, inbound OTIF, storage excursions per warehouse
+and month), with `dim_date` (months), `dim_medicine` (one row per medicine), `dim_warehouse` and `mart_freshness`.
+
+| Page | Question answered |
+|---|---|
+| **360 overview** | Is supply keeping up with demand, where do demand, stock and cold-chain risk meet, which medicines to act on first |
+| **Warehouse 360** | Which warehouses combine stock risk with storage risk, inbound OTIF, lots over budget, is every mart up to date |
+
+Stock and expiry measures are month-end levels (one month = that month, a range = its latest month). All measures: `ent_measures.dax`.

@@ -1,0 +1,136 @@
+// Measures of TRC_Dashboard (table _Measures) - Phase 3 Traceability & Cold Chain mart
+
+Latest Date Key =
+    CALCULATE ( MAX ( agg_thermal_daily[date_key] ), REMOVEFILTERS () )
+
+Data Through =
+    VAR k = [Latest Date Key] RETURN DATE ( INT ( k / 10000 ), MOD ( INT ( k / 100 ), 100 ), MOD ( k, 100 ) )
+
+Days With Data =
+    COUNTROWS ( agg_thermal_daily )
+
+Excursion Minutes =
+    SUM ( agg_thermal_daily[excursion_minutes] )
+
+Monitored Minutes =
+    SUM ( agg_thermal_daily[exposure_minutes] )
+
+Hours Out of Range =
+    DIVIDE ( [Excursion Minutes], 60 )
+
+Time in Range % =
+    IF ( [Monitored Minutes] > 0, 1 - DIVIDE ( [Excursion Minutes], [Monitored Minutes] ) )
+
+Excursion Readings =
+    SUM ( agg_thermal_daily[excursion_readings] )
+
+Sensor Readings =
+    SUM ( agg_thermal_daily[readings] )
+
+MKT C =
+    VAR k = 10000 VAR a = AVERAGEX ( agg_thermal_daily, EXP ( - k / ( agg_thermal_daily[mkt_c] + 273.15 ) ) ) RETURN IF ( a > 0, k / - LN ( a ) - 273.15 )
+
+Hours Out of Range (hourly) =
+    DIVIDE ( SUM ( agg_thermal_hourly[excursion_minutes] ), 60 )
+
+Excursion Events =
+    COUNTROWS ( fact_excursion_event )
+
+Critical Excursions =
+    CALCULATE ( COUNTROWS ( fact_excursion_event ), fact_excursion_event[severity] = "Critical" )
+
+Open Alerts =
+    CALCULATE ( COUNTROWS ( fact_excursion_event ), fact_excursion_event[alert_status] = "Open" )
+
+Peak Value at Risk $ =
+    MAX ( fact_excursion_event[value_at_risk_usd] )
+
+Excursion Duration Hours =
+    DIVIDE ( SUM ( fact_excursion_event[duration_minutes] ), 60 )
+
+Max Deviation C =
+    MAX ( fact_excursion_event[max_deviation_c] )
+
+Delivery Lines =
+    COUNTROWS ( fact_shipment_coldchain )
+
+OTIF % =
+    AVERAGE ( fact_shipment_coldchain[is_otif] )
+
+On-Time % =
+    AVERAGE ( fact_shipment_coldchain[is_ontime] )
+
+In-Full % =
+    AVERAGE ( fact_shipment_coldchain[is_infull] )
+
+Freight Cost $ =
+    SUM ( fact_shipment_coldchain[freight_cost_usd] )
+
+Freight per Pack $ =
+    DIVIDE ( [Freight Cost $], SUM ( fact_shipment_coldchain[qty_shipped] ) )
+
+Freight per Mile $ =
+    DIVIDE ( [Freight Cost $], SUM ( fact_shipment_coldchain[distance_miles] ) )
+
+Shock Readings =
+    SUM ( fact_shipment_coldchain[shock_breach_readings] )
+
+Lines with Shock =
+    CALCULATE ( COUNTROWS ( fact_shipment_coldchain ), fact_shipment_coldchain[shock_breach_readings] > 0 )
+
+Damaged Packs =
+    SUM ( fact_shipment_coldchain[qty_damaged] )
+
+Avg Transit Hours =
+    AVERAGE ( fact_shipment_coldchain[transit_hours] )
+
+Compliance Gaps =
+    CALCULATE ( COUNTROWS ( fact_shipment_coldchain ), fact_shipment_coldchain[compliance_gap] = "Y" )
+
+Lots Traced =
+    COUNTROWS ( fact_batch_trace )
+
+Lots Intact =
+    CALCULATE ( COUNTROWS ( fact_batch_trace ), fact_batch_trace[integrity_status] = "Intact" )
+
+Lots Over Budget =
+    CALCULATE ( COUNTROWS ( fact_batch_trace ), fact_batch_trace[integrity_status] = "Excursion budget exceeded" )
+
+Lots Within Budget % =
+    DIVIDE ( [Lots Traced] - [Lots Over Budget], [Lots Traced] )
+
+Quality Review Lots =
+    CALCULATE ( COUNTROWS ( fact_batch_trace ), fact_batch_trace[quality_action] = "Quality review needed" )
+
+Value Under Review $ =
+    CALCULATE ( SUM ( fact_batch_trace[value_on_hand_usd] ), fact_batch_trace[quality_action] = "Quality review needed" )
+
+Lot Hours Out of Range =
+    DIVIDE ( SUM ( fact_batch_trace[excursion_minutes] ), 60 )
+
+Budget Target % =
+    0.95
+
+Gauge Max =
+    1
+
+Medicine =
+    IF ( HASONEVALUE ( fact_batch_trace[warehouse_lot_id] ), MAXX ( fact_batch_trace, RELATED ( dim_medicine[med_name] ) ) )
+
+Route =
+    IF ( HASONEVALUE ( fact_batch_trace[warehouse_lot_id] ), MAXX ( fact_batch_trace, RELATED ( dim_plant[plant_name] ) & "  >  " & RELATED ( dim_carrier[carrier_name] ) & "  >  " & RELATED ( dim_warehouse[warehouse_id] ) & " " & fact_batch_trace[area_type] ) )
+
+Days Stored =
+    AVERAGE ( fact_batch_trace[days_stored] )
+
+Quality Action =
+    SELECTEDVALUE ( fact_batch_trace[quality_action] )
+
+Summary Excursions =
+    "Warehouse areas and vehicles stayed in range " & FORMAT ( [Time in Range %], "0.00%" ) & " of the time. " & FORMAT ( [Excursion Events] + 0, "#,0" ) & " excursions (" & FORMAT ( [Critical Excursions] + 0, "#,0" ) & " critical) added up to " & FORMAT ( [Hours Out of Range], "#,0" ) & " hours out of range; " & FORMAT ( [Open Alerts] + 0, "#,0" ) & " alerts are still open. Data through " & FORMAT ( [Data Through], "dd-mmm-yyyy" ) & "."
+
+Summary Carriers =
+    FORMAT ( [Delivery Lines], "#,0" ) & " shipment lines were delivered " & FORMAT ( [OTIF %], "0.0%" ) & " on time and in full, at " & FORMAT ( [Freight per Pack $], "$0.000" ) & " freight per pack. " & FORMAT ( [Lines with Shock] + 0, "#,0" ) & " lines took a shock above 2.5 G in transit; " & FORMAT ( [Compliance Gaps] + 0, "#,0" ) & " logger excursions were not reported by the carrier."
+
+Summary Trace =
+    FORMAT ( [Lots Traced], "#,0" ) & " warehouse lots are traced from plant to storage zone. " & FORMAT ( [Lots Within Budget %], "0.0%" ) & " stayed inside the 24-hour excursion budget; " & FORMAT ( [Quality Review Lots] + 0, "#,0" ) & " lots worth " & FORMAT ( [Value Under Review $] + 0, "$#,0" ) & " on hand need a quality review before release."

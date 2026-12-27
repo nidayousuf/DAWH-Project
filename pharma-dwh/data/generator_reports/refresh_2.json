@@ -2,7 +2,7 @@
   "refresh": 2,
   "label": "refresh_2",
   "period": "2026-04_to_2026-06",
-  "generated_at": "2026-12-04T06:43:38.392567+00:00",
+  "generated_at": "2026-12-25T21:36:56.681856+00:00",
   "files": {
     "master": {
       "file": "01_master_data__refresh_2__2026-04_to_2026-06.csv",

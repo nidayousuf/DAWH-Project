@@ -1,0 +1,16 @@
+relationship 7695d4c4-4c4a-5d5e-8264-8644b9227755
+	fromColumn: agg_medicine_month.month_start_date
+	toColumn: dim_date.month_start_date
+
+relationship 626c7519-4594-56e6-bc16-b73810216962
+	fromColumn: agg_medicine_month.med_id
+	toColumn: dim_medicine.med_id
+
+relationship 29267eaa-1edf-5213-96d0-f888af016cc7
+	fromColumn: agg_warehouse_month.month_start_date
+	toColumn: dim_date.month_start_date
+
+relationship a20b09f2-e69d-5b0f-8ea2-dfa645bfd012
+	fromColumn: agg_warehouse_month.warehouse_key
+	toColumn: dim_warehouse.warehouse_key
+

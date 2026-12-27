@@ -1,0 +1,239 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "askchat8626692b71726",
+  "position": {
+    "x": 1548,
+    "y": 556,
+    "z": 9000,
+    "height": 504,
+    "width": 352,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "sdiAssistantC0310F2F55974E1F9A31DWH2026A",
+    "query": {
+      "queryState": {
+        "category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_medicine"
+                    }
+                  },
+                  "Property": "med_name"
+                }
+              },
+              "queryRef": "dim_medicine.med_name",
+              "nativeQueryRef": "med_name",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_medicine"
+                    }
+                  },
+                  "Property": "med_class"
+                }
+              },
+              "queryRef": "dim_medicine.med_class",
+              "nativeQueryRef": "med_class",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_medicine"
+                    }
+                  },
+                  "Property": "disease_cat"
+                }
+              },
+              "queryRef": "dim_medicine.disease_cat",
+              "nativeQueryRef": "disease_cat",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
+                  "Property": "month_start_date"
+                }
+              },
+              "queryRef": "dim_date.month_start_date",
+              "nativeQueryRef": "month_start_date",
+              "active": true
+            }
+          ]
+        },
+        "measure": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Sales $"
+                }
+              },
+              "queryRef": "_Measures.Net Sales $",
+              "nativeQueryRef": "Net Sales $"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Packs Sold"
+                }
+              },
+              "queryRef": "_Measures.Packs Sold",
+              "nativeQueryRef": "Packs Sold"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Hospital Demand"
+                }
+              },
+              "queryRef": "_Measures.Hospital Demand",
+              "nativeQueryRef": "Hospital Demand"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Unfulfilled Packs"
+                }
+              },
+              "queryRef": "_Measures.Unfulfilled Packs",
+              "nativeQueryRef": "Unfulfilled Packs"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Packs Released"
+                }
+              },
+              "queryRef": "_Measures.Packs Released",
+              "nativeQueryRef": "Packs Released"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Packs Delivered"
+                }
+              },
+              "queryRef": "_Measures.Packs Delivered",
+              "nativeQueryRef": "Packs Delivered"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

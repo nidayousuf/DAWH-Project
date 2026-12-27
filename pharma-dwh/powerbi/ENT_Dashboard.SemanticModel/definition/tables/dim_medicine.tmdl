@@ -1,0 +1,71 @@
+table dim_medicine
+	lineageTag: f7d1148b-71a0-539a-9f33-4a481dec7f7c
+
+	column med_id
+		dataType: string
+		lineageTag: ad254a42-8feb-56c1-9c6b-75a46b6090bb
+		summarizeBy: none
+		sourceColumn: med_id
+
+		annotation SummarizationSetBy = User
+
+	column med_name
+		dataType: string
+		lineageTag: 593bf8a5-2255-5d6a-932c-5e2ad661d3e1
+		summarizeBy: none
+		sourceColumn: med_name
+
+		annotation SummarizationSetBy = User
+
+	column med_class
+		dataType: string
+		lineageTag: 304f8958-bb75-569a-aa6a-175c34dd795e
+		summarizeBy: none
+		sourceColumn: med_class
+
+		annotation SummarizationSetBy = User
+
+	column disease_cat
+		dataType: string
+		lineageTag: c7d94f62-3f70-54d7-987f-f56ca2fb8010
+		summarizeBy: none
+		sourceColumn: disease_cat
+
+		annotation SummarizationSetBy = User
+
+	column cold_chain
+		dataType: string
+		lineageTag: ba77bd96-acae-5d76-9371-9da890614b2e
+		summarizeBy: none
+		sourceColumn: cold_chain
+
+		annotation SummarizationSetBy = User
+
+	column presc_class
+		dataType: string
+		lineageTag: 4e96d4c3-1191-51c8-862b-27f5c34fb65d
+		summarizeBy: none
+		sourceColumn: presc_class
+
+		annotation SummarizationSetBy = User
+
+	column unit_mfgcost_usd
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 2f64e87e-1905-5704-a47b-c74837f7fd8b
+		summarizeBy: none
+		sourceColumn: unit_mfgcost_usd
+
+		annotation SummarizationSetBy = User
+
+	partition dim_medicine = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    ent_dim_medicine = Source{[Schema="ent",Item="dim_medicine"]}[Data]
+				in
+				    ent_dim_medicine
+
+	annotation PBI_ResultType = Table
+

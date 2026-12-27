@@ -15,6 +15,7 @@ from typing import Any
 
 import pandas as pd
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
 from common import config, db
@@ -121,3 +122,44 @@ def batch_metrics():
                        ORDER BY batch_id DESC LIMIT 50""")
         cols = [d[0] for d in cur.description]
         return [dict(zip(cols, r)) for r in cur.fetchall()]
+
+
+
+# ------------------------------------------------------------------ Pharma DWH Assistant (chatbot over the SDI mart)
+class AskRequest(BaseModel):
+    question: str
+
+
+@app.get("/assistant", response_class=HTMLResponse)
+def assistant_page():
+    from ingestion.assistant import ensure_log
+    ensure_log()
+    return (Path(__file__).parent / "assistant.html").read_text(encoding="utf-8")
+
+
+@app.post("/assistant/ask")
+def assistant_ask(req: AskRequest):
+    """Rules first (fast, exact); questions the rules do not understand go to the AI model if one is set up."""
+    from ingestion import assistant_ai
+    from ingestion.assistant import answer
+    out = answer(req.question)
+    understood = bool(out.get("rows")) and "examples" not in out
+    if not understood:
+        ai = assistant_ai.ask(req.question)
+        if ai and "error" not in ai:
+            return ai
+        if ai and "error" in ai:
+            out["ai_error"] = ai["error"]
+    out.setdefault("source", "rules")
+    return out
+
+
+@app.get("/assistant/status")
+def assistant_status():
+    from ingestion import assistant_ai
+    return assistant_ai.status()
+
+
+# the Power BI visual runs in a sandboxed page, so it needs CORS to call /assistant/*
+from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"], allow_headers=["*"])

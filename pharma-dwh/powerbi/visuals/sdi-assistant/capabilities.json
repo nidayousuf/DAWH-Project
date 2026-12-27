@@ -1,0 +1,52 @@
+{
+    "dataRoles": [
+        {
+            "displayName": "Fields to ask about (medicine, class, region, channel, month)",
+            "name": "category",
+            "kind": "Grouping"
+        },
+        {
+            "displayName": "Numbers (net sales, packs sold, margin...)",
+            "name": "measure",
+            "kind": "Measure"
+        }
+    ],
+    "dataViewMappings": [
+        {
+            "table": {
+                "rows": {
+                    "select": [
+                        {
+                            "for": {
+                                "in": "category"
+                            }
+                        },
+                        {
+                            "for": {
+                                "in": "measure"
+                            }
+                        }
+                    ],
+                    "dataReductionAlgorithm": {
+                        "window": {
+                            "count": 30000
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "supportsKeyboardFocus": true,
+    "supportsLandingPage": true,
+    "suppressDefaultTitle": true,
+    "privileges": [
+        {
+            "name": "WebAccess",
+            "essential": false,
+            "parameters": [
+                "http://localhost:8010",
+                "http://127.0.0.1:8010"
+            ]
+        }
+    ]
+}

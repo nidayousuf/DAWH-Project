@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "ENT_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bf9afa40-c14b-5f9c-8acb-f31c7a60d9ac"
+  }
+}

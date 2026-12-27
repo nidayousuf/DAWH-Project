@@ -16,15 +16,15 @@ table _Measures
 		lineageTag: 413514cb-db61-4993-974f-4bf2cff3e0f3
 
 	measure 'Packs Sold' = SUM ( fact_sales[qty_sold] )
-		formatString: 0
+		formatString: #,0
 		lineageTag: ed2abe2f-56cd-45b4-9329-7a306ef6dec4
 
 	measure Transactions = COUNTROWS ( fact_sales )
-		formatString: 0
+		formatString: #,0
 		lineageTag: 97efcc5f-7df7-45f9-bca1-40b26d116235
 
 	measure 'Avg Ticket' = DIVIDE ( [Net Sales], [Transactions] )
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$#,0.00
 		lineageTag: db7fb38f-ee09-4d6d-a559-6a4f5f943a38
 
 	measure 'Return Rate %' = DIVIDE ( SUM ( fact_sales[qty_returned] ), [Packs Sold] )
@@ -84,7 +84,7 @@ table _Measures
 		lineageTag: 97ddd203-871a-414a-b45e-79a8a4df48f3
 
 	measure 'Unfulfilled Packs' = SUM ( fact_demand[qty_unfulfilled] )
-		formatString: 0
+		formatString: #,0
 		lineageTag: 9a57371b-aed6-403b-b525-188b9fc092a8
 
 	measure 'Unfulfilled Value $' = SUM ( fact_demand[unfulfilled_value_usd] )
@@ -94,7 +94,7 @@ table _Measures
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	measure 'Stockout Days' = SUM ( fact_demand[stockout_days] )
-		formatString: 0
+		formatString: #,0
 		lineageTag: cedd56c3-c668-4c4b-9051-ad0d109e5578
 
 	measure 'Wastage %' = DIVIDE ( SUM ( fact_demand[qty_wasted] ), SUM ( fact_demand[qty_received] ) )
@@ -140,12 +140,11 @@ table _Measures
 		lineageTag: 9d62f674-90de-4139-9eac-787475c430cd
 
 	measure 'Velocity Packs' = SUM ( agg_medicine_velocity[qty_sold] )
+		formatString: #,0
 		lineageTag: 256714c5-9066-454c-a8d2-264df8a72198
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
 	measure 'Velocity Sales' = SUM ( agg_medicine_velocity[net_sales_usd] )
-		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		formatString: \$#,0
 		lineageTag: b98a83a0-fd14-46ac-a79d-497990bba60a
 
 	measure 'Velocity Qtr' = MAX ( agg_medicine_velocity[year_quarter] )
@@ -175,6 +174,46 @@ table _Measures
 			    CALCULATE ( [Velocity Packs], agg_medicine_velocity[year_quarter] = q, REMOVEFILTERS ( agg_medicine_velocity[velocity_class] ) ) )
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 4a3671df-34e1-43b2-b0a6-ca0728cf7bb1
+
+	measure 'Days With Data' = COUNTROWS ( fact_sales ) + COUNTROWS ( fact_demand )
+		formatString: #,0
+		lineageTag: e17343bf-434d-5b8f-b904-9868b3e149f7
+
+	measure 'Fill Target %' = 0.95
+		formatString: 0%
+		lineageTag: dea5f28b-ebdc-54cd-b814-f424a68da3d1
+
+	measure 'Gauge Max' = 1
+		formatString: 0%
+		lineageTag: 65ab2755-9297-5b1b-b7d0-1fc0a6349eac
+
+	measure 'Medicines Sold' = DISTINCTCOUNT ( fact_sales[med_key] )
+		formatString: #,0
+		lineageTag: 6453362f-84c1-5284-ac76-4a91530ee040
+
+	measure Hospitals = DISTINCTCOUNT ( fact_demand[hosp_key] )
+		formatString: #,0
+		lineageTag: b7859f5f-d4af-598a-8569-a5e6e17761ee
+
+	measure 'Medicines Tracked' = DISTINCTCOUNT ( agg_medicine_velocity[med_id] )
+		formatString: #,0
+		lineageTag: 2357ecf8-aaf4-55a5-a730-0771e372d3aa
+
+	measure 'Summary Overview' = "Net sales are " & FORMAT ( [Net Sales], "$#,0" ) & " from " & FORMAT ( [Packs Sold], "#,0" ) & " packs at a " & FORMAT ( [Gross Margin %], "0.0%" ) & " gross margin. The latest quarter sold " & FORMAT ( [Latest Qtr Sales], "$#,0" ) & " (" & FORMAT ( [Latest Qtr YoY %], "+0.0%;-0.0%" ) & " vs the same quarter last year). Data through " & FORMAT ( [Data Through], "dd-mmm-yyyy" ) & "."
+		formatString: @
+		lineageTag: da448776-532e-55bf-a3a6-7115803f70be
+
+	measure 'Summary Demand' = "Hospitals received " & FORMAT ( [Fill Rate %], "0.0%" ) & " of what they asked for (target 95%) and the forecast was " & FORMAT ( [Forecast Accuracy %], "0.0%" ) & " accurate. " & FORMAT ( [Unfulfilled Packs] + 0, "#,0" ) & " packs worth " & FORMAT ( [Unfulfilled Value $] + 0, "$#,0" ) & " were not delivered, with " & FORMAT ( [Stockout Days] + 0, "#,0" ) & " stockout days."
+		formatString: @
+		lineageTag: 49c2fbe9-72b2-5fbb-beee-3c11e2bf8d77
+
+	measure 'Summary Channels' = FORMAT ( [Transactions], "#,0" ) & " sales lines across Retail, Hospital and E-commerce channels. Average ticket " & FORMAT ( [Avg Ticket], "$#,0.00" ) & ", discounts " & FORMAT ( [Discount Rate %], "0.0%" ) & " of gross sales, returns " & FORMAT ( [Return Rate %], "0.0%" ) & " of packs; the latest quarter is " & FORMAT ( [Latest Qtr YoY %], "+0.0%;-0.0%" ) & " vs the same quarter last year."
+		formatString: @
+		lineageTag: 885ef3dc-625c-568f-a71a-0714d1e721df
+
+	measure 'Summary Velocity' = FORMAT ( [Medicines Tracked], "#,0" ) & " medicines ranked by packs sold each quarter. " & FORMAT ( [Fast Movers] + 0, "#,0" ) & " fast movers (top 20%) make " & FORMAT ( [Fast Share %], "0.0%" ) & " of packs; " & FORMAT ( [Slow Movers] + 0, "#,0" ) & " slow movers (bottom 20%) risk expiring on the shelf."
+		formatString: @
+		lineageTag: e92c2e9c-e026-5e5e-a749-433ce904ad92
 
 	partition _Measures = m
 		mode: import

@@ -1,0 +1,136 @@
+table _Measures
+	lineageTag: bbdc5eee-47de-57a8-aa37-207d87610624
+
+	measure 'Days With Data' = COUNTROWS ( agg_medicine_month )
+		formatString: #,0
+		lineageTag: 564a5b11-74bc-5388-819e-980a61233d63
+
+	measure 'Data Through' = CALCULATE ( MIN ( mart_freshness[data_through] ), REMOVEFILTERS () )
+		formatString: dd-mmm-yyyy
+		lineageTag: 56b53602-f9b8-5cb0-92f8-6cb95800f3cb
+
+	measure 'Packs Sold' = SUM ( agg_medicine_month[qty_sold] )
+		formatString: #,0
+		lineageTag: a6455d16-75b5-5903-8eb6-7c567aa6cfac
+
+	measure 'Net Sales $' = SUM ( agg_medicine_month[net_sales_usd] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: f604ff79-c0a0-5c8f-a036-43bf8095cab8
+
+	measure 'Hospital Demand' = SUM ( agg_medicine_month[qty_requested] )
+		formatString: #,0
+		lineageTag: ea91e113-f578-5463-bcf6-bde78e598925
+
+	measure 'Unfulfilled Packs' = SUM ( agg_medicine_month[qty_unfulfilled] )
+		formatString: #,0
+		lineageTag: 908ae6c1-7bd9-5432-a6db-60de7866e5f1
+
+	measure 'Unfulfilled Value $' = SUM ( agg_medicine_month[unfulfilled_value_usd] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: b2915e53-2c29-5f05-96cc-ee50fc5148cb
+
+	measure 'Fill Rate %' = DIVIDE ( SUM ( agg_medicine_month[qty_received] ), [Hospital Demand] )
+		formatString: 0.0%
+		lineageTag: 8375b3ad-0e33-5390-98e6-e53420b510f6
+
+	measure 'Packs Released' = SUM ( agg_medicine_month[qty_released] )
+		formatString: #,0
+		lineageTag: dc4b9aab-a98f-5c7a-b6db-d0592b3f40e3
+
+	measure 'Packs Delivered' = SUM ( agg_medicine_month[qty_delivered] )
+		formatString: #,0
+		lineageTag: cc4cdd31-e3a7-5111-83db-d804b6b858e6
+
+	measure 'Delivery Lines' = SUM ( agg_medicine_month[delivery_lines] )
+		formatString: #,0
+		lineageTag: 6ae5e4e5-1b6c-5e50-957b-c2448cca505c
+
+	measure 'OTIF %' = DIVIDE ( SUM ( agg_medicine_month[otif_lines] ), SUM ( agg_medicine_month[delivery_lines] ) )
+		formatString: 0.0%
+		lineageTag: 8a982e20-807e-5e72-941c-941a9808f5e4
+
+	measure 'Stock Closing Packs' = VAR m = CALCULATE ( MAX ( agg_medicine_month[month_start_date] ), NOT ISBLANK ( agg_medicine_month[qty_closing] ) ) RETURN CALCULATE ( SUM ( agg_medicine_month[qty_closing] ), agg_medicine_month[month_start_date] = m )
+		formatString: #,0
+		lineageTag: 01a4771e-d509-5c84-80fd-a3159d18a946
+
+	measure 'Understocked Pairs' = VAR m = CALCULATE ( MAX ( agg_medicine_month[month_start_date] ), NOT ISBLANK ( agg_medicine_month[qty_closing] ) ) RETURN CALCULATE ( SUM ( agg_medicine_month[stockout_pairs] ) + SUM ( agg_medicine_month[stockout_risk_pairs] ), agg_medicine_month[month_start_date] = m )
+		formatString: #,0
+		lineageTag: 5cd97a2b-976c-5122-9838-f4f12db7a584
+
+	measure 'Overstock Pairs' = VAR m = CALCULATE ( MAX ( agg_medicine_month[month_start_date] ), NOT ISBLANK ( agg_medicine_month[overstock_pairs] ) ) RETURN CALCULATE ( SUM ( agg_medicine_month[overstock_pairs] ), agg_medicine_month[month_start_date] = m )
+		formatString: #,0
+		lineageTag: 54680913-e0ff-545b-8fe5-d531584de6a2
+
+	measure 'Expiry Value at Risk $' = VAR m = CALCULATE ( MAX ( agg_medicine_month[month_start_date] ), NOT ISBLANK ( agg_medicine_month[expiry_value_at_risk_usd] ) ) RETURN CALCULATE ( SUM ( agg_medicine_month[expiry_value_at_risk_usd] ), agg_medicine_month[month_start_date] = m )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: a987454f-98a5-50eb-8bfe-8bff682841bd
+
+	measure 'Months of Cover' = VAR months = DISTINCTCOUNT ( agg_medicine_month[month_start_date] ) RETURN DIVIDE ( [Stock Closing Packs], DIVIDE ( [Packs Sold] + [Hospital Demand], months ) )
+		formatString: 0.0
+		lineageTag: c8fd50ec-204a-5f89-a219-f43f3d1a9296
+
+	measure 'Lots Received' = SUM ( agg_medicine_month[lots_received] )
+		formatString: #,0
+		lineageTag: de1e269e-7db2-53a2-96e0-8444e829517f
+
+	measure 'Lots Over Budget' = SUM ( agg_medicine_month[lots_over_budget] )
+		formatString: #,0
+		lineageTag: da7ecfe3-08d9-536e-9a84-55014e8e00ac
+
+	measure 'Value Under Review $' = SUM ( agg_medicine_month[value_under_review_usd] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 54964d23-ccb2-5cc2-97f8-50c8e0d4f40b
+
+	measure 'Lines with Shock' = SUM ( agg_medicine_month[lines_with_shock] )
+		formatString: #,0
+		lineageTag: f0cb04ba-4cea-56d8-b55c-ff23ab6f881c
+
+	measure 'WH Stock Value $' = VAR m = CALCULATE ( MAX ( agg_warehouse_month[month_start_date] ), NOT ISBLANK ( agg_warehouse_month[stock_value_usd] ) ) RETURN CALCULATE ( SUM ( agg_warehouse_month[stock_value_usd] ), agg_warehouse_month[month_start_date] = m )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 9b56f7ef-75a4-5139-a423-084a72cb0704
+
+	measure 'WH Understocked Pairs' = VAR m = CALCULATE ( MAX ( agg_warehouse_month[month_start_date] ), NOT ISBLANK ( agg_warehouse_month[understocked_pairs] ) ) RETURN CALCULATE ( SUM ( agg_warehouse_month[understocked_pairs] ), agg_warehouse_month[month_start_date] = m )
+		formatString: #,0
+		lineageTag: d7d5be84-5340-5c7f-a12c-4dadf6ac4068
+
+	measure 'WH Expiry Value at Risk $' = VAR m = CALCULATE ( MAX ( agg_warehouse_month[month_start_date] ), NOT ISBLANK ( agg_warehouse_month[expiry_value_at_risk_usd] ) ) RETURN CALCULATE ( SUM ( agg_warehouse_month[expiry_value_at_risk_usd] ), agg_warehouse_month[month_start_date] = m )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 85563db7-d9bb-5367-ad98-1bff36833673
+
+	measure 'WH OTIF %' = DIVIDE ( SUM ( agg_warehouse_month[otif_lines] ), SUM ( agg_warehouse_month[delivery_lines] ) )
+		formatString: 0.0%
+		lineageTag: 06567ca8-740a-5c92-89aa-688902d3f00f
+
+	measure 'WH Hours Out of Range' = SUM ( agg_warehouse_month[hours_out_of_range] )
+		formatString: #,0
+		lineageTag: 3f6899b4-0aea-5e64-9a8c-ebf06870d452
+
+	measure 'WH Time in Range %' = IF ( SUM ( agg_warehouse_month[hours_monitored] ) > 0, 1 - DIVIDE ( SUM ( agg_warehouse_month[hours_out_of_range] ), SUM ( agg_warehouse_month[hours_monitored] ) ) )
+		formatString: 0.00%
+		lineageTag: 2019ffc7-2f13-50aa-89ab-7e63fdbc8414
+
+	measure 'WH Excursion Events' = SUM ( agg_warehouse_month[excursion_events] )
+		formatString: #,0
+		lineageTag: 5f1ac3dd-dad9-5bf3-9698-1f087268e41f
+
+	measure 'WH Lots Over Budget' = SUM ( agg_warehouse_month[lots_over_budget] )
+		formatString: #,0
+		lineageTag: 777f1fc8-16a6-517d-a353-d43bc56e2cae
+
+	measure 'Summary 360' = "Demand: " & FORMAT ( [Packs Sold], "#,0" ) & " packs sold ($" & FORMAT ( [Net Sales $], "#,0" ) & "), hospital fill rate " & FORMAT ( [Fill Rate %], "0.0%" ) & ". Supply: " & FORMAT ( [Packs Delivered], "#,0" ) & " packs delivered, OTIF " & FORMAT ( [OTIF %], "0.0%" ) & ". Stock: " & FORMAT ( [Understocked Pairs] + 0, "#,0" ) & " understocked pairs, " & FORMAT ( [Months of Cover], "0.0" ) & " months of cover. Cold chain: " & FORMAT ( [Lots Over Budget] + 0, "#,0" ) & " lots over the excursion budget. Data through " & FORMAT ( [Data Through], "dd-mmm-yyyy" ) & "."
+		formatString: @
+		lineageTag: 1c9855d3-3f53-5311-8a48-7ac408039da1
+
+	measure 'Summary Warehouses' = "Stock worth $" & FORMAT ( [WH Stock Value $], "#,0" ) & " sits in the warehouses; $" & FORMAT ( [WH Expiry Value at Risk $], "#,0" ) & " expires within 90 days. Inbound OTIF is " & FORMAT ( [WH OTIF %], "0.0%" ) & "; storage areas were " & FORMAT ( [WH Time in Range %], "0.00%" ) & " of the time in range with " & FORMAT ( [WH Excursion Events] + 0, "#,0" ) & " excursions."
+		formatString: @
+		lineageTag: 648a086f-a7f5-58a8-872f-aebdf4139e2b
+
+	column Value
+		lineageTag: 8a7620b1-2769-4eaa-bae2-c9edbeb1c0b1
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = { 0 }
+

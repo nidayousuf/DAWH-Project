@@ -1,0 +1,294 @@
+table agg_medicine_month
+	lineageTag: a255bb94-4193-504c-bef6-0780b7f6376a
+
+	column month_start_date
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 525e7f63-52b1-54a5-9c47-b483b4507212
+		summarizeBy: none
+		sourceColumn: month_start_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column month_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 223816ac-1a2e-51aa-bba7-3c22a8b4c28b
+		summarizeBy: none
+		sourceColumn: month_key
+
+		annotation SummarizationSetBy = User
+
+	column med_id
+		dataType: string
+		lineageTag: ad1e5c0f-622e-5cdc-9a5b-238f5bf938e6
+		summarizeBy: none
+		sourceColumn: med_id
+
+		annotation SummarizationSetBy = User
+
+	column qty_sold
+		dataType: double
+		formatString: #,0
+		lineageTag: 77376db3-940e-5c46-afc7-730360d60119
+		summarizeBy: none
+		sourceColumn: qty_sold
+
+		annotation SummarizationSetBy = User
+
+	column net_sales_usd
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 521be760-2096-5f76-8fdb-a9aec927877e
+		summarizeBy: none
+		sourceColumn: net_sales_usd
+
+		annotation SummarizationSetBy = User
+
+	column gross_margin_usd
+		dataType: double
+		formatString: \$#,0
+		lineageTag: ab70ab2b-2050-5355-8744-859ff688a036
+		summarizeBy: none
+		sourceColumn: gross_margin_usd
+
+		annotation SummarizationSetBy = User
+
+	column qty_forecast
+		dataType: int64
+		formatString: #,0
+		lineageTag: eb75860b-2e60-5317-93da-59ce50faee05
+		summarizeBy: none
+		sourceColumn: qty_forecast
+
+		annotation SummarizationSetBy = User
+
+	column qty_requested
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7efb9a21-aac1-516f-9fa3-92b0842ba93f
+		summarizeBy: none
+		sourceColumn: qty_requested
+
+		annotation SummarizationSetBy = User
+
+	column qty_consumed
+		dataType: int64
+		formatString: #,0
+		lineageTag: cb3935ca-2d6a-57fc-b469-eb7f80223f07
+		summarizeBy: none
+		sourceColumn: qty_consumed
+
+		annotation SummarizationSetBy = User
+
+	column qty_unfulfilled
+		dataType: int64
+		formatString: #,0
+		lineageTag: 428bbe80-4d3f-511a-abb1-a5b952b873c3
+		summarizeBy: none
+		sourceColumn: qty_unfulfilled
+
+		annotation SummarizationSetBy = User
+
+	column unfulfilled_value_usd
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 5b5b4b63-bf73-58ff-a414-66a0833e3a5e
+		summarizeBy: none
+		sourceColumn: unfulfilled_value_usd
+
+		annotation SummarizationSetBy = User
+
+	column qty_released
+		dataType: int64
+		formatString: #,0
+		lineageTag: dab18d03-ae45-5fc1-968c-0b47e3361ee9
+		summarizeBy: none
+		sourceColumn: qty_released
+
+		annotation SummarizationSetBy = User
+
+	column batches_released
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9af9129c-5eb0-5589-9a30-c2cfbeff40ca
+		summarizeBy: none
+		sourceColumn: batches_released
+
+		annotation SummarizationSetBy = User
+
+	column delivery_lines
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0b823ed9-2ef1-56e0-8bac-124387c8c7af
+		summarizeBy: none
+		sourceColumn: delivery_lines
+
+		annotation SummarizationSetBy = User
+
+	column qty_delivered
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5fc9048f-e4f7-53d8-ae8b-3b3d6992ec7e
+		summarizeBy: none
+		sourceColumn: qty_delivered
+
+		annotation SummarizationSetBy = User
+
+	column otif_lines
+		dataType: int64
+		formatString: #,0
+		lineageTag: 269851dc-ea4a-5b69-af36-05f035770456
+		summarizeBy: none
+		sourceColumn: otif_lines
+
+		annotation SummarizationSetBy = User
+
+	column freight_cost_usd
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 1baa91dd-91f5-5626-964a-09d3d1599b49
+		summarizeBy: none
+		sourceColumn: freight_cost_usd
+
+		annotation SummarizationSetBy = User
+
+	column qty_closing
+		dataType: int64
+		formatString: #,0
+		lineageTag: 74e73e7a-0218-5fbf-90ff-794aa553187e
+		summarizeBy: none
+		sourceColumn: qty_closing
+
+		annotation SummarizationSetBy = User
+
+	column qty_available
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8ea6f2e8-e33d-5f96-bd3c-58d410126272
+		summarizeBy: none
+		sourceColumn: qty_available
+
+		annotation SummarizationSetBy = User
+
+	column stockout_pairs
+		dataType: int64
+		formatString: #,0
+		lineageTag: 21488f28-c40b-596f-92ad-1208f39151e5
+		summarizeBy: none
+		sourceColumn: stockout_pairs
+
+		annotation SummarizationSetBy = User
+
+	column stockout_risk_pairs
+		dataType: int64
+		formatString: #,0
+		lineageTag: 032bd4c9-037d-5696-a378-b95d308a959e
+		summarizeBy: none
+		sourceColumn: stockout_risk_pairs
+
+		annotation SummarizationSetBy = User
+
+	column overstock_pairs
+		dataType: int64
+		formatString: #,0
+		lineageTag: fadc25c9-6c50-5918-b023-1dd36b6464c8
+		summarizeBy: none
+		sourceColumn: overstock_pairs
+
+		annotation SummarizationSetBy = User
+
+	column qty_expiry90
+		dataType: int64
+		formatString: #,0
+		lineageTag: dcd261a2-b17f-5a2a-8e8b-330b38f36c9e
+		summarizeBy: none
+		sourceColumn: qty_expiry90
+
+		annotation SummarizationSetBy = User
+
+	column expiry_value_at_risk_usd
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 5bb290cf-e475-5817-85c7-5d8b0c02c332
+		summarizeBy: none
+		sourceColumn: expiry_value_at_risk_usd
+
+		annotation SummarizationSetBy = User
+
+	column lots_received
+		dataType: int64
+		formatString: #,0
+		lineageTag: bc369295-1b04-5e91-a855-4a6b640225cd
+		summarizeBy: none
+		sourceColumn: lots_received
+
+		annotation SummarizationSetBy = User
+
+	column lots_over_budget
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9ae60a08-b6ce-54b9-bc24-cc704bd02daa
+		summarizeBy: none
+		sourceColumn: lots_over_budget
+
+		annotation SummarizationSetBy = User
+
+	column value_under_review_usd
+		dataType: double
+		formatString: \$#,0
+		lineageTag: 8da044f8-9719-54d0-b1f1-02dbc25068aa
+		summarizeBy: none
+		sourceColumn: value_under_review_usd
+
+		annotation SummarizationSetBy = User
+
+	column lot_hours_out_of_range
+		dataType: double
+		formatString: #,0
+		lineageTag: 0738534e-895b-5c40-b9e0-88848ac234bb
+		summarizeBy: none
+		sourceColumn: lot_hours_out_of_range
+
+		annotation SummarizationSetBy = User
+
+	column lines_with_shock
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3052d4bf-cc71-510d-bae4-71ca443007b8
+		summarizeBy: none
+		sourceColumn: lines_with_shock
+
+		annotation SummarizationSetBy = User
+
+	column transit_excursion_readings
+		dataType: double
+		formatString: #,0
+		lineageTag: e7794f97-ed27-5a1b-b14d-47efb4482346
+		summarizeBy: none
+		sourceColumn: transit_excursion_readings
+
+		annotation SummarizationSetBy = User
+
+	column qty_received
+		dataType: int64
+		formatString: #,0
+		lineageTag: afc2cc9d-d4f4-59c2-b489-1f34290ad1bc
+		summarizeBy: none
+		sourceColumn: qty_received
+
+		annotation SummarizationSetBy = User
+
+	partition agg_medicine_month = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    ent_agg_medicine_month = Source{[Schema="ent",Item="agg_medicine_month"]}[Data]
+				in
+				    ent_agg_medicine_month
+
+	annotation PBI_ResultType = Table
+

@@ -3,6 +3,7 @@ data/landing/*
 data/archive/*
 data/rejected/*
 data/stream/*
+data/realtime/*
 data/warehouse/*
 data/generator_state.json
 logs/
@@ -12,3 +13,6 @@ __pycache__/
 !data/*/.gitkeep
 powerbi/*/.pbi/cache.abf
 powerbi/*/.pbi/localSettings.json
+
+# assistant AI key (never commit)
+assistant_ai.env

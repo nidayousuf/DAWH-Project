@@ -1,0 +1,94 @@
+// Measures of ENT_Dashboard (360-degree inventory intelligence, Phase 4)
+
+Days With Data =
+    COUNTROWS ( agg_medicine_month )
+
+Data Through =
+    CALCULATE ( MIN ( mart_freshness[data_through] ), REMOVEFILTERS () )
+
+Packs Sold =
+    SUM ( agg_medicine_month[qty_sold] )
+
+Net Sales $ =
+    SUM ( agg_medicine_month[net_sales_usd] )
+
+Hospital Demand =
+    SUM ( agg_medicine_month[qty_requested] )
+
+Unfulfilled Packs =
+    SUM ( agg_medicine_month[qty_unfulfilled] )
+
+Unfulfilled Value $ =
+    SUM ( agg_medicine_month[unfulfilled_value_usd] )
+
+Fill Rate % =
+    IF ( [Hospital Demand] > 0, 1 - DIVIDE ( [Unfulfilled Packs], [Hospital Demand] ) )
+
+Packs Released =
+    SUM ( agg_medicine_month[qty_released] )
+
+Packs Delivered =
+    SUM ( agg_medicine_month[qty_delivered] )
+
+Delivery Lines =
+    SUM ( agg_medicine_month[delivery_lines] )
+
+OTIF % =
+    DIVIDE ( SUM ( agg_medicine_month[otif_lines] ), SUM ( agg_medicine_month[delivery_lines] ) )
+
+Stock Closing Packs =
+    VAR m = CALCULATE ( MAX ( agg_medicine_month[month_start_date] ), NOT ISBLANK ( agg_medicine_month[qty_closing] ) ) RETURN CALCULATE ( SUM ( agg_medicine_month[qty_closing] ), agg_medicine_month[month_start_date] = m )
+
+Understocked Pairs =
+    VAR m = CALCULATE ( MAX ( agg_medicine_month[month_start_date] ), NOT ISBLANK ( agg_medicine_month[qty_closing] ) ) RETURN CALCULATE ( SUM ( agg_medicine_month[stockout_pairs] ) + SUM ( agg_medicine_month[stockout_risk_pairs] ), agg_medicine_month[month_start_date] = m )
+
+Overstock Pairs =
+    VAR m = CALCULATE ( MAX ( agg_medicine_month[month_start_date] ), NOT ISBLANK ( agg_medicine_month[overstock_pairs] ) ) RETURN CALCULATE ( SUM ( agg_medicine_month[overstock_pairs] ), agg_medicine_month[month_start_date] = m )
+
+Expiry Value at Risk $ =
+    VAR m = CALCULATE ( MAX ( agg_medicine_month[month_start_date] ), NOT ISBLANK ( agg_medicine_month[expiry_value_at_risk_usd] ) ) RETURN CALCULATE ( SUM ( agg_medicine_month[expiry_value_at_risk_usd] ), agg_medicine_month[month_start_date] = m )
+
+Months of Cover =
+    VAR months = DISTINCTCOUNT ( agg_medicine_month[month_start_date] ) RETURN DIVIDE ( [Stock Closing Packs], DIVIDE ( [Packs Sold] + [Hospital Demand], months ) )
+
+Lots Received =
+    SUM ( agg_medicine_month[lots_received] )
+
+Lots Over Budget =
+    SUM ( agg_medicine_month[lots_over_budget] )
+
+Value Under Review $ =
+    SUM ( agg_medicine_month[value_under_review_usd] )
+
+Lines with Shock =
+    SUM ( agg_medicine_month[lines_with_shock] )
+
+WH Stock Value $ =
+    VAR m = CALCULATE ( MAX ( agg_warehouse_month[month_start_date] ), NOT ISBLANK ( agg_warehouse_month[stock_value_usd] ) ) RETURN CALCULATE ( SUM ( agg_warehouse_month[stock_value_usd] ), agg_warehouse_month[month_start_date] = m )
+
+WH Understocked Pairs =
+    VAR m = CALCULATE ( MAX ( agg_warehouse_month[month_start_date] ), NOT ISBLANK ( agg_warehouse_month[understocked_pairs] ) ) RETURN CALCULATE ( SUM ( agg_warehouse_month[understocked_pairs] ), agg_warehouse_month[month_start_date] = m )
+
+WH Expiry Value at Risk $ =
+    VAR m = CALCULATE ( MAX ( agg_warehouse_month[month_start_date] ), NOT ISBLANK ( agg_warehouse_month[expiry_value_at_risk_usd] ) ) RETURN CALCULATE ( SUM ( agg_warehouse_month[expiry_value_at_risk_usd] ), agg_warehouse_month[month_start_date] = m )
+
+WH OTIF % =
+    DIVIDE ( SUM ( agg_warehouse_month[otif_lines] ), SUM ( agg_warehouse_month[delivery_lines] ) )
+
+WH Hours Out of Range =
+    SUM ( agg_warehouse_month[hours_out_of_range] )
+
+WH Time in Range % =
+    IF ( SUM ( agg_warehouse_month[hours_monitored] ) > 0, 1 - DIVIDE ( SUM ( agg_warehouse_month[hours_out_of_range] ), SUM ( agg_warehouse_month[hours_monitored] ) ) )
+
+WH Excursion Events =
+    SUM ( agg_warehouse_month[excursion_events] )
+
+WH Lots Over Budget =
+    SUM ( agg_warehouse_month[lots_over_budget] )
+
+Summary 360 =
+    "Demand: " & FORMAT ( [Packs Sold], "#,0" ) & " packs sold ($" & FORMAT ( [Net Sales $], "#,0" ) & "), hospital fill rate " & FORMAT ( [Fill Rate %], "0.0%" ) & ". Supply: " & FORMAT ( [Packs Delivered], "#,0" ) & " packs delivered, OTIF " & FORMAT ( [OTIF %], "0.0%" ) & ". Stock: " & FORMAT ( [Understocked Pairs] + 0, "#,0" ) & " understocked pairs, " & FORMAT ( [Months of Cover], "0.0" ) & " months of cover. Cold chain: " & FORMAT ( [Lots Over Budget] + 0, "#,0" ) & " lots over the excursion budget. Data through " & FORMAT ( [Data Through], "dd-mmm-yyyy" ) & "."
+
+Summary Warehouses =
+    "Stock worth $" & FORMAT ( [WH Stock Value $], "#,0" ) & " sits in the warehouses; $" & FORMAT ( [WH Expiry Value at Risk $], "#,0" ) & " expires within 90 days. Inbound OTIF is " & FORMAT ( [WH OTIF %], "0.0%" ) & "; storage areas were " & FORMAT ( [WH Time in Range %], "0.00%" ) & " of the time in range with " & FORMAT ( [WH Excursion Events] + 0, "#,0" ) & " excursions."

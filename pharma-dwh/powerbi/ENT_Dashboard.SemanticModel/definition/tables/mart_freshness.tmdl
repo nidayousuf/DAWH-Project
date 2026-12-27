@@ -1,0 +1,42 @@
+table mart_freshness
+	lineageTag: ccf3389f-8abb-5551-8dc5-f78efeb4d56c
+
+	column mart
+		dataType: string
+		lineageTag: 716b3ad2-e6ed-5155-a9b9-3413e7e3ffa8
+		summarizeBy: none
+		sourceColumn: mart
+
+		annotation SummarizationSetBy = User
+
+	column data_through
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 580f56d3-72c4-581d-8126-b5d0c1aa3b86
+		summarizeBy: none
+		sourceColumn: data_through
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = User
+
+	column fact_rows
+		dataType: int64
+		formatString: #,0
+		lineageTag: ef40be76-1038-5559-b5de-027e16cb77ca
+		summarizeBy: none
+		sourceColumn: fact_rows
+
+		annotation SummarizationSetBy = User
+
+	partition mart_freshness = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    ent_mart_freshness = Source{[Schema="ent",Item="mart_freshness"]}[Data]
+				in
+				    ent_mart_freshness
+
+	annotation PBI_ResultType = Table
+

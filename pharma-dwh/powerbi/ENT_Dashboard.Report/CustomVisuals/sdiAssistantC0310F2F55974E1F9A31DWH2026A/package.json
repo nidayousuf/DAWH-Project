@@ -1,0 +1,29 @@
+{
+  "version": "1.5.0.0",
+  "author": {
+    "name": "Nida Yousuf, Sobia Rizwan, Hasan Jan Siddiqui",
+    "email": "nida.yousuf@example.com"
+  },
+  "resources": [
+    {
+      "resourceId": "rId0",
+      "sourceType": 5,
+      "file": "resources/sdiAssistantC0310F2F55974E1F9A31DWH2026A.pbiviz.json"
+    }
+  ],
+  "visual": {
+    "guid": "sdiAssistantC0310F2F55974E1F9A31DWH2026A",
+    "name": "sdiAssistant",
+    "displayName": "Ask me (chat assistant)",
+    "version": "1.5.0.0",
+    "description": "\"Ask me\" chat assistant for the pharma DWH dashboards: answers sales questions in plain words offline from the report data, and uses an AI model through the local API when one is set up.",
+    "supportUrl": "https://github.com/nidayousuf/DAWH-Project",
+    "gitHubUrl": "https://github.com/nidayousuf/DAWH-Project",
+    "visualClassName": "Visual"
+  },
+  "metadata": {
+    "pbivizjson": {
+      "resourceId": "rId0"
+    }
+  }
+}
