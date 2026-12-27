@@ -1,0 +1,116 @@
+{
+  "visual": {
+    "visualType": "gauge",
+    "query": {
+      "queryState": {
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Lots Within Budget %"
+                }
+              },
+              "queryRef": "_Measures.Lots Within Budget %",
+              "nativeQueryRef": "Lots Within Budget %"
+            }
+          ]
+        },
+        "MaxValue": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Gauge Max"
+                }
+              },
+              "queryRef": "_Measures.Gauge Max",
+              "nativeQueryRef": "Gauge Max"
+            }
+          ]
+        },
+        "TargetValue": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Budget Target %"
+                }
+              },
+              "queryRef": "_Measures.Budget Target %",
+              "nativeQueryRef": "Budget Target %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Are enough lots inside the 24-hour excursion budget?'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Share of lots within budget; target 95%'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "name": "042ec1af5666f3d1bc53",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "position": {
+    "x": 1030,
+    "y": 306,
+    "z": 2200,
+    "height": 372,
+    "width": 502,
+    "tabOrder": 2200
+  }
+}

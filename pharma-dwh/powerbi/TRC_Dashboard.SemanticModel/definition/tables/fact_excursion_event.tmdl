@@ -1,0 +1,278 @@
+table fact_excursion_event
+	lineageTag: 61a9ff35-cb8e-5271-809e-37d4cfa7e527
+
+	column event_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ba1936d-d191-5e03-80df-8ec08500e9a7
+		summarizeBy: none
+		sourceColumn: event_key
+
+		annotation SummarizationSetBy = User
+
+	column start_datekey
+		dataType: int64
+		formatString: 0
+		lineageTag: 638be786-b7fc-5c62-a6e7-12a2caa235ef
+		summarizeBy: none
+		sourceColumn: start_datekey
+
+		annotation SummarizationSetBy = User
+
+	column start_hourkey
+		dataType: int64
+		formatString: 0
+		lineageTag: 36a8cd9d-3c00-5837-bdb8-3d77f3a12b89
+		summarizeBy: none
+		sourceColumn: start_hourkey
+
+		annotation SummarizationSetBy = User
+
+	column device_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c183842-05a7-5fb1-a596-3ef0d3db1df2
+		summarizeBy: none
+		sourceColumn: device_key
+
+		annotation SummarizationSetBy = User
+
+	column vehicle_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a5755966-cdbe-5f6c-9b65-89adeb58c682
+		summarizeBy: none
+		sourceColumn: vehicle_key
+
+		annotation SummarizationSetBy = User
+
+	column warehouse_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ce701d8a-0380-53ad-805f-d72d42543daa
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+		annotation SummarizationSetBy = User
+
+	column zone_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d1986b7c-9373-5b3f-834a-6b6303c61742
+		summarizeBy: none
+		sourceColumn: zone_key
+
+		annotation SummarizationSetBy = User
+
+	column carrier_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a87defdd-75a5-56c8-bfef-477089b7fa93
+		summarizeBy: none
+		sourceColumn: carrier_key
+
+		annotation SummarizationSetBy = User
+
+	column med_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 57d38077-2b0a-5a4b-af14-9ae39761e7f9
+		summarizeBy: none
+		sourceColumn: med_key
+
+		annotation SummarizationSetBy = User
+
+	column batch_key
+		dataType: int64
+		formatString: 0
+		lineageTag: eb0b8dc3-5ffd-5ff1-b30d-9f294fbd3a1a
+		summarizeBy: none
+		sourceColumn: batch_key
+
+		annotation SummarizationSetBy = User
+
+	column shipment_id
+		dataType: string
+		lineageTag: d5a3514c-0c58-5b1b-a79f-bc17ca7467f4
+		summarizeBy: none
+		sourceColumn: shipment_id
+
+		annotation SummarizationSetBy = User
+
+	column area_type
+		dataType: string
+		lineageTag: 7e8c338e-b7ed-5d37-b626-93e260f4e81e
+		summarizeBy: none
+		sourceColumn: area_type
+
+		annotation SummarizationSetBy = User
+
+	column start_ts
+		dataType: dateTime
+		formatString: dd-mmm-yyyy hh:nn
+		lineageTag: 752d6718-f488-5e47-b064-7e5df10e8e1b
+		summarizeBy: none
+		sourceColumn: start_ts
+
+		annotation SummarizationSetBy = User
+
+	column end_ts
+		dataType: dateTime
+		formatString: dd-mmm-yyyy hh:nn
+		lineageTag: d3279859-c79a-5edf-a264-3514e5659b63
+		summarizeBy: none
+		sourceColumn: end_ts
+
+		annotation SummarizationSetBy = User
+
+	column readings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 93487f42-3ba5-50eb-b4c9-ef26095f381e
+		summarizeBy: none
+		sourceColumn: readings
+
+		annotation SummarizationSetBy = User
+
+	column duration_minutes
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a186999c-7733-5ddf-9293-e25cbb598c49
+		summarizeBy: none
+		sourceColumn: duration_minutes
+
+		annotation SummarizationSetBy = User
+
+	column max_temp_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b5bf6906-832f-5c3a-a035-b0155680edd1
+		summarizeBy: none
+		sourceColumn: max_temp_c
+
+		annotation SummarizationSetBy = User
+
+	column min_temp_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c5320dea-a87f-5bb6-9145-088366951ff4
+		summarizeBy: none
+		sourceColumn: min_temp_c
+
+		annotation SummarizationSetBy = User
+
+	column allowed_min_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4f986523-c0e6-51af-b8b1-7934990a2fdf
+		summarizeBy: none
+		sourceColumn: allowed_min_c
+
+		annotation SummarizationSetBy = User
+
+	column allowed_max_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4d89e1f9-6d0a-5c76-9f2c-d340993d6acd
+		summarizeBy: none
+		sourceColumn: allowed_max_c
+
+		annotation SummarizationSetBy = User
+
+	column max_deviation_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3f019369-350d-58e9-9220-7111049cfbd9
+		summarizeBy: none
+		sourceColumn: max_deviation_c
+
+		annotation SummarizationSetBy = User
+
+	column degree_minutes
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a89c07c3-bf7d-500d-bdfb-2b09d95d4561
+		summarizeBy: none
+		sourceColumn: degree_minutes
+
+		annotation SummarizationSetBy = User
+
+	column max_humidity_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9c48236b-2537-5485-a4fd-ba116f611a92
+		summarizeBy: none
+		sourceColumn: max_humidity_pct
+
+		annotation SummarizationSetBy = User
+
+	column max_shock_g
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fa466c6a-001d-5eab-8f60-d668a57b09cd
+		summarizeBy: none
+		sourceColumn: max_shock_g
+
+		annotation SummarizationSetBy = User
+
+	column excursion_type
+		dataType: string
+		lineageTag: 8fe10a82-bb5e-5b1a-bbf5-77e2b80e1f58
+		summarizeBy: none
+		sourceColumn: excursion_type
+
+		annotation SummarizationSetBy = User
+
+	column breach_type
+		dataType: string
+		lineageTag: 73e2d7fa-10be-5eed-8e61-6de089468238
+		summarizeBy: none
+		sourceColumn: breach_type
+
+		annotation SummarizationSetBy = User
+
+	column severity
+		dataType: string
+		lineageTag: a42c2353-866c-5da4-ac53-82bd7d4f23b4
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = User
+
+	column packs_at_risk
+		dataType: int64
+		formatString: #,0
+		lineageTag: faad4dde-812a-5e6b-bc03-1f58f80de1dd
+		summarizeBy: none
+		sourceColumn: packs_at_risk
+
+		annotation SummarizationSetBy = User
+
+	column value_at_risk_usd
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 0f9e9711-0913-5f16-a981-c7696b3a9f7c
+		summarizeBy: none
+		sourceColumn: value_at_risk_usd
+
+		annotation SummarizationSetBy = User
+
+	column alert_status
+		dataType: string
+		lineageTag: 741f0e59-78e4-50cd-96a3-0d636f65d610
+		summarizeBy: none
+		sourceColumn: alert_status
+
+		annotation SummarizationSetBy = User
+
+	partition fact_excursion_event = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    trc_fact_excursion_event = Source{[Schema="trc",Item="fact_excursion_event"]}[Data]
+				in
+				    trc_fact_excursion_event
+
+	annotation PBI_ResultType = Table
+

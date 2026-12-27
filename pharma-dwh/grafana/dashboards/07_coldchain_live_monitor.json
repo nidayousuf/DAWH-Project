@@ -1,0 +1,1105 @@
+{
+  "uid": "dwh-coldchain-live",
+  "title": "7 - Cold Chain Live Monitor: excursions, alerts & micro-batches (Phase 3)",
+  "description": "",
+  "tags": [
+    "pharma_dwh",
+    "data-engineering"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "editable": true,
+  "templating": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "text",
+      "title": "",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 3
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "**Live cold-chain monitor** (Phase 3, Traceability & Cold Chain mart). `trc_03_coldchain_microbatch` streams new sensor readings every 3 minutes, checks each one against the allowed limits of the medicines at that place (dynamic range validation), updates the hourly thermal exposure tables and raises an alert for every new excursion. This page refreshes every 10 seconds. Heatmap cells = minutes outside the allowed range (green 0, orange > 0, red >= 3 h)."
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Data through (newest reading)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "pharma-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 3,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "pharma-pg"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT to_char(max(event_ts), 'DD Mon YYYY HH24:MI') FROM trc.fact_telemetry"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Readings in the mart",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "pharma-pg"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 3,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "pharma-pg"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM trc.fact_telemetry"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Open alerts",
+      "description": "Excursions whose device is still outside its range at its newest reading",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "pharma-pg"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 3,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "pharma-pg"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM trc.fact_excursion_event WHERE alert_status = 'Open'"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Critical excursions (last 30 days)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "pharma-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 3,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "pharma-pg"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM trc.fact_excursion_event WHERE severity = 'Critical' AND start_datekey >= (SELECT to_char(to_date(max(date_key)::text, 'YYYYMMDD') - 29, 'YYYYMMDD')::int FROM trc.fact_telemetry)"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 10
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Time in range (last 30 days)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "pharma-pg"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 3,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "pharma-pg"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT 100.0 * (1 - sum(excursion_minutes) / NULLIF(sum(exposure_minutes), 0))\n            FROM trc.agg_thermal_daily WHERE date_key >= (SELECT to_char(to_date(max(date_key)::text, 'YYYYMMDD') - 29, 'YYYYMMDD')::int FROM trc.fact_telemetry)"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "unit": "percent",
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 98
+              },
+              {
+                "color": "green",
+                "value": 99.5
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "Lots needing quality review",
+      "description": "Warehouse lots over the 24-hour excursion budget (transit + storage)",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "pharma-pg"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 3,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "pharma-pg"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM trc.fact_batch_trace WHERE quality_action = 'Quality review needed'"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "unit": "short",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 8,
+      "type": "table",
+      "title": "Excursion heatmap: warehouse areas x last 14 days of data (minutes outside range)",
+      "description": "d-0 = newest day in the mart, d-13 = 13 days earlier",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "pharma-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 14,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "pharma-pg"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT location_name AS area,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 13, 'YYYYMMDD')::int), 0) AS \"d-13\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 12, 'YYYYMMDD')::int), 0) AS \"d-12\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 11, 'YYYYMMDD')::int), 0) AS \"d-11\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 10, 'YYYYMMDD')::int), 0) AS \"d-10\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 9, 'YYYYMMDD')::int), 0) AS \"d-9\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 8, 'YYYYMMDD')::int), 0) AS \"d-8\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 7, 'YYYYMMDD')::int), 0) AS \"d-7\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 6, 'YYYYMMDD')::int), 0) AS \"d-6\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 5, 'YYYYMMDD')::int), 0) AS \"d-5\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 4, 'YYYYMMDD')::int), 0) AS \"d-4\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 3, 'YYYYMMDD')::int), 0) AS \"d-3\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 2, 'YYYYMMDD')::int), 0) AS \"d-2\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 1, 'YYYYMMDD')::int), 0) AS \"d-1\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 0, 'YYYYMMDD')::int), 0) AS \"d-0\" \n         FROM trc.agg_thermal_daily WHERE location_type = 'Warehouse area' GROUP BY 1 ORDER BY 1"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 180
+              }
+            ]
+          },
+          "custom": {
+            "cellOptions": {
+              "type": "color-background",
+              "mode": "basic"
+            },
+            "align": "center"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "area"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "vehicle"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "type": "table",
+      "title": "Excursion heatmap: in-transit vehicles x last 14 days of data (minutes outside range)",
+      "description": "Shock (rough handling) counts as an excursion for shipments",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "pharma-pg"
+      },
+      "gridPos": {
+        "x": 14,
+        "y": 7,
+        "w": 10,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "pharma-pg"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT location_name AS vehicle,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 13, 'YYYYMMDD')::int), 0) AS \"d-13\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 12, 'YYYYMMDD')::int), 0) AS \"d-12\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 11, 'YYYYMMDD')::int), 0) AS \"d-11\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 10, 'YYYYMMDD')::int), 0) AS \"d-10\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 9, 'YYYYMMDD')::int), 0) AS \"d-9\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 8, 'YYYYMMDD')::int), 0) AS \"d-8\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 7, 'YYYYMMDD')::int), 0) AS \"d-7\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 6, 'YYYYMMDD')::int), 0) AS \"d-6\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 5, 'YYYYMMDD')::int), 0) AS \"d-5\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 4, 'YYYYMMDD')::int), 0) AS \"d-4\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 3, 'YYYYMMDD')::int), 0) AS \"d-3\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 2, 'YYYYMMDD')::int), 0) AS \"d-2\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 1, 'YYYYMMDD')::int), 0) AS \"d-1\" ,\n            COALESCE(sum(excursion_minutes) FILTER (WHERE date_key = to_char(to_date((SELECT max(date_key) FROM trc.fact_telemetry)::text, 'YYYYMMDD') - 0, 'YYYYMMDD')::int), 0) AS \"d-0\" \n         FROM trc.agg_thermal_daily WHERE location_type = 'In transit' GROUP BY 1 ORDER BY 1"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 180
+              }
+            ]
+          },
+          "custom": {
+            "cellOptions": {
+              "type": "color-background",
+              "mode": "basic"
+            },
+            "align": "center"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "area"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "vehicle"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "type": "table",
+      "title": "Hour-of-day heatmap: excursion minutes by area type (last 90 days of data)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "pharma-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 24,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "pharma-pg"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT area_type AS area, COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 0), 0) AS \"00h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 1), 0) AS \"01h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 2), 0) AS \"02h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 3), 0) AS \"03h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 4), 0) AS \"04h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 5), 0) AS \"05h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 6), 0) AS \"06h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 7), 0) AS \"07h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 8), 0) AS \"08h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 9), 0) AS \"09h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 10), 0) AS \"10h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 11), 0) AS \"11h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 12), 0) AS \"12h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 13), 0) AS \"13h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 14), 0) AS \"14h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 15), 0) AS \"15h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 16), 0) AS \"16h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 17), 0) AS \"17h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 18), 0) AS \"18h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 19), 0) AS \"19h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 20), 0) AS \"20h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 21), 0) AS \"21h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 22), 0) AS \"22h\" , COALESCE(sum(excursion_minutes) FILTER (WHERE hour_key = 23), 0) AS \"23h\" \n         FROM trc.agg_thermal_hourly WHERE date_key >= (SELECT to_char(to_date(max(date_key)::text, 'YYYYMMDD') - 89, 'YYYYMMDD')::int FROM trc.fact_telemetry)\n         GROUP BY 1 ORDER BY 1"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1
+              },
+              {
+                "color": "red",
+                "value": 360
+              }
+            ]
+          },
+          "custom": {
+            "cellOptions": {
+              "type": "color-background",
+              "mode": "basic"
+            },
+            "align": "center"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "area"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "vehicle"
+            },
+            "properties": [
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "type": "table",
+      "title": "Latest alerts (new excursions found by the micro-batches)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "pharma-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 14,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "pharma-pg"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT raised_at, severity, excursion_type AS excursion, location,\n            start_ts AS \"started\", max_temp_c AS \"max temp C\", allowed_range AS \"allowed\", max_deviation_c AS \"deviation C\",\n            round(value_at_risk_usd) AS \"stock value exposed $\", alert_status AS status\n         FROM meta.trc_alert_log ORDER BY alert_id DESC LIMIT 25"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 12,
+      "type": "barchart",
+      "title": "Excursions per day (last 30 days of data)",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "pharma-pg"
+      },
+      "gridPos": {
+        "x": 14,
+        "y": 21,
+        "w": 10,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "pharma-pg"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT to_char(to_date(start_datekey::text, 'YYYYMMDD'), 'DD Mon') AS day,\n            count(*) FILTER (WHERE severity = 'Critical') AS \"Critical\", count(*) FILTER (WHERE severity = 'Warning') AS \"Warning\"\n         FROM trc.fact_excursion_event WHERE start_datekey >= (SELECT to_char(to_date(max(date_key)::text, 'YYYYMMDD') - 29, 'YYYYMMDD')::int FROM trc.fact_telemetry) GROUP BY start_datekey ORDER BY start_datekey"
+        }
+      ],
+      "options": {
+        "orientation": "vertical",
+        "showValue": "auto",
+        "stacking": "normal",
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "xTickLabelRotation": -30,
+        "barWidth": 0.8,
+        "groupWidth": 0.7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Critical"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Warning"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "stat",
+      "title": "Last micro-batch",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "pharma-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 31,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "pharma-pg"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT to_char(max(executed_at), 'DD Mon HH24:MI:SS') || ' UTC' FROM meta.trc_microbatch_log"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 14,
+      "type": "stat",
+      "title": "Readings added by the last micro-batch",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "pharma-pg"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 31,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "pharma-pg"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT telemetry_added FROM meta.trc_microbatch_log ORDER BY run_id DESC LIMIT 1"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 15,
+      "type": "stat",
+      "title": "Micro-batch runs",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "pharma-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 31,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "pharma-pg"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT count(*) FROM meta.trc_microbatch_log"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 16,
+      "type": "stat",
+      "title": "Avg micro-batch duration",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "pharma-pg"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 31,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "pharma-pg"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT avg(duration_seconds) FROM meta.trc_microbatch_log WHERE telemetry_added > 0"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "unit": "s",
+          "decimals": 1
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 17,
+      "type": "barchart",
+      "title": "Readings and new alerts per micro-batch run",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "pharma-pg"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 35,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "pharma-pg"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT run_id::text AS run, telemetry_added AS \"readings loaded\", new_alerts * 100 AS \"new alerts (x100)\"\n         FROM meta.trc_microbatch_log ORDER BY run_id DESC LIMIT 30"
+        }
+      ],
+      "options": {
+        "orientation": "vertical",
+        "showValue": "auto",
+        "stacking": "none",
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "xTickLabelRotation": -30,
+        "barWidth": 0.8,
+        "groupWidth": 0.7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "unit": "short"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 18,
+      "type": "table",
+      "title": "Micro-batch log",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "pharma-pg"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 35,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "pharma-pg"
+          },
+          "rawQuery": true,
+          "editorMode": "code",
+          "format": "table",
+          "rawSql": "SELECT run_id, executed_at, events_streamed AS streamed, rows_synced AS synced, telemetry_added AS loaded,\n            excursion_readings_added AS \"excursion readings\", new_alerts AS \"new alerts\", data_through AS \"data through\", duration_seconds AS \"sec\", note\n         FROM meta.trc_microbatch_log ORDER BY run_id DESC LIMIT 30"
+        }
+      ],
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "All Pharma DWH dashboards",
+      "type": "dashboards",
+      "tags": [
+        "pharma_dwh"
+      ],
+      "asDropdown": true
+    }
+  ]
+}

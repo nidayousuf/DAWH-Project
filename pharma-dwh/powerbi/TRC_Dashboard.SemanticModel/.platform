@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "TRC_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e5b9d198-c4a9-5efd-8acb-d6dc83fcf04a"
+  }
+}

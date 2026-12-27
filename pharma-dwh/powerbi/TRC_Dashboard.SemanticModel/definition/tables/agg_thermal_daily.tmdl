@@ -1,0 +1,218 @@
+table agg_thermal_daily
+	lineageTag: cb27c3c6-7188-5133-9047-e5895ff089c5
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b2226b29-ebf0-54d6-8866-1f96f987208d
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	column location_type
+		dataType: string
+		lineageTag: 86799661-c0a3-5298-96e9-6d81582dc2c4
+		summarizeBy: none
+		sourceColumn: location_type
+
+		annotation SummarizationSetBy = User
+
+	column location_name
+		dataType: string
+		lineageTag: 6611dea1-607b-5d8d-a575-3a1426342ab7
+		summarizeBy: none
+		sourceColumn: location_name
+
+		annotation SummarizationSetBy = User
+
+	column warehouse_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 25853f9b-bd0f-5896-8335-93588fea13b0
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+		annotation SummarizationSetBy = User
+
+	column vehicle_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 96a89e55-917c-5cf6-a0d7-6cdb1933aa3e
+		summarizeBy: none
+		sourceColumn: vehicle_key
+
+		annotation SummarizationSetBy = User
+
+	column area_type
+		dataType: string
+		lineageTag: 8ab37c47-c672-5d7e-a751-a5e8af66cb41
+		summarizeBy: none
+		sourceColumn: area_type
+
+		annotation SummarizationSetBy = User
+
+	column devices
+		dataType: int64
+		formatString: #,0
+		lineageTag: 84f6b3a3-c57b-5604-aba1-0a0cace1bfeb
+		summarizeBy: none
+		sourceColumn: devices
+
+		annotation SummarizationSetBy = User
+
+	column readings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5b5c8993-1e74-5f5a-ad39-6c6a5fd2473a
+		summarizeBy: none
+		sourceColumn: readings
+
+		annotation SummarizationSetBy = User
+
+	column avg_temp_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6b75263f-b81a-55f3-bffe-dd5016ce273d
+		summarizeBy: none
+		sourceColumn: avg_temp_c
+
+		annotation SummarizationSetBy = User
+
+	column min_temp_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ed174217-7743-5fdc-9fcc-1aa1e4d9bc43
+		summarizeBy: none
+		sourceColumn: min_temp_c
+
+		annotation SummarizationSetBy = User
+
+	column max_temp_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 11662b64-4e84-5bf0-acd8-fb46995883bb
+		summarizeBy: none
+		sourceColumn: max_temp_c
+
+		annotation SummarizationSetBy = User
+
+	column mkt_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 7da4742a-67ce-50d9-bf17-aa3f53104cc5
+		summarizeBy: none
+		sourceColumn: mkt_c
+
+		annotation SummarizationSetBy = User
+
+	column avg_humidity_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 12eccddf-9b8e-57da-b374-18a10c19b621
+		summarizeBy: none
+		sourceColumn: avg_humidity_pct
+
+		annotation SummarizationSetBy = User
+
+	column max_humidity_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ad9dc026-63ea-507f-ae53-2942c1014dc3
+		summarizeBy: none
+		sourceColumn: max_humidity_pct
+
+		annotation SummarizationSetBy = User
+
+	column max_shock_g
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 07f13cc3-1f10-54fc-8a5c-7c51d5130042
+		summarizeBy: none
+		sourceColumn: max_shock_g
+
+		annotation SummarizationSetBy = User
+
+	column excursion_readings
+		dataType: int64
+		formatString: #,0
+		lineageTag: d150b051-eb45-5ef3-bfd9-73bb3d951378
+		summarizeBy: none
+		sourceColumn: excursion_readings
+
+		annotation SummarizationSetBy = User
+
+	column critical_readings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 494996d4-0c50-5764-8799-4dd44f3b0d82
+		summarizeBy: none
+		sourceColumn: critical_readings
+
+		annotation SummarizationSetBy = User
+
+	column exposure_minutes
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 30e12ace-6bb0-51b6-ab2f-853626872064
+		summarizeBy: none
+		sourceColumn: exposure_minutes
+
+		annotation SummarizationSetBy = User
+
+	column excursion_minutes
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f0412bd9-fd28-5bb6-a3aa-434ca10022f4
+		summarizeBy: none
+		sourceColumn: excursion_minutes
+
+		annotation SummarizationSetBy = User
+
+	column time_in_range_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0b45a37f-fba3-51a4-a544-5f49a0bf4370
+		summarizeBy: none
+		sourceColumn: time_in_range_pct
+
+		annotation SummarizationSetBy = User
+
+	column max_deviation_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 106a64a9-c3c3-5b98-a910-cf62d0abdd19
+		summarizeBy: none
+		sourceColumn: max_deviation_c
+
+		annotation SummarizationSetBy = User
+
+	column packs_at_risk
+		dataType: int64
+		formatString: #,0
+		lineageTag: 545d15ef-d182-56a6-b13b-aeac0478a160
+		summarizeBy: none
+		sourceColumn: packs_at_risk
+
+		annotation SummarizationSetBy = User
+
+	column value_at_risk_usd
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 2d17d056-d1a6-57ad-ae3c-7d5e053093a5
+		summarizeBy: none
+		sourceColumn: value_at_risk_usd
+
+		annotation SummarizationSetBy = User
+
+	partition agg_thermal_daily = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    trc_agg_thermal_daily = Source{[Schema="trc",Item="agg_thermal_daily"]}[Data]
+				in
+				    trc_agg_thermal_daily
+
+	annotation PBI_ResultType = Table
+

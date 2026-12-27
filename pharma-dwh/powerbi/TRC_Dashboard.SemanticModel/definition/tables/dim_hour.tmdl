@@ -1,0 +1,40 @@
+table dim_hour
+	lineageTag: 01dfb5a6-c7c5-58e3-a289-5c0c66e85a19
+
+	column hour_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b2341a6-f8dd-583e-beda-525871f5146c
+		summarizeBy: none
+		sourceColumn: hour_key
+
+		annotation SummarizationSetBy = User
+
+	column hour_label
+		dataType: string
+		lineageTag: 9eb8dd9d-559d-53e3-9d85-bd1d91a0fa32
+		summarizeBy: none
+		sourceColumn: hour_label
+		sortByColumn: hour_key
+
+		annotation SummarizationSetBy = User
+
+	column day_part
+		dataType: string
+		lineageTag: 2fa5969f-768b-5b4b-92ff-cb286fb20cee
+		summarizeBy: none
+		sourceColumn: day_part
+
+		annotation SummarizationSetBy = User
+
+	partition dim_hour = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    trc_dim_hour = Source{[Schema="trc",Item="dim_hour"]}[Data]
+				in
+				    trc_dim_hour
+
+	annotation PBI_ResultType = Table
+

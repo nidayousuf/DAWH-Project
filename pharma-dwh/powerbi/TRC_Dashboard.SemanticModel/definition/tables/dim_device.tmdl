@@ -1,0 +1,150 @@
+table dim_device
+	lineageTag: 8599104a-1c61-5f31-82e1-c034dc33c8ef
+
+	column device_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 29233afa-c419-5e15-a902-10f0967ae3ce
+		summarizeBy: none
+		sourceColumn: device_key
+
+		annotation SummarizationSetBy = User
+
+	column device_id
+		dataType: string
+		lineageTag: 4c745a35-1863-5e0e-af45-2fac3842c1f5
+		summarizeBy: none
+		sourceColumn: device_id
+
+		annotation SummarizationSetBy = User
+
+	column device_type
+		dataType: string
+		lineageTag: 8b10d5df-ce93-5f6a-95e6-4aa0235186fa
+		summarizeBy: none
+		sourceColumn: device_type
+
+		annotation SummarizationSetBy = User
+
+	column asset_type
+		dataType: string
+		lineageTag: 4eacad8c-662c-50ba-99ea-ca72ba5a327a
+		summarizeBy: none
+		sourceColumn: asset_type
+
+		annotation SummarizationSetBy = User
+
+	column area_type
+		dataType: string
+		lineageTag: da50a7c8-fd30-56e6-8802-12363eb1c4fc
+		summarizeBy: none
+		sourceColumn: area_type
+
+		annotation SummarizationSetBy = User
+
+	column monitored_location
+		dataType: string
+		lineageTag: 8084fb17-6d8f-5680-83a1-17aa5c39180d
+		summarizeBy: none
+		sourceColumn: monitored_location
+
+		annotation SummarizationSetBy = User
+
+	column warehouse_id
+		dataType: string
+		lineageTag: a23baeff-8d15-52b4-9cc9-b80472941da3
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+		annotation SummarizationSetBy = User
+
+	column zone_id
+		dataType: string
+		lineageTag: cfd190c8-a026-55c9-bc17-c753da8d41a5
+		summarizeBy: none
+		sourceColumn: zone_id
+
+		annotation SummarizationSetBy = User
+
+	column sensor_min_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6b423b4e-167b-5eab-b871-5805d6061320
+		summarizeBy: none
+		sourceColumn: sensor_min_c
+
+		annotation SummarizationSetBy = User
+
+	column sensor_max_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4bdf6c5f-ca51-54d7-bc50-efd4b631adef
+		summarizeBy: none
+		sourceColumn: sensor_max_c
+
+		annotation SummarizationSetBy = User
+
+	column sensor_max_hum
+		dataType: double
+		formatString: #,0.00
+		lineageTag: dbc308a7-2d3a-5366-93bd-428010f7c4e7
+		summarizeBy: none
+		sourceColumn: sensor_max_hum
+
+		annotation SummarizationSetBy = User
+
+	column source_stream
+		dataType: string
+		lineageTag: 4a20b3ee-cf83-5cea-9995-96370aaaca32
+		summarizeBy: none
+		sourceColumn: source_stream
+
+		annotation SummarizationSetBy = User
+
+	column first_seen
+		dataType: dateTime
+		formatString: dd-mmm-yyyy hh:nn
+		lineageTag: ff2ac777-adaa-5e8b-a82c-8d3973ee0614
+		summarizeBy: none
+		sourceColumn: first_seen
+
+		annotation SummarizationSetBy = User
+
+	column last_seen
+		dataType: dateTime
+		formatString: dd-mmm-yyyy hh:nn
+		lineageTag: 353bbdc8-ae30-5d4f-a9a4-3769c74c12aa
+		summarizeBy: none
+		sourceColumn: last_seen
+
+		annotation SummarizationSetBy = User
+
+	column last_battery_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8571367d-d44d-5c3f-89b7-fa2dc6c956be
+		summarizeBy: none
+		sourceColumn: last_battery_pct
+
+		annotation SummarizationSetBy = User
+
+	column readings
+		dataType: int64
+		formatString: #,0
+		lineageTag: a7f2d865-7876-566e-b4d1-c6fd501940be
+		summarizeBy: none
+		sourceColumn: readings
+
+		annotation SummarizationSetBy = User
+
+	partition dim_device = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    trc_dim_device = Source{[Schema="trc",Item="dim_device"]}[Data]
+				in
+				    trc_dim_device
+
+	annotation PBI_ResultType = Table
+

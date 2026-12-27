@@ -1,0 +1,189 @@
+table _Measures
+	lineageTag: 1f6ead47-2fab-574e-8440-9e859f32bbfe
+
+	measure 'Latest Date Key' = CALCULATE ( MAX ( agg_thermal_daily[date_key] ), REMOVEFILTERS () )
+		formatString: 0
+		lineageTag: 785136b4-acff-5d39-9079-15f8e5a9f6d9
+
+	measure 'Data Through' = VAR k = [Latest Date Key] RETURN DATE ( INT ( k / 10000 ), MOD ( INT ( k / 100 ), 100 ), MOD ( k, 100 ) )
+		formatString: dd-mmm-yyyy
+		lineageTag: b40c573a-ae49-5938-9796-9688cb38e5b5
+
+	measure 'Days With Data' = COUNTROWS ( agg_thermal_daily )
+		formatString: #,0
+		lineageTag: 6f4f433f-727c-5b91-87a7-5159d2668d59
+
+	measure 'Excursion Minutes' = SUM ( agg_thermal_daily[excursion_minutes] )
+		formatString: #,0
+		lineageTag: c2e34b1b-39aa-5070-91ed-c669f3f56d50
+
+	measure 'Monitored Minutes' = SUM ( agg_thermal_daily[exposure_minutes] )
+		formatString: #,0
+		lineageTag: 7982446a-d104-5d46-8c11-358379f4fb6c
+
+	measure 'Hours Out of Range' = DIVIDE ( [Excursion Minutes], 60 )
+		formatString: #,0
+		lineageTag: d4b8e30b-7c5d-5df9-ae14-1eb2f0fd38b5
+
+	measure 'Time in Range %' = IF ( [Monitored Minutes] > 0, 1 - DIVIDE ( [Excursion Minutes], [Monitored Minutes] ) )
+		formatString: 0.00%
+		lineageTag: de698f88-9d2c-5494-8fd3-53dcc1596e8b
+
+	measure 'Excursion Readings' = SUM ( agg_thermal_daily[excursion_readings] )
+		formatString: #,0
+		lineageTag: 996f9a9c-736b-5cfa-901a-42218b68ea96
+
+	measure 'Sensor Readings' = SUM ( agg_thermal_daily[readings] )
+		formatString: #,0
+		lineageTag: ca891c11-2988-59f3-9919-bf8f7cf9b1fa
+
+	measure 'MKT C' = VAR k = 10000 VAR a = AVERAGEX ( agg_thermal_daily, EXP ( - k / ( agg_thermal_daily[mkt_c] + 273.15 ) ) ) RETURN IF ( a > 0, k / - LN ( a ) - 273.15 )
+		formatString: 0.00
+		lineageTag: a737651f-c570-511c-bd73-c25308703278
+
+	measure 'Hours Out of Range (hourly)' = DIVIDE ( SUM ( agg_thermal_hourly[excursion_minutes] ), 60 )
+		formatString: #,0.0
+		lineageTag: d5fc5e76-d22a-5d3b-8681-e6eb41a7ee48
+
+	measure 'Excursion Events' = COUNTROWS ( fact_excursion_event )
+		formatString: #,0
+		lineageTag: bfdbd9b3-749b-5eb6-b84c-b730a431c671
+
+	measure 'Critical Excursions' = CALCULATE ( COUNTROWS ( fact_excursion_event ), fact_excursion_event[severity] = "Critical" )
+		formatString: #,0
+		lineageTag: c92c9c29-09e4-59f9-9858-7152dae006d3
+
+	measure 'Open Alerts' = CALCULATE ( COUNTROWS ( fact_excursion_event ), fact_excursion_event[alert_status] = "Open" )
+		formatString: #,0
+		lineageTag: 2ca6083f-4c19-567d-ae8d-469e43e383a3
+
+	measure 'Peak Value at Risk $' = MAX ( fact_excursion_event[value_at_risk_usd] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: ddb8f8ca-3ecb-595e-8db8-3d54b5c3010e
+
+	measure 'Excursion Duration Hours' = DIVIDE ( SUM ( fact_excursion_event[duration_minutes] ), 60 )
+		formatString: #,0.0
+		lineageTag: 3e007958-0e1c-55cd-85f2-ba3986ae7f28
+
+	measure 'Max Deviation C' = MAX ( fact_excursion_event[max_deviation_c] )
+		formatString: 0.0
+		lineageTag: 514fbf93-c9ae-5a64-ae91-901f3661e654
+
+	measure 'Delivery Lines' = COUNTROWS ( fact_shipment_coldchain )
+		formatString: #,0
+		lineageTag: b579ac6b-3e68-54f6-ba4b-063e16f6742c
+
+	measure 'OTIF %' = AVERAGE ( fact_shipment_coldchain[is_otif] )
+		formatString: 0.0%
+		lineageTag: 71210623-7588-5e7e-996c-0a4b3fb49597
+
+	measure 'On-Time %' = AVERAGE ( fact_shipment_coldchain[is_ontime] )
+		formatString: 0.0%
+		lineageTag: 27b38986-a33b-5448-b6c7-9c7c3402706c
+
+	measure 'In-Full %' = AVERAGE ( fact_shipment_coldchain[is_infull] )
+		formatString: 0.0%
+		lineageTag: 56255b13-6c31-50e2-bea6-f402527538af
+
+	measure 'Freight Cost $' = SUM ( fact_shipment_coldchain[freight_cost_usd] )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 66cee6c6-bc6a-5a83-a153-18af9d508523
+
+	measure 'Freight per Pack $' = DIVIDE ( [Freight Cost $], SUM ( fact_shipment_coldchain[qty_shipped] ) )
+		formatString: \$#,0.000;(\$#,0.000);\$#,0.000
+		lineageTag: 4ace9856-880e-532e-be90-e1632abdd5d6
+
+	measure 'Freight per Mile $' = DIVIDE ( [Freight Cost $], SUM ( fact_shipment_coldchain[distance_miles] ) )
+		formatString: \$#,0.000;(\$#,0.000);\$#,0.000
+		lineageTag: b12aeff3-d67c-59d8-a024-ed2b03b7f58f
+
+	measure 'Shock Readings' = SUM ( fact_shipment_coldchain[shock_breach_readings] )
+		formatString: #,0
+		lineageTag: ce34aa8b-ee9e-5595-a75e-f50924f1c6ae
+
+	measure 'Lines with Shock' = CALCULATE ( COUNTROWS ( fact_shipment_coldchain ), fact_shipment_coldchain[shock_breach_readings] > 0 )
+		formatString: #,0
+		lineageTag: e8c6805a-3ccd-5e49-8fe3-9ed30ea38bae
+
+	measure 'Damaged Packs' = SUM ( fact_shipment_coldchain[qty_damaged] )
+		formatString: #,0
+		lineageTag: 26152e7c-fc36-5552-bfab-d298363a5da8
+
+	measure 'Avg Transit Hours' = AVERAGE ( fact_shipment_coldchain[transit_hours] )
+		formatString: 0.0
+		lineageTag: de69637a-624d-5716-b2b0-216868b4a316
+
+	measure 'Compliance Gaps' = CALCULATE ( COUNTROWS ( fact_shipment_coldchain ), fact_shipment_coldchain[compliance_gap] = "Y" )
+		formatString: #,0
+		lineageTag: 5ffa3f48-08b1-5834-8a2d-10d692b368a7
+
+	measure 'Lots Traced' = COUNTROWS ( fact_batch_trace )
+		formatString: #,0
+		lineageTag: 49ecebea-29ac-5e4f-b733-3795e4326b39
+
+	measure 'Lots Intact' = CALCULATE ( COUNTROWS ( fact_batch_trace ), fact_batch_trace[integrity_status] = "Intact" )
+		formatString: #,0
+		lineageTag: 76f2b8dd-6a50-52c4-bf2c-12efa5a9f35a
+
+	measure 'Lots Over Budget' = CALCULATE ( COUNTROWS ( fact_batch_trace ), fact_batch_trace[integrity_status] = "Excursion budget exceeded" )
+		formatString: #,0
+		lineageTag: fe0894d5-d462-5793-ace6-530fd608f5c6
+
+	measure 'Lots Within Budget %' = DIVIDE ( [Lots Traced] - [Lots Over Budget], [Lots Traced] )
+		formatString: 0.0%
+		lineageTag: 4cbec776-bb4b-5144-adfa-557063213cbb
+
+	measure 'Quality Review Lots' = CALCULATE ( COUNTROWS ( fact_batch_trace ), fact_batch_trace[quality_action] = "Quality review needed" )
+		formatString: #,0
+		lineageTag: 9fb10fce-6075-5cca-9e03-a39821b95af2
+
+	measure 'Value Under Review $' = CALCULATE ( SUM ( fact_batch_trace[value_on_hand_usd] ), fact_batch_trace[quality_action] = "Quality review needed" )
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: f9512183-3ca5-57f4-a1a9-4a8eb22ba719
+
+	measure 'Lot Hours Out of Range' = DIVIDE ( SUM ( fact_batch_trace[excursion_minutes] ), 60 )
+		formatString: #,0.0
+		lineageTag: 82ba8933-f7f2-5039-a305-8d7fc2834844
+
+	measure 'Budget Target %' = 0.95
+		formatString: 0%
+		lineageTag: f3213b3c-b768-5ff1-9b04-26b311b7db38
+
+	measure 'Gauge Max' = 1
+		formatString: 0%
+		lineageTag: 5d456da2-77d1-55ae-bfe5-c7b8a7202610
+
+	measure Medicine = IF ( HASONEVALUE ( fact_batch_trace[warehouse_lot_id] ), MAXX ( fact_batch_trace, RELATED ( dim_medicine[med_name] ) ) )
+		lineageTag: bf0a56fe-3a0f-5feb-bf0f-3e73bd577aee
+
+	measure Route = IF ( HASONEVALUE ( fact_batch_trace[warehouse_lot_id] ), MAXX ( fact_batch_trace, RELATED ( dim_plant[plant_name] ) & "  >  " & RELATED ( dim_carrier[carrier_name] ) & "  >  " & RELATED ( dim_warehouse[warehouse_id] ) & " " & fact_batch_trace[area_type] ) )
+		lineageTag: b385abdf-99c7-56af-91c6-1bcbcd53a167
+
+	measure 'Days Stored' = AVERAGE ( fact_batch_trace[days_stored] )
+		formatString: #,0
+		lineageTag: e235e8f8-f3d9-5cfe-a1b1-b0291438024f
+
+	measure 'Quality Action' = SELECTEDVALUE ( fact_batch_trace[quality_action] )
+		lineageTag: 009d1768-c979-5108-b741-27c45264e6ba
+
+	measure 'Summary Excursions' = "Warehouse areas and vehicles stayed in range " & FORMAT ( [Time in Range %], "0.00%" ) & " of the time. " & FORMAT ( [Excursion Events] + 0, "#,0" ) & " excursions (" & FORMAT ( [Critical Excursions] + 0, "#,0" ) & " critical) added up to " & FORMAT ( [Hours Out of Range], "#,0" ) & " hours out of range; " & FORMAT ( [Open Alerts] + 0, "#,0" ) & " alerts are still open. Data through " & FORMAT ( [Data Through], "dd-mmm-yyyy" ) & "."
+		formatString: @
+		lineageTag: 8d3760d8-b7e6-5add-b853-e4fddeb04f91
+
+	measure 'Summary Carriers' = FORMAT ( [Delivery Lines], "#,0" ) & " shipment lines were delivered " & FORMAT ( [OTIF %], "0.0%" ) & " on time and in full, at " & FORMAT ( [Freight per Pack $], "$0.000" ) & " freight per pack. " & FORMAT ( [Lines with Shock] + 0, "#,0" ) & " lines took a shock above 2.5 G in transit; " & FORMAT ( [Compliance Gaps] + 0, "#,0" ) & " logger excursions were not reported by the carrier."
+		formatString: @
+		lineageTag: 67481ca6-6e60-53bf-adc8-40df428406f5
+
+	measure 'Summary Trace' = FORMAT ( [Lots Traced], "#,0" ) & " warehouse lots are traced from plant to storage zone. " & FORMAT ( [Lots Within Budget %], "0.0%" ) & " stayed inside the 24-hour excursion budget; " & FORMAT ( [Quality Review Lots] + 0, "#,0" ) & " lots worth " & FORMAT ( [Value Under Review $] + 0, "$#,0" ) & " on hand need a quality review before release."
+		formatString: @
+		lineageTag: 9d5dd631-4564-51fb-8231-5c0e1e556853
+
+	column Value
+		lineageTag: 8a7620b1-2769-4eaa-bae2-c9edbeb1c0b1
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = { 0 }
+

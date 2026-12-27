@@ -1,0 +1,77 @@
+table dim_storage_zone
+	lineageTag: fba9fb58-a90c-5c64-8502-4c9030a516df
+
+	column zone_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 75c1aba3-7d5f-53e4-97bf-ff21aafefe20
+		summarizeBy: none
+		sourceColumn: zone_key
+
+		annotation SummarizationSetBy = User
+
+	column zone_id
+		dataType: string
+		lineageTag: 406de04f-0261-50e8-97ec-899cf8f71bae
+		summarizeBy: none
+		sourceColumn: zone_id
+
+		annotation SummarizationSetBy = User
+
+	column zone_warehouseid
+		dataType: string
+		lineageTag: 18c39419-6c12-5eb5-adb1-0b063c18b670
+		summarizeBy: none
+		sourceColumn: zone_warehouseid
+
+		annotation SummarizationSetBy = User
+
+	column storage_condition
+		dataType: string
+		lineageTag: f7e65362-21f3-5277-b784-358a4751e434
+		summarizeBy: none
+		sourceColumn: storage_condition
+
+		annotation SummarizationSetBy = User
+
+	column eff_start_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: bdcf9444-bdb7-5219-8c1b-4ceb74f8854f
+		summarizeBy: none
+		sourceColumn: eff_start_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column eff_end_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 5dbc2092-9a7c-55b1-a879-f2fde3ab78e0
+		summarizeBy: none
+		sourceColumn: eff_end_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_current
+		dataType: string
+		lineageTag: a969ff23-3e4e-5298-a08e-b0071bf3e14c
+		summarizeBy: none
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = User
+
+	partition dim_storage_zone = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    inv_dim_storage_zone = Source{[Schema="inv",Item="dim_storage_zone"]}[Data]
+				in
+				    inv_dim_storage_zone
+
+	annotation PBI_ResultType = Table
+

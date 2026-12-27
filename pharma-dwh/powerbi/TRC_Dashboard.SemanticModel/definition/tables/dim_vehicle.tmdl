@@ -1,0 +1,71 @@
+table dim_vehicle
+	lineageTag: d9efaaeb-d46b-5a09-9f47-a98dd6e972c8
+
+	column vehicle_key
+		dataType: int64
+		formatString: 0
+		lineageTag: fc53e5bc-7d5d-5df9-a266-0fd892cc15c4
+		summarizeBy: none
+		sourceColumn: vehicle_key
+
+		annotation SummarizationSetBy = User
+
+	column vehicle_type_id
+		dataType: string
+		lineageTag: d71c6ce1-e7c6-52d2-be78-6a78298f80b9
+		summarizeBy: none
+		sourceColumn: vehicle_type_id
+
+		annotation SummarizationSetBy = User
+
+	column vehicle_class
+		dataType: string
+		lineageTag: 4775a258-257c-58de-b767-8aa4e4c9fea8
+		summarizeBy: none
+		sourceColumn: vehicle_class
+
+		annotation SummarizationSetBy = User
+
+	column temperature_controlled
+		dataType: string
+		lineageTag: 183416e0-4182-523d-804a-3cb2d508776e
+		summarizeBy: none
+		sourceColumn: temperature_controlled
+
+		annotation SummarizationSetBy = User
+
+	column carrier_id
+		dataType: string
+		lineageTag: ea7b9ec4-fc21-59cb-bdc3-d65a8b36d4a9
+		summarizeBy: none
+		sourceColumn: carrier_id
+
+		annotation SummarizationSetBy = User
+
+	column carrier_name
+		dataType: string
+		lineageTag: a49e2558-1e7e-5e43-9d32-ede094706802
+		summarizeBy: none
+		sourceColumn: carrier_name
+
+		annotation SummarizationSetBy = User
+
+	column transport_mode
+		dataType: string
+		lineageTag: 959deb97-1fb0-5ce2-acd3-bf7ae0702d8c
+		summarizeBy: none
+		sourceColumn: transport_mode
+
+		annotation SummarizationSetBy = User
+
+	partition dim_vehicle = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    trc_dim_vehicle = Source{[Schema="trc",Item="dim_vehicle"]}[Data]
+				in
+				    trc_dim_vehicle
+
+	annotation PBI_ResultType = Table
+

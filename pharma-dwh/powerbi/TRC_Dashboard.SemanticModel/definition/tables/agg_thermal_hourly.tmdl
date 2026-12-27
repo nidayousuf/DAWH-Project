@@ -1,0 +1,202 @@
+table agg_thermal_hourly
+	lineageTag: 7ff1057d-0bc7-5990-861d-1abdf33c4f43
+
+	column hour_ts
+		dataType: dateTime
+		formatString: dd-mmm-yyyy hh:nn
+		lineageTag: 3c6b1a05-8843-5b42-a349-47206419d71d
+		summarizeBy: none
+		sourceColumn: hour_ts
+
+		annotation SummarizationSetBy = User
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a6c10c95-5fa8-52d9-9be6-6816712c7c6e
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = User
+
+	column hour_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 333fb319-f4f1-5171-8820-8e08c9983fbc
+		summarizeBy: none
+		sourceColumn: hour_key
+
+		annotation SummarizationSetBy = User
+
+	column device_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e88ca08-9991-573f-a54e-a8af384a3728
+		summarizeBy: none
+		sourceColumn: device_key
+
+		annotation SummarizationSetBy = User
+
+	column vehicle_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5440aee2-1689-55e0-8d83-5ae6153fb6b6
+		summarizeBy: none
+		sourceColumn: vehicle_key
+
+		annotation SummarizationSetBy = User
+
+	column warehouse_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 986f7fe9-5494-5ac7-a917-41de5dee2011
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+		annotation SummarizationSetBy = User
+
+	column zone_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a0c9f2f-af4c-51e5-bb8a-0c32c428868d
+		summarizeBy: none
+		sourceColumn: zone_key
+
+		annotation SummarizationSetBy = User
+
+	column area_type
+		dataType: string
+		lineageTag: 649e43f8-b4e0-5ff2-99e1-32042ffaa10b
+		summarizeBy: none
+		sourceColumn: area_type
+
+		annotation SummarizationSetBy = User
+
+	column readings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 121b96e0-650d-58b7-bf3a-652096ede629
+		summarizeBy: none
+		sourceColumn: readings
+
+		annotation SummarizationSetBy = User
+
+	column avg_temp_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 256b870a-161a-59cd-9683-aeb730e7baa1
+		summarizeBy: none
+		sourceColumn: avg_temp_c
+
+		annotation SummarizationSetBy = User
+
+	column min_temp_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8ed52cd9-0d3a-5018-a205-6162a938f51b
+		summarizeBy: none
+		sourceColumn: min_temp_c
+
+		annotation SummarizationSetBy = User
+
+	column max_temp_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 10433fd6-3815-5dad-b358-02b7dc13c2ed
+		summarizeBy: none
+		sourceColumn: max_temp_c
+
+		annotation SummarizationSetBy = User
+
+	column avg_humidity_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ff484f7d-cf3f-5dc8-85d1-88d191b95bb5
+		summarizeBy: none
+		sourceColumn: avg_humidity_pct
+
+		annotation SummarizationSetBy = User
+
+	column max_humidity_pct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 574a4e51-5640-5ebf-b87c-16a830742ff7
+		summarizeBy: none
+		sourceColumn: max_humidity_pct
+
+		annotation SummarizationSetBy = User
+
+	column max_shock_g
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b503a090-6c06-5dc8-b0fa-6992f140913a
+		summarizeBy: none
+		sourceColumn: max_shock_g
+
+		annotation SummarizationSetBy = User
+
+	column excursion_readings
+		dataType: int64
+		formatString: #,0
+		lineageTag: adf4001a-93ac-5ec3-af51-1446d4656a7b
+		summarizeBy: none
+		sourceColumn: excursion_readings
+
+		annotation SummarizationSetBy = User
+
+	column critical_readings
+		dataType: int64
+		formatString: #,0
+		lineageTag: b2f58374-8db6-5166-bf39-bf748e3a24de
+		summarizeBy: none
+		sourceColumn: critical_readings
+
+		annotation SummarizationSetBy = User
+
+	column exposure_minutes
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3d6d0184-3663-5c91-b133-adc0f41c7876
+		summarizeBy: none
+		sourceColumn: exposure_minutes
+
+		annotation SummarizationSetBy = User
+
+	column excursion_minutes
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9027cc00-08ef-5cb9-891a-d3a41b2bf421
+		summarizeBy: none
+		sourceColumn: excursion_minutes
+
+		annotation SummarizationSetBy = User
+
+	column degree_minutes
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 460e5e1c-bf4c-5c21-9e7d-9621ec615d38
+		summarizeBy: none
+		sourceColumn: degree_minutes
+
+		annotation SummarizationSetBy = User
+
+	column max_deviation_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b8ca984f-bc60-5d9c-8e95-a7057e6f65d1
+		summarizeBy: none
+		sourceColumn: max_deviation_c
+
+		annotation SummarizationSetBy = User
+
+	partition agg_thermal_hourly = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    trc_agg_thermal_hourly = Source{[Schema="trc",Item="agg_thermal_hourly"]}[Data]
+				in
+				    trc_agg_thermal_hourly
+
+	annotation PBI_ResultType = Table
+

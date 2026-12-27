@@ -1,0 +1,259 @@
+table fact_batch_trace
+	lineageTag: 6043215e-2ec6-586d-a767-936a5cf74898
+
+	column trace_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 5febfcd7-cd24-5fdf-adf9-8f4327535320
+		summarizeBy: none
+		sourceColumn: trace_key
+
+		annotation SummarizationSetBy = User
+
+	column received_datekey
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d1f2b17-3a48-5e5f-b5ba-0e59ecba1f9f
+		summarizeBy: none
+		sourceColumn: received_datekey
+
+		annotation SummarizationSetBy = User
+
+	column lastseen_datekey
+		dataType: int64
+		formatString: 0
+		lineageTag: ff637a33-d2ef-586b-8a3f-37b5951ef060
+		summarizeBy: none
+		sourceColumn: lastseen_datekey
+
+		annotation SummarizationSetBy = User
+
+	column batch_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fb7a08b-4de4-532a-b98c-7c2730cadbc8
+		summarizeBy: none
+		sourceColumn: batch_key
+
+		annotation SummarizationSetBy = User
+
+	column med_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f7e192a1-b0a1-5674-b9f9-ed1efb972cd8
+		summarizeBy: none
+		sourceColumn: med_key
+
+		annotation SummarizationSetBy = User
+
+	column plant_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 861de62b-af6f-55a3-9c61-5e3510a2420e
+		summarizeBy: none
+		sourceColumn: plant_key
+
+		annotation SummarizationSetBy = User
+
+	column carrier_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 36cc9416-c37c-57a0-9e43-c93de208bba7
+		summarizeBy: none
+		sourceColumn: carrier_key
+
+		annotation SummarizationSetBy = User
+
+	column vehicle_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a23f51d-979e-508e-97c2-7db2ed9f1795
+		summarizeBy: none
+		sourceColumn: vehicle_key
+
+		annotation SummarizationSetBy = User
+
+	column warehouse_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d9ce10d-f7f1-5b87-9de4-ff72cde7868a
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+		annotation SummarizationSetBy = User
+
+	column zone_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e0cb8b37-6a34-5647-96f9-e8f98637a90e
+		summarizeBy: none
+		sourceColumn: zone_key
+
+		annotation SummarizationSetBy = User
+
+	column warehouse_lot_id
+		dataType: string
+		lineageTag: ee226537-6b3b-52fc-ad8e-27a764a99e01
+		summarizeBy: none
+		sourceColumn: warehouse_lot_id
+
+		annotation SummarizationSetBy = User
+
+	column inbound_shipment_id
+		dataType: string
+		lineageTag: 65aa9f84-d70a-577e-9508-b8fba2631532
+		summarizeBy: none
+		sourceColumn: inbound_shipment_id
+
+		annotation SummarizationSetBy = User
+
+	column area_type
+		dataType: string
+		lineageTag: ba10ce9f-ec75-51f6-953f-53b3b2f9fa26
+		summarizeBy: none
+		sourceColumn: area_type
+
+		annotation SummarizationSetBy = User
+
+	column days_stored
+		dataType: int64
+		formatString: #,0
+		lineageTag: 03969030-9688-5626-a912-3fbe30bd1908
+		summarizeBy: none
+		sourceColumn: days_stored
+
+		annotation SummarizationSetBy = User
+
+	column qty_received
+		dataType: int64
+		formatString: #,0
+		lineageTag: cb7539df-3d95-563d-9985-10370e7ae25f
+		summarizeBy: none
+		sourceColumn: qty_received
+
+		annotation SummarizationSetBy = User
+
+	column qty_on_hand
+		dataType: int64
+		formatString: #,0
+		lineageTag: 44deabb6-d4d5-5faa-91bf-e2f5128fb3af
+		summarizeBy: none
+		sourceColumn: qty_on_hand
+
+		annotation SummarizationSetBy = User
+
+	column qty_shipped_out
+		dataType: int64
+		formatString: #,0
+		lineageTag: de461697-9352-5c35-9c7e-eafbd3b74b37
+		summarizeBy: none
+		sourceColumn: qty_shipped_out
+
+		annotation SummarizationSetBy = User
+
+	column transit_excursion_readings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 690e62cb-3a63-5051-9226-d9bc12e66104
+		summarizeBy: none
+		sourceColumn: transit_excursion_readings
+
+		annotation SummarizationSetBy = User
+
+	column transit_shock_readings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6f565921-d23d-5044-b028-56ed24f0562f
+		summarizeBy: none
+		sourceColumn: transit_shock_readings
+
+		annotation SummarizationSetBy = User
+
+	column transit_status
+		dataType: string
+		lineageTag: 8091507c-f230-5649-a5ec-f26780d104ca
+		summarizeBy: none
+		sourceColumn: transit_status
+
+		annotation SummarizationSetBy = User
+
+	column storage_excursion_readings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0ca79e78-0af0-52ab-b365-9b1220a7a403
+		summarizeBy: none
+		sourceColumn: storage_excursion_readings
+
+		annotation SummarizationSetBy = User
+
+	column storage_critical_readings
+		dataType: int64
+		formatString: #,0
+		lineageTag: c4a1be7f-aa4e-5f71-9b55-fb1c9c656c70
+		summarizeBy: none
+		sourceColumn: storage_critical_readings
+
+		annotation SummarizationSetBy = User
+
+	column storage_max_deviation_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 717ed2fc-c46a-5608-b095-3a6885b0b7dd
+		summarizeBy: none
+		sourceColumn: storage_max_deviation_c
+
+		annotation SummarizationSetBy = User
+
+	column value_on_hand_usd
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a748ef9b-b703-51be-85e1-bf754694e60a
+		summarizeBy: none
+		sourceColumn: value_on_hand_usd
+
+		annotation SummarizationSetBy = User
+
+	column excursion_minutes
+		dataType: int64
+		formatString: #,0
+		lineageTag: 99bc0791-035a-5d2a-addd-f41f0444b230
+		summarizeBy: none
+		sourceColumn: excursion_minutes
+
+		annotation SummarizationSetBy = User
+
+	column integrity_status
+		dataType: string
+		lineageTag: d78efbf9-7d99-54dd-8e6e-3415cb34c712
+		summarizeBy: none
+		sourceColumn: integrity_status
+
+		annotation SummarizationSetBy = User
+
+	column quality_action
+		dataType: string
+		lineageTag: 723ef292-0032-543f-997a-e814a35d6733
+		summarizeBy: none
+		sourceColumn: quality_action
+
+		annotation SummarizationSetBy = User
+
+	column handling_flag
+		dataType: string
+		lineageTag: d09ba557-3fd3-5b09-b48b-9bc21ce42c88
+		summarizeBy: none
+		sourceColumn: handling_flag
+
+		annotation SummarizationSetBy = User
+
+	partition fact_batch_trace = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    trc_fact_batch_trace = Source{[Schema="trc",Item="fact_batch_trace"]}[Data]
+				in
+				    trc_fact_batch_trace
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,133 @@
+relationship 171457f2-0d85-5a64-b012-c76b378380ad
+	fromColumn: agg_thermal_daily.date_key
+	toColumn: dim_date.date_key
+
+relationship 95e585f5-48b3-51e2-abff-ab52a3cf413c
+	fromColumn: agg_thermal_daily.warehouse_key
+	toColumn: dim_warehouse.warehouse_key
+
+relationship 34c40bab-1d03-54d8-ab04-df5a5815aac5
+	fromColumn: agg_thermal_daily.vehicle_key
+	toColumn: dim_vehicle.vehicle_key
+
+relationship bf8168e0-ce4f-5d5e-beac-12e65472f0cd
+	fromColumn: agg_thermal_hourly.date_key
+	toColumn: dim_date.date_key
+
+relationship efecb8ee-9991-578f-846c-c063a172b150
+	fromColumn: agg_thermal_hourly.hour_key
+	toColumn: dim_hour.hour_key
+
+relationship 11b2e427-c785-5b85-b011-9cf81bf6379c
+	fromColumn: agg_thermal_hourly.device_key
+	toColumn: dim_device.device_key
+
+relationship c59f2299-5335-5a15-82b1-be67a51b57d1
+	fromColumn: agg_thermal_hourly.warehouse_key
+	toColumn: dim_warehouse.warehouse_key
+
+relationship 0a6302c5-726f-53fb-afd0-79e7bf16cd93
+	fromColumn: agg_thermal_hourly.vehicle_key
+	toColumn: dim_vehicle.vehicle_key
+
+relationship 6c6f1b7f-7c81-5bb3-9e8b-8dce6aca3967
+	fromColumn: fact_excursion_event.start_datekey
+	toColumn: dim_date.date_key
+
+relationship 01a669ee-0b80-5ee0-9055-195ba66b3799
+	fromColumn: fact_excursion_event.start_hourkey
+	toColumn: dim_hour.hour_key
+
+relationship ab27c143-2ffd-5d04-8851-52786bfa6158
+	fromColumn: fact_excursion_event.device_key
+	toColumn: dim_device.device_key
+
+relationship 36e27ea4-b24d-534b-a36e-7f48a64e6e45
+	fromColumn: fact_excursion_event.vehicle_key
+	toColumn: dim_vehicle.vehicle_key
+
+relationship 02e7eeb9-5edd-511a-ae79-e810a9631327
+	fromColumn: fact_excursion_event.warehouse_key
+	toColumn: dim_warehouse.warehouse_key
+
+relationship d7a17b98-722e-5e12-8457-aa756034eb0d
+	fromColumn: fact_excursion_event.carrier_key
+	toColumn: dim_carrier.carrier_key
+
+relationship 16480600-b404-50a9-82db-44b0f2fa3b16
+	fromColumn: fact_excursion_event.med_key
+	toColumn: dim_medicine.med_key
+
+relationship 762abdc2-b5bf-5447-867d-c33829e49093
+	fromColumn: fact_excursion_event.batch_key
+	toColumn: dim_batch.batch_key
+
+relationship 763b9f60-b66e-59a0-b38a-8a1c64fc1470
+	fromColumn: fact_shipment_coldchain.dispatch_datekey
+	toColumn: dim_date.date_key
+
+relationship 06a0c85a-d05d-589a-bc68-09b1d2bdadf0
+	isActive: false
+	fromColumn: fact_shipment_coldchain.delivered_datekey
+	toColumn: dim_date.date_key
+
+relationship f0733ed6-699b-56da-b605-f3e6bf8b119a
+	fromColumn: fact_shipment_coldchain.med_key
+	toColumn: dim_medicine.med_key
+
+relationship 03bc9efd-5e98-54e1-af42-0fa1e7a2e705
+	fromColumn: fact_shipment_coldchain.batch_key
+	toColumn: dim_batch.batch_key
+
+relationship 39cd6422-ecbe-5551-b341-658c0d18c61c
+	fromColumn: fact_shipment_coldchain.plant_key
+	toColumn: dim_plant.plant_key
+
+relationship 7d6b5a76-8e94-57ac-bdfc-fa3a7ca2ac39
+	fromColumn: fact_shipment_coldchain.warehouse_key
+	toColumn: dim_warehouse.warehouse_key
+
+relationship 540ca2fe-99f9-57e9-9a61-3fb992dd7938
+	fromColumn: fact_shipment_coldchain.carrier_key
+	toColumn: dim_carrier.carrier_key
+
+relationship 2be3f44f-d88b-5643-9a80-29d8c7577b19
+	fromColumn: fact_shipment_coldchain.vehicle_key
+	toColumn: dim_vehicle.vehicle_key
+
+relationship ac3856a4-5a54-5b7f-855b-529104c8d902
+	fromColumn: fact_shipment_coldchain.device_key
+	toColumn: dim_device.device_key
+
+relationship 91aebac0-a663-5f46-a29e-6f3a62f8d1cd
+	fromColumn: fact_batch_trace.received_datekey
+	toColumn: dim_date.date_key
+
+relationship a9827c20-d29f-5614-9282-1a43dc547cdb
+	fromColumn: fact_batch_trace.batch_key
+	toColumn: dim_batch.batch_key
+
+relationship 1d0390f3-517d-549e-b293-bef6135511a7
+	fromColumn: fact_batch_trace.med_key
+	toColumn: dim_medicine.med_key
+
+relationship a1413504-a0e1-572a-9355-4c16d1d859d3
+	fromColumn: fact_batch_trace.plant_key
+	toColumn: dim_plant.plant_key
+
+relationship f4b058b1-59e8-5f6e-9838-f3e69a15bac8
+	fromColumn: fact_batch_trace.carrier_key
+	toColumn: dim_carrier.carrier_key
+
+relationship 4fd9ce77-5a9a-5f20-992f-8efdf7ac78ab
+	fromColumn: fact_batch_trace.vehicle_key
+	toColumn: dim_vehicle.vehicle_key
+
+relationship fff23219-1a59-530e-8552-aa9f1324d04d
+	fromColumn: fact_batch_trace.warehouse_key
+	toColumn: dim_warehouse.warehouse_key
+
+relationship c215b43c-ae6c-5db2-b5ff-019a61ec8f88
+	fromColumn: fact_batch_trace.zone_key
+	toColumn: dim_storage_zone.zone_key
+

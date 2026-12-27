@@ -1,0 +1,179 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f845339c2d6b6779ed7d",
+  "position": {
+    "x": 1070,
+    "y": 690,
+    "z": 2500,
+    "height": 372,
+    "width": 462,
+    "tabOrder": 2500
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_device"
+                    }
+                  },
+                  "Property": "monitored_location"
+                }
+              },
+              "queryRef": "dim_device.monitored_location",
+              "nativeQueryRef": "monitored_location",
+              "active": true,
+              "displayName": "Location"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_device"
+                    }
+                  },
+                  "Property": "device_id"
+                }
+              },
+              "queryRef": "dim_device.device_id",
+              "nativeQueryRef": "device_id",
+              "active": true,
+              "displayName": "Device"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Critical Excursions"
+                }
+              },
+              "queryRef": "_Measures.Critical Excursions",
+              "nativeQueryRef": "Critical Excursions",
+              "displayName": "Critical",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Excursion Events"
+                }
+              },
+              "queryRef": "_Measures.Excursion Events",
+              "nativeQueryRef": "Excursion Events",
+              "displayName": "Events",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Max Deviation C"
+                }
+              },
+              "queryRef": "_Measures.Max Deviation C",
+              "nativeQueryRef": "Max Deviation C",
+              "displayName": "Max deviation C",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Open Alerts"
+                }
+              },
+              "queryRef": "_Measures.Open Alerts",
+              "nativeQueryRef": "Open Alerts",
+              "displayName": "Open",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Measures"
+                  }
+                },
+                "Property": "Critical Excursions"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Which sensors raised the most critical alerts?'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Critical = 3 C or more outside range, 5+ humidity points over, or 3.5 G or more'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,427 @@
+table fact_shipment_coldchain
+	lineageTag: 2faecb79-74e3-5952-8f7f-8e95d17e034d
+
+	column shipline_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b8e71af-063b-50f8-b73c-847f0a13e3fb
+		summarizeBy: none
+		sourceColumn: shipline_key
+
+		annotation SummarizationSetBy = User
+
+	column dispatch_datekey
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fdfc84c-a8da-5ed2-9c82-9df8f51231b4
+		summarizeBy: none
+		sourceColumn: dispatch_datekey
+
+		annotation SummarizationSetBy = User
+
+	column promised_datekey
+		dataType: int64
+		formatString: 0
+		lineageTag: 652dd248-9e93-50fd-a0fd-c7bef4335cf0
+		summarizeBy: none
+		sourceColumn: promised_datekey
+
+		annotation SummarizationSetBy = User
+
+	column delivered_datekey
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ed07bd1-8167-510c-90db-c2cf41477f82
+		summarizeBy: none
+		sourceColumn: delivered_datekey
+
+		annotation SummarizationSetBy = User
+
+	column med_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c11a078b-dc57-56b6-b72a-d19ba119b7e5
+		summarizeBy: none
+		sourceColumn: med_key
+
+		annotation SummarizationSetBy = User
+
+	column batch_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 412c4c2e-61ed-57c9-a7de-ae5a2d7a9213
+		summarizeBy: none
+		sourceColumn: batch_key
+
+		annotation SummarizationSetBy = User
+
+	column plant_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c9c5a26b-3d75-5e23-aa40-b2fdad44e4a3
+		summarizeBy: none
+		sourceColumn: plant_key
+
+		annotation SummarizationSetBy = User
+
+	column warehouse_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4dba856d-0cd8-54e8-a10f-5f7ffce99ca4
+		summarizeBy: none
+		sourceColumn: warehouse_key
+
+		annotation SummarizationSetBy = User
+
+	column carrier_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f05727a0-499e-5c74-a7d6-784aa855db6c
+		summarizeBy: none
+		sourceColumn: carrier_key
+
+		annotation SummarizationSetBy = User
+
+	column vehicle_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c9b786bb-321d-508a-940b-5e88b0045d2b
+		summarizeBy: none
+		sourceColumn: vehicle_key
+
+		annotation SummarizationSetBy = User
+
+	column device_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e77aad7a-7a2a-54dd-a618-1d241c0f9050
+		summarizeBy: none
+		sourceColumn: device_key
+
+		annotation SummarizationSetBy = User
+
+	column shipment_id
+		dataType: string
+		lineageTag: 97802f1e-cb42-584f-ba55-6e898e74e645
+		summarizeBy: none
+		sourceColumn: shipment_id
+
+		annotation SummarizationSetBy = User
+
+	column shipment_lineno
+		dataType: int64
+		formatString: #,0
+		lineageTag: c0c3ee48-a071-58f4-8a91-0be4794f8f78
+		summarizeBy: none
+		sourceColumn: shipment_lineno
+
+		annotation SummarizationSetBy = User
+
+	column sscc18
+		dataType: string
+		lineageTag: 77c9aef7-eba2-5428-a48a-574c6966ae9e
+		summarizeBy: none
+		sourceColumn: sscc18
+
+		annotation SummarizationSetBy = User
+
+	column seal_no
+		dataType: string
+		lineageTag: d95f0c6d-2f91-55b2-bd67-066fc46c2019
+		summarizeBy: none
+		sourceColumn: seal_no
+
+		annotation SummarizationSetBy = User
+
+	column shipment_status
+		dataType: string
+		lineageTag: a71c269d-6b31-5244-ad0d-9cd5b5b788a9
+		summarizeBy: none
+		sourceColumn: shipment_status
+
+		annotation SummarizationSetBy = User
+
+	column exception_reason
+		dataType: string
+		lineageTag: 96f860dd-75d8-5478-b49e-2a506268f59c
+		summarizeBy: none
+		sourceColumn: exception_reason
+
+		annotation SummarizationSetBy = User
+
+	column coldchain_required
+		dataType: string
+		lineageTag: 681748ca-cd23-5dcf-985f-af5655b05ecf
+		summarizeBy: none
+		sourceColumn: coldchain_required
+
+		annotation SummarizationSetBy = User
+
+	column tempmonitor_required
+		dataType: string
+		lineageTag: 9f2602e4-e2ac-5b23-a2ce-0b94d3ae46fd
+		summarizeBy: none
+		sourceColumn: tempmonitor_required
+
+		annotation SummarizationSetBy = User
+
+	column qty_shipped
+		dataType: int64
+		formatString: #,0
+		lineageTag: dd457a20-0b8c-5270-93ea-78741457d950
+		summarizeBy: none
+		sourceColumn: qty_shipped
+
+		annotation SummarizationSetBy = User
+
+	column qty_received
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0754809c-f520-5f1e-95b0-fc75609b3b94
+		summarizeBy: none
+		sourceColumn: qty_received
+
+		annotation SummarizationSetBy = User
+
+	column qty_damaged
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8e76aa79-0543-5c40-bc5a-e9d04670452d
+		summarizeBy: none
+		sourceColumn: qty_damaged
+
+		annotation SummarizationSetBy = User
+
+	column qty_short
+		dataType: int64
+		formatString: #,0
+		lineageTag: 72d1c57b-b7fd-5a53-b35f-aa037db6a0bd
+		summarizeBy: none
+		sourceColumn: qty_short
+
+		annotation SummarizationSetBy = User
+
+	column distance_miles
+		dataType: int64
+		formatString: #,0
+		lineageTag: 787822ef-721a-54b9-a845-b776bc1c8b2b
+		summarizeBy: none
+		sourceColumn: distance_miles
+
+		annotation SummarizationSetBy = User
+
+	column transit_hours
+		dataType: int64
+		formatString: #,0
+		lineageTag: 00548684-c0c1-548f-a124-1e96b301f5ce
+		summarizeBy: none
+		sourceColumn: transit_hours
+
+		annotation SummarizationSetBy = User
+
+	column delay_days
+		dataType: int64
+		formatString: #,0
+		lineageTag: c8a1a45f-0563-5214-a4b8-da4d762c38ff
+		summarizeBy: none
+		sourceColumn: delay_days
+
+		annotation SummarizationSetBy = User
+
+	column is_ontime
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6dc1da72-67bf-5239-adf5-2c5fc5c757ee
+		summarizeBy: none
+		sourceColumn: is_ontime
+
+		annotation SummarizationSetBy = User
+
+	column is_infull
+		dataType: int64
+		formatString: #,0
+		lineageTag: 52dc1ac3-b739-57b3-a7f0-5b321df1e2be
+		summarizeBy: none
+		sourceColumn: is_infull
+
+		annotation SummarizationSetBy = User
+
+	column is_otif
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5762d5e5-e752-5e14-93a6-a24c747b428e
+		summarizeBy: none
+		sourceColumn: is_otif
+
+		annotation SummarizationSetBy = User
+
+	column freight_cost_usd
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: fac92580-36b7-5bb6-9981-f30f9db03613
+		summarizeBy: none
+		sourceColumn: freight_cost_usd
+
+		annotation SummarizationSetBy = User
+
+	column freight_perpack_usd
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: e3d5a644-4791-5fc5-942c-842f96689c20
+		summarizeBy: none
+		sourceColumn: freight_perpack_usd
+
+		annotation SummarizationSetBy = User
+
+	column freight_permile_usd
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 16de7e34-36e3-531e-a02a-3c3fed24865e
+		summarizeBy: none
+		sourceColumn: freight_permile_usd
+
+		annotation SummarizationSetBy = User
+
+	column carrier_reported_excursion
+		dataType: string
+		lineageTag: 8d18a3dc-6937-55ec-aae7-68bd09294ceb
+		summarizeBy: none
+		sourceColumn: carrier_reported_excursion
+
+		annotation SummarizationSetBy = User
+
+	column iot_readings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 99c703ae-5ae7-5cc6-932a-4c72eb3ba6e2
+		summarizeBy: none
+		sourceColumn: iot_readings
+
+		annotation SummarizationSetBy = User
+
+	column excursion_readings
+		dataType: int64
+		formatString: #,0
+		lineageTag: fdbfb9d0-df34-5cbb-a5f9-4b2b9d71a0e1
+		summarizeBy: none
+		sourceColumn: excursion_readings
+
+		annotation SummarizationSetBy = User
+
+	column temp_breach_readings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8f96c48d-e84d-5f8a-991a-338726264a47
+		summarizeBy: none
+		sourceColumn: temp_breach_readings
+
+		annotation SummarizationSetBy = User
+
+	column humidity_breach_readings
+		dataType: int64
+		formatString: #,0
+		lineageTag: f7cf4dd7-551a-57e5-b68c-60d8008abf0f
+		summarizeBy: none
+		sourceColumn: humidity_breach_readings
+
+		annotation SummarizationSetBy = User
+
+	column shock_breach_readings
+		dataType: int64
+		formatString: #,0
+		lineageTag: af9fc5b8-3920-59df-95ef-906d6712436c
+		summarizeBy: none
+		sourceColumn: shock_breach_readings
+
+		annotation SummarizationSetBy = User
+
+	column door_open_readings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3f875f65-ee79-5882-ae5e-a53d62a70a84
+		summarizeBy: none
+		sourceColumn: door_open_readings
+
+		annotation SummarizationSetBy = User
+
+	column min_temp_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0495c669-ba13-5075-98a8-53ad5e04811c
+		summarizeBy: none
+		sourceColumn: min_temp_c
+
+		annotation SummarizationSetBy = User
+
+	column max_temp_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e1d493ff-e22d-559d-b91e-2ba3a63d3e90
+		summarizeBy: none
+		sourceColumn: max_temp_c
+
+		annotation SummarizationSetBy = User
+
+	column avg_temp_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ae7fcf87-6049-5f74-8add-c04e7a552f47
+		summarizeBy: none
+		sourceColumn: avg_temp_c
+
+		annotation SummarizationSetBy = User
+
+	column mkt_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ac1958e2-0672-5e1c-a43c-0314e36e3417
+		summarizeBy: none
+		sourceColumn: mkt_c
+
+		annotation SummarizationSetBy = User
+
+	column max_shock_g
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 336d563a-5483-5577-a5cc-164b8235309d
+		summarizeBy: none
+		sourceColumn: max_shock_g
+
+		annotation SummarizationSetBy = User
+
+	column max_deviation_c
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d86e1ace-40e3-5498-bc18-064c6ce31622
+		summarizeBy: none
+		sourceColumn: max_deviation_c
+
+		annotation SummarizationSetBy = User
+
+	column coldchain_status
+		dataType: string
+		lineageTag: 22a953a7-354e-5c8e-b9bf-4fcd282f935b
+		summarizeBy: none
+		sourceColumn: coldchain_status
+
+		annotation SummarizationSetBy = User
+
+	column compliance_gap
+		dataType: string
+		lineageTag: dd1a0c78-0a57-51f3-92dd-ea999f43b83c
+		summarizeBy: none
+		sourceColumn: compliance_gap
+
+		annotation SummarizationSetBy = User
+
+	partition fact_shipment_coldchain = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    trc_fact_shipment_coldchain = Source{[Schema="trc",Item="fact_shipment_coldchain"]}[Data]
+				in
+				    trc_fact_shipment_coldchain
+
+	annotation PBI_ResultType = Table
+

@@ -13,7 +13,8 @@ from dwh_common import DEFAULT_ARGS, START
 
 TAGS = ["pharma_dwh", "phase2-inv", "daily"]
 BUSY = ["inv_00_master_pipeline", "inv_01_inv_transform", "inv_02_inv_query_monitoring",
-        "sdi_00_master_pipeline", "sdi_01_oversampling", "sdi_02_batch_ingestion", "sdi_04_sdi_transform", "sdi_05_query_monitoring"]
+        "sdi_00_master_pipeline", "sdi_01_oversampling", "sdi_02_batch_ingestion", "sdi_04_sdi_transform", "sdi_05_query_monitoring",
+        "trc_00_master_pipeline", "trc_01_trc_transform", "trc_02_trc_query_monitoring", "trc_03_coldchain_microbatch"]
 
 
 def _has_new_snapshots(**_):

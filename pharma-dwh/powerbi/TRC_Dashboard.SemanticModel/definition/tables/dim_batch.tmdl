@@ -1,0 +1,42 @@
+table dim_batch
+	lineageTag: d5e2ce0d-3063-5016-b86d-9f7ae29801d6
+
+	column batch_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9dceea58-dc15-5db0-bf96-8a17db6a74b6
+		summarizeBy: none
+		sourceColumn: batch_key
+
+		annotation SummarizationSetBy = User
+
+	column batch_id
+		dataType: string
+		lineageTag: b4ca85ca-9355-577b-bb4b-932bfb6e9bdc
+		summarizeBy: none
+		sourceColumn: batch_id
+
+		annotation SummarizationSetBy = User
+
+	column expiry_date
+		dataType: dateTime
+		formatString: dd-mmm-yyyy
+		lineageTag: 45543861-166f-574b-97b9-12ca6ab48e9b
+		summarizeBy: none
+		sourceColumn: expiry_date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_batch = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5434", "pharma_dwh"),
+				    inv_dim_batch = Source{[Schema="inv",Item="dim_batch"]}[Data]
+				in
+				    inv_dim_batch
+
+	annotation PBI_ResultType = Table
+
